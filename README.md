@@ -8,11 +8,12 @@ Imagine a detective who believes the crowd, overlooks a better explanation and r
 
 ## Start here: run Pilot 01
 
-**Current stage: implementation and pilot testing.** No final experimental findings yet.
+**Current stage: Pilot 01 completed; analyzing observed failures and refining development controls.** No final held-out findings yet.
 
 | Start here | Purpose |
 | --- | --- |
 | [Pilot 01 — Windows / VS Code / 4-bit](notebooks/ForesightAI_Pilot01_VSCode_4bit.ipynb) | The active notebook; 56 Qwen calls |
+| [Notebook 02 — Pilot results analysis](notebooks/02_Pilot_Results_Analysis.ipynb) | Actual findings, visual lessons and next research question; no new inference |
 | [Setup and run instructions](notebooks/README.md) | Install once, pull, run, export |
 | [Research plan](docs/RESEARCH_PLAN.md) | Three suites, questions, metrics, sampling |
 | [Architecture](docs/ARCHITECTURE.md) | Current system versus intended application |

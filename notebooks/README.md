@@ -1,6 +1,6 @@
 # Research notebooks — start here
 
-The active notebook is [ForesightAI_Pilot01_VSCode_4bit.ipynb](ForesightAI_Pilot01_VSCode_4bit.ipynb).
+Pilot 01 completed on the local RTX 4060 Ti. Start with [Notebook 02 — Pilot Results Analysis](02_Pilot_Results_Analysis.ipynb), which explains the original 56 calls and needs no new inference. The [Pilot 01 executable notebook](ForesightAI_Pilot01_VSCode_4bit.ipynb) remains available.
 
 ## First run
 
