@@ -4,7 +4,7 @@ Pilot 01 completed on the local RTX 4060 Ti. Start with [Notebook 02 — Pilot R
 
 ## Next development chapter
 
-[Notebook 03 — Social influence controls](03_Social_Influence_Controls.ipynb) plans 48 new calls on twelve separate AVeriTeC training claims with exact token matching before inference. Run Notebook 02 to understand the pilot first; human reviews may proceed in parallel. Keep the original pilot ZIP and its cached training source locally. Close other model kernels before running Notebook 03. Results remain pending.
+[Notebook 03 — Social influence controls](03_Social_Influence_Controls.ipynb) completed 48 calls on twelve separate AVeriTeC training claims with exact token matching before inference. Run Notebook 02 to understand the pilot first; human reviews may proceed in parallel. Keep the original pilot ZIP and its cached training source locally. Close other model kernels before running Notebook 03. See [Notebook 04 — Development results analysis](04_Development_Results_Analysis.ipynb) for verified findings, paired case comparisons, concrete error examples, and the next proposed experiment. Notebook 04 uses the original Development03 ZIP and runs zero new model calls.
 
 ## Notebook teaching style
 

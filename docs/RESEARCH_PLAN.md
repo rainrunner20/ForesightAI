@@ -1,6 +1,6 @@
 # ForesightAI research plan — current working protocol
 
-**Status: proposed final design; Pilot 01 implemented, full evaluation not yet implemented or run.** Freeze primary hypotheses, scoring and held-out selections after development but before final evaluation. Retain pilot data separately.
+**Status: proposed final design; Pilot 01 and Development 03 completed; full evaluation not yet implemented or run.** Freeze primary hypotheses, scoring and held-out selections after development but before final evaluation. Retain pilot data separately.
 
 ## 1. Research question
 
@@ -101,7 +101,7 @@ RQ1–3 are primary; RQ4–12 are secondary/exploratory, with external validatio
 | --- | --- |
 | Literature and design | This working protocol and documented references |
 | Pilot | 56 calls: 16 A, 16 B, 24 C |
-| Development | Inspect failures, validate cases, refine controls and trial safeguards; ablations if feasible |
+| Development | Notebook 03: 48 completed calls, exact recorded token matching. Notebook 04: archive analysis; next proposed targeted consistency safeguard. Inspect failures, validate cases and trial safeguards before freeze. |
 | Freeze | Final prompts, dataset IDs, metrics and configuration |
 | Held-out evaluation | 110 cases, 1,000 calls (target, not requirement) |
 | External validation | Illustrative 120 MINT calls + 40 AbductionBench calls; actual turn counts vary |

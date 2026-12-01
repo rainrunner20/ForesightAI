@@ -8,13 +8,14 @@ Imagine a detective who believes the crowd, overlooks a better explanation and r
 
 ## Start here: run Pilot 01
 
-**Current stage: Pilot 01 completed; analyzing observed failures and refining development controls.** No final held-out findings yet.
+**Current stage: Pilot 01 and Development 03 completed (104 calls); Notebook 04 analyzes results and proposes a targeted consistency safeguard.** No final held-out findings yet.
 
 | Start here | Purpose |
 | --- | --- |
 | [Notebook 01 — Preliminary Pilot](notebooks/01_Preliminary_Pilot.ipynb) | The active notebook; 56 Qwen calls |
-| [Notebook 03 — Social influence controls](notebooks/03_Social_Influence_Controls.ipynb) | 48 planned development calls, exact token matching before inference |
 | [Notebook 02 — Pilot results analysis](notebooks/02_Pilot_Results_Analysis.ipynb) | Actual findings, visual lessons and next research question; no new inference |
+| [Notebook 03 — Social influence controls](notebooks/03_Social_Influence_Controls.ipynb) | 48 completed development calls with recorded exact token matching |
+| [Notebook 04 — Development results analysis](notebooks/04_Development_Results_Analysis.ipynb) | Verified archive, paired flips, five error cases, next experiment; no new inference |
 | [Setup and run instructions](notebooks/README.md) | Install once, pull, run, export |
 | [Research plan](docs/RESEARCH_PLAN.md) | Three suites, questions, metrics, sampling |
 | [Architecture](docs/ARCHITECTURE.md) | Current system versus intended application |
@@ -92,9 +93,9 @@ The planned dataset foundation includes AVeriTeC, ART, original controlled cases
 
 | Component | Status |
 | --- | --- |
-| Pilot notebook | Implemented; actual local GPU run pending |
+| Pilot notebook | Executed locally; 56 calls completed |
 | AVeriTeC training sample and 3 pilot suites | Implemented in notebook |
-| Local 4-bit inference, checkpointing, export and review worksheet | Implemented; verify with real pilot |
+| Local 4-bit inference, checkpointing, export and review worksheet | Verified from Pilot 01 and Development 03 archives |
 | Full held-out experiment runner, ART, external validation | Planned |
 | Final human review, statistics and validated framework | Pending real results |
 | Earlier Python claim-verification runner and static dashboard | Retained prototype; separate from Pilot 01 |
