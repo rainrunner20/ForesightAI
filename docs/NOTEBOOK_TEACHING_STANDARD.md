@@ -31,6 +31,10 @@ Use the heading **ELI5 — Start here (one-minute summary)**. In a short paragra
 
 At the first occurrence of a difficult concept, add a short labeled **ELI5** analogy next to the precise technical definition. Examples: confounding variable, tokenization, paired comparison, ablation, schema validity, hypothesis generation vs evaluation, ceiling effect, abstention, recovery rate, confidence interval. Do not repeat an analogy if it adds no value. Keep the real terminology so students learn the vocabulary.
 
+## Condition labels and terminology
+
+Before the first experiment or results chart, include a compact legend defining every condition ID, task ID, candidate/evidence identifier and relevant research question abbreviation. Use the full name next to abbreviated IDs in explanatory prose (for example A5 — Apparent social consensus). Explain any new metric and denominator before displaying its value. Preserve exact stored names in code and previously recorded outputs. Link the [research glossary](RESEARCH_GLOSSARY.md); do not assume the reader has memorized previous chapters. Add local ELI5 definitions when a technical term first matters, especially where interpretation depends on it.
+
 ## Visual and scientific integrity
 
 Use orange for Suite A, purple for B, and green for C consistently. Label every figure as design, illustrative example, or actual measured result. Do not invent model output, confidence, hidden reasoning, or completed research. Preserve denominators, label post-hoc diagnostics, and distinguish held-out evaluation from development. Include reviewed outputs where appropriate for public reading; keep raw benchmark data, private paths and unreviewed results private. Do not change an executed protocol just to improve teaching material.
