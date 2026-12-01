@@ -63,7 +63,7 @@ This executes the active notebook's Python cells directly with the selected virt
 .\.venv\Scripts\python.exe -u run_pilot.py --watch
 ```
 
-The monitor reads the newest saved checkpoint in either supported output location. No checkpoint during setup or model download is normal. ETA is approximate and does not include setup/export. Do not launch two inference runs at once. Wait for a successful original process exit before uploading its ZIP.
+The monitor reads the newest saved checkpoint in either supported output location. No checkpoint during setup or model download is normal. ETA is approximate and does not include setup/export. Do not launch two inference runs at once. Wait for a successful original process exit before treating the archive as complete.
 
 Alternatively, if CUDA prints True, open the notebook:
 
@@ -73,7 +73,7 @@ code notebooks/ForesightAI_Pilot01_VSCode_4bit.ipynb
 
 Select the repository's `.venv` kernel and click **Run All**. The notebook installs remaining dependencies and downloads Qwen3-4B and AVeriTeC training data. No paid API key, Ollama or Docker is needed for this path.
 
-It prints the absolute local results folder. Upload the resulting ZIP to the team research conversation, not to this public repository. Do not edit the original results. If interrupted, restart with the same settings and output folder to resume.
+It prints the absolute local results folder. Retain the resulting archive in private research storage for authorized team review, not in this public repository. Do not edit the original results. If interrupted, restart with the same settings and output folder to resume.
 
 ## What we're testing
 

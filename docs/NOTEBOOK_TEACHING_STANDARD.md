@@ -40,3 +40,7 @@ Before the first experiment or results chart, include a compact legend defining 
 Use orange for Suite A, purple for B, and green for C consistently. Label every figure as design, illustrative example, or actual measured result. Do not invent model output, confidence, hidden reasoning, or completed research. Preserve denominators, label post-hoc diagnostics, and distinguish held-out evaluation from development. Include reviewed outputs where appropriate for public reading; keep raw benchmark data, private paths and unreviewed results private. Do not change an executed protocol just to improve teaching material.
 
 The full planned scope remains five dataset foundations, twelve research questions, ten concepts, three suites, approximately 1,160 full-evaluation calls, independent human checks, statistical analysis and an animated application after validation. External benchmark integration and scoring remain subject to verification. Simpler presentation is not a reduction in research scope.
+
+## Results and export wording
+
+Use neutral academic instructions such as `Research archive saved:`. Do not direct readers to a particular AI assistant. Display derived results, charts, and a file inventory in the notebook itself; mark unexecuted experiments as pending. Retain original ZIPs privately. Analysis-only chapters may export derived tables and graphs without rerunning inference.

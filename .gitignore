@@ -34,3 +34,8 @@ Pilot01_Completed.ipynb
 
 # Private development runs
 ForesightAI_Development03_results/
+
+# Private analysis exports
+Notebook02_analysis_*/
+ForesightAI_Analysis02_*.zip
+ForesightAI_Development03_*.zip

@@ -31,7 +31,7 @@ This executes the active notebook's Python cells directly with the selected virt
 .\.venv\Scripts\python.exe -u run_pilot.py --watch
 ```
 
-The monitor reads the newest saved checkpoint in either supported output location. No checkpoint during setup or model download is normal. ETA is approximate and does not include setup/export. Do not launch two inference runs at once. Wait for a successful original process exit before uploading its ZIP.
+The monitor reads the newest saved checkpoint in either supported output location. No checkpoint during setup or model download is normal. ETA is approximate and does not include setup/export. Do not launch two inference runs at once. Wait for a successful original process exit before treating the archive as complete.
 
 ## On subsequent updates
 
@@ -57,10 +57,14 @@ This is a smoke/development pilot. It is not the full held-out study. The pilot 
 
 The output directory is named `ForesightAI_Pilot01_4bit_results`, relative to the kernel working directory. Trust the absolute path printed by the notebook. It includes a cached model revision, source data, per-configuration checkpoint directories and a final ZIP named `ForesightAI_Pilot01_<run-id>.zip`.
 
-Send the original ZIP after completion. If a run fails, send the exact error and the checkpoint's `responses.json` if available. Keep the same environment and output directory to resume; changed configuration is recorded separately. The human review worksheet is blank on export: reviewers should complete independent copies without opening the mapping file during review.
+Retain the original archive in private research storage after completion. If a run fails, preserve the error and checkpoint records for troubleshooting. Keep the same environment and output directory to resume; changed configuration is recorded separately. The human review worksheet is blank on export: reviewers should complete independent copies without opening the mapping file during review.
 
 The repository ignores the result directory and generated archives. Do not push raw benchmark data or results to public GitHub.
 
 ## Older notebooks
 
 The earlier Colab research branch remains preserved for reference. It is not maintained as the current pilot; avoid mixing FP16 and NF4 outputs as if they were identical experimental conditions.
+
+## Visible outputs and archives
+
+Each active research notebook should display its derived results, charts, and archive inventory. Notebook 02 also exports a separate analysis-only ZIP; it reuses Pilot 01 data without inference. Keep full research archives private and publish only reviewed notebook outputs.

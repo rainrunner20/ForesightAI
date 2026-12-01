@@ -109,7 +109,7 @@ def watch(interval: float) -> None:
             if len(rows) == TOTAL:
                 print("All model calls saved. Waiting for export; verify original process exits successfully.", flush=True)
                 if zip_path.is_file():
-                    print(f"ZIP found: {zip_path}\nWait for the original run to finish before uploading.", flush=True)
+                    print(f"ZIP found: {zip_path}\nWait for the original run to finish before treating the archive as complete.", flush=True)
                     return
         else:
             print("No checkpoint yet: setup/model download may still be running (or run not started).", flush=True)
@@ -133,7 +133,7 @@ def main() -> int:
         zip_path = Path(state["zip_path"]).resolve()
         if len(state["rows"]) != TOTAL or not zip_path.is_file():
             raise RuntimeError("Pilot did not produce all 56 responses and an export ZIP.")
-        print(f"\nCOMPLETE: {TOTAL}/{TOTAL} calls and ZIP exported.\nUpload this ZIP: {zip_path}", flush=True)
+        print(f"\nCOMPLETE: {TOTAL}/{TOTAL} calls and ZIP exported.\nResearch archive saved: {zip_path}", flush=True)
         return 0
     except KeyboardInterrupt:
         print("\nStopped. Existing checkpoints are preserved.", flush=True)
