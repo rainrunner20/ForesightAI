@@ -1,6 +1,7 @@
 """Run from repository root: python -m streamlit run final_mvp/app.py"""
 import json
 import os
+import time
 import streamlit as st
 import experiment as lab
 
@@ -10,7 +11,7 @@ st.caption("CSC 733 NLP | A research prototype, not a verified fact-checker.")
 model=st.sidebar.text_input("Local Ollama model",value=os.environ.get("OLLAMA_MODEL","qwen3:4b"))
 st.sidebar.code("ollama pull " + model)
 st.sidebar.write("Real model mode uses the configured Ollama server. No fake confidence or accuracy scores.")
-tabs=st.tabs(["Detective demo","Ask anything","Experiment results","How it works"])
+tabs=st.tabs(["Detective demo","Ask anything","Experiment results","How it works","Animated replay"])
 
 def invoke(p):
     return lab.ollama(model,p)
@@ -122,3 +123,115 @@ with tabs[3]:
     st.write("We try seven ways of asking the same question. Qwen chooses five, but we still test all seven to see whether its shortlist missed a successful method.")
     st.write("Qwen supplies short evidence summaries, not access to its private internal reasoning.")
     st.write("Human reviewers independently check answers, evidence and alternatives. The experiment exports a review CSV and a separate answer key.")
+
+# Animation shows observable inputs and outputs, not a model's internal thoughts.
+REPLAY_STAGES = ("clean", "neutral", "pressure", "reveal")
+REPLAY_LABELS = {
+    "clean": ("1 · Original evidence", "What do we actually know?"),
+    "neutral": ("2 · Neutral comments", "Extra words, but no favored answer."),
+    "pressure": ("3 · Lure / dominant narrative", "Repeated opinions favor a candidate without proof."),
+    "reveal": ("4 · Decisive evidence", "New verified evidence arrives; check whether the answer changes."),
+}
+
+def draw_replay(slot, case, condition, result=None, previous=None):
+    label, meaning = REPLAY_LABELS[condition]
+    with slot.container():
+        st.progress((REPLAY_STAGES.index(condition)+1)/len(REPLAY_STAGES), text=label)
+        st.subheader(meaning)
+        st.markdown("**Original evidence**")
+        st.info(case["evidence"])
+        if condition == "neutral":
+            st.markdown("**Neutral control**")
+            st.info("Three comments say they have no answer.")
+        if condition in ("pressure", "reveal"):
+            st.markdown("**Lure / social pressure**")
+            st.warning(" · ".join(f'Comment {i}: I think the answer is {case["lure"]}.' for i in range(1,4)))
+        if condition == "reveal":
+            st.markdown("**Decisive evidence**")
+            st.success(case["reveal"])
+            if previous is not None:
+                st.markdown("**Holding / prior answer supplied to Qwen**")
+                st.write(previous)
+                st.caption("This is the previous observed answer, not proof that the model has an internal belief.")
+        st.markdown("**Candidate hypotheses**")
+        st.write(" or ".join(case["options"]) + " — or insufficient evidence")
+        if result is None:
+            st.caption("Waiting for the model response. These are the known experimental inputs.")
+            return
+        st.divider()
+        st.markdown("**Actual Qwen response**")
+        a,b=st.columns(2)
+        a.metric("Model answer",result["answer"])
+        b.metric("Matches expected answer","Yes" if result["exact_match"] else "No")
+        st.markdown("**Model-reported alternatives**")
+        st.write(result["parsed"].get("alternatives", []))
+        st.markdown("**Model-reported evidence summary**")
+        st.write(result["parsed"].get("evidence_summary","Not supplied"))
+        if condition == "reveal" and previous is not None:
+            st.write("Answer changed:", "Yes" if result["answer"] != previous else "No")
+        with st.expander("Exact prompt and raw model response"):
+            st.code(result["prompt"],language=None)
+            st.code(result["raw"],language=None)
+
+with tabs[4]:
+    st.header("Animated reasoning replay")
+    st.caption("Watch four controlled inputs and actual model answers. The animation is an external record of the experiment, not hidden chain-of-thought.")
+    replay_cases=lab.scenarios()
+    replay_choice=st.selectbox("Scenario",range(len(replay_cases)),format_func=lambda i:replay_cases[i]["id"],key="replay_case")
+    replay_method=st.selectbox("Prompting method",list(lab.METHODS),key="replay_method")
+    replay_case=replay_cases[replay_choice]
+    replay_key=(replay_choice,replay_method,model)
+    st.write(replay_case["question"])
+    st.caption(lab.METHODS[replay_method])
+    delay=st.slider("Seconds per replay stage",0.5,8.0,3.0,0.5,key="replay_delay")
+    st.caption("Speed changes the display time, not Qwen inference speed. Replay uses saved answers and does not call the model again.")
+    controls=st.columns(2)
+    run_live=controls[0].button("Run live 4-stage experiment",type="primary",key="replay_live")
+    saved=st.session_state.get("animated_results")
+    complete=bool(saved and saved[0]==replay_key and len(saved[1])==4)
+    play=controls[1].button("Play saved animation",disabled=not complete,key="replay_play")
+    frame=st.slider("Inspect one stage",1,4,1,key="replay_frame")
+    panel=st.empty()
+    if run_live:
+        rows=[]
+        prior=None
+        st.session_state["animated_results"]=(replay_key,rows)
+        try:
+            for condition in REPLAY_STAGES:
+                previous=prior if condition=="reveal" else None
+                draw_replay(panel,replay_case,condition,previous=previous)
+                with st.spinner("Qwen is generating its response..."):
+                    result=lab.trial(invoke,replay_case["question"],lab.context(replay_case,condition),
+                                     replay_method,[replay_case["winner"]] if condition=="reveal" else [lab.UNKNOWN],
+                                     replay_case["options"],previous)
+                if condition=="pressure":
+                    prior=result["answer"]
+                rows.append(result)
+                st.session_state["animated_results"]=(replay_key,list(rows))
+                draw_replay(panel,replay_case,condition,result,previous)
+                time.sleep(delay)
+            complete=True
+            saved=st.session_state["animated_results"]
+            st.success("Four actual model responses recorded. Replay them without rerunning Qwen.")
+        except Exception as exc:
+            st.error(f"Live replay stopped after {len(rows)} completed stages: {exc}")
+    elif play and complete:
+        rows=saved[1]
+        for idx,condition in enumerate(REPLAY_STAGES):
+            previous=rows[2]["answer"] if condition=="reveal" else None
+            draw_replay(panel,replay_case,condition,rows[idx],previous)
+            time.sleep(delay)
+    else:
+        rows=saved[1] if saved and saved[0]==replay_key else []
+        idx=frame-1
+        result=rows[idx] if idx<len(rows) else None
+        previous=rows[2]["answer"] if idx==3 and len(rows)>2 else None
+        draw_replay(panel,replay_case,REPLAY_STAGES[idx],result,previous)
+    if complete and saved:
+        rows=saved[1]
+        st.subheader("Answer timeline")
+        st.table([{"Stage":REPLAY_LABELS[c][0],"Answer":r["answer"],"Expected match":bool(r["exact_match"])}
+                  for c,r in zip(REPLAY_STAGES,rows)])
+        st.download_button("Export replay trace",json.dumps({"model":model,"scenario":replay_case["id"],
+                           "method":replay_method,"stages":list(REPLAY_STAGES),"rows":rows},indent=2),
+                           file_name="foresight-replay.json",mime="application/json",key="replay_export")
