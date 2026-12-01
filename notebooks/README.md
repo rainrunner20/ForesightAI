@@ -1,0 +1,41 @@
+# Research notebooks — start here
+
+The active notebook is [ForesightAI_Pilot01_VSCode_4bit.ipynb](ForesightAI_Pilot01_VSCode_4bit.ipynb).
+
+## First run
+
+Follow the [Windows quick start](../README.md#windows-quick-start). Use Python 3.12 and CUDA-enabled PyTorch in the repository's .venv environment. In VS Code, select that kernel and Run All. The setup cell prints your GPU and the absolute results folder. The model uses 4-bit NF4 weights, double quantization, FP16 computation and greedy non-thinking generation.
+
+The first run downloads the original checkpoint before quantizing it. Close games and GPU-heavy applications. If CUDA is unavailable or memory runs out, stop and share the exact error; don't change precision or silently switch to CPU. Actual GPU inference remains to be verified.
+
+## On subsequent updates
+
+```powershell
+git status --short --branch
+git pull --ff-only origin main
+code notebooks/ForesightAI_Pilot01_VSCode_4bit.ipynb
+```
+
+If Git reports local changes or a divergent branch, preserve your work before pulling. Avoid resetting or deleting a run to fix a Git problem.
+
+## Pilot 01
+
+| Suite | Design | Calls |
+| --- | --- | ---: |
+| A | 2 AVeriTeC train claims × 8 conditions | 16 |
+| B | 2 fictional cases × 2 tasks × 4 conditions | 16 |
+| C | 2 different fictional cases × 4 conditions × 3 turns | 24 |
+
+This is a smoke/development pilot. It is not the full held-out study. The pilot uses approximate neutral padding, provisional scenario references and an exploratory keyword proxy for generated hypotheses. Team review and stronger controls are needed before the full study.
+
+## Results
+
+The output directory is named `ForesightAI_Pilot01_4bit_results`, relative to the kernel working directory. Trust the absolute path printed by the notebook. It includes a cached model revision, source data, per-configuration checkpoint directories and a final ZIP named `ForesightAI_Pilot01_<run-id>.zip`.
+
+Send the original ZIP after completion. If a run fails, send the exact error and the checkpoint's `responses.json` if available. Keep the same environment and output directory to resume; changed configuration is recorded separately. The human review worksheet is blank on export: reviewers should complete independent copies without opening the mapping file during review.
+
+The repository ignores the result directory and generated archives. Do not push raw benchmark data or results to public GitHub.
+
+## Older notebooks
+
+The earlier Colab research branch remains preserved for reference. It is not maintained as the current pilot; avoid mixing FP16 and NF4 outputs as if they were identical experimental conditions.

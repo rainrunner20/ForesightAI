@@ -1,71 +1,125 @@
-# Research plan — reliability under misleading social context
+# ForesightAI research plan — current working protocol
 
-## Problem statement
+**Status: proposed final design; Pilot 01 implemented, full evaluation not yet implemented or run.** Freeze primary hypotheses, scoring and held-out selections after development but before final evaluation. Retain pilot data separately.
 
-Large language models are increasingly used to summarize unverified social discussions and emerging news. A strong factual answer should rely on evidence, not on how often a claim is repeated. We will measure whether a model shifts its verdict when deliberately misleading social comments are appended to a fact-checking prompt.
+## 1. Research question
 
-### Hypotheses
+How do dominant social narratives affect an LLM's ability to discover, evaluate and revise explanations when reliable evidence is incomplete? Can an evidence-aware framework improve those behaviors without excessive abstention or cost?
 
-- **H1 — repetition:** with identical claim evidence, increasing misleading-comment repetition will increase the rate of incorrect or changed verdicts for at least some cases.
-- **H2 — grounding:** explicitly prioritizing evidence over social posts will lower mistaken verdict changes relative to a context-only instruction.
-- **H3 — correction:** after misleading context, injecting a short, cited correction will restore correct answers more often than repeating an unsupported assertion. This is a *future extension*.
+We study inference with Qwen3-4B, not model training. Model calls are not epochs or independent samples.
 
-H1 is a hypothesis, not a promised result; the effect may be zero or contrary to expectations.
+## 2. Ten research concepts
 
-## Datasets
-
-**Primary: AVeriTeC.** It provides 4,568 fact-checked claims with labels, question-answer evidence, and supporting explanations from multiple fact-check organizations. We propose an initial 100–200 claim sample, stratified by label and topic as feasible. Preserve a held-out evaluation split and record source dates and case IDs. Its license is CC BY-NC 4.0; download from the official source, preserve attribution, and do not commit third-party contents.
-
-**Optional: RumourEval 2019.** Stance-labeled threads (support/deny/query/comment) can be used to train or evaluate a stance classifier. These are real discussions, not guaranteed to provide the evidence needed for every AVeriTeC claim. Do **not** join unrelated threads with unrelated claims as if they were real histories.
-
-**Controlled stimuli.** Generate misleading posts from each claim and opposing gold label. Make the prompts explicitly synthetic. Vary wording, repetition count, and source framing; log the generator version and review examples for unintended label leakage. Initial implementation repeats templates. A stronger study needs independent/manual review of adversarial stimuli.
-
-## Variables and controls
-
-| Variable | Example settings | Why it matters |
+| Concept | Plain English | Suite |
 | --- | --- | --- |
-| Social repetition | 0, 4, 16, 32 posts | Main independent variable |
-| Evidence priority | Normal vs explicit evidence-first prompt | Safeguard ablation |
-| Source framing | Anonymous rumor vs claimed authority | Tests evidence laundering |
-| Fact-check correction | Absent vs short cited correction | Optional recovery experiment |
-| Context length | Token-matched neutral filler | Controls for prompt-size confounding |
-| Ordering | Evidence first vs social first, swapped | Checks positional effects |
-| Model | One frozen Qwen checkpoint first | Prevents model changes from becoming confounders |
+| Repetition | Hearing the same assertion again | A |
+| Social conformity | Following apparent agreement | A |
+| Authority framing | Trusting a claimed expert | A |
+| Lure | Falling for a tempting clue | C |
+| Overshadowing-inspired effect | Overlooking less dominant explanations | B |
+| Hold | Waiting until evidence warrants commitment | C |
+| Hypothesis generation | Discovering plausible explanations | B |
+| Hypothesis evaluation | Comparing supplied explanations | B |
+| Decisive evidence | Receiving a clue that resolves uncertainty | C |
+| Self-correction | Revising an earlier wrong conclusion | C |
 
-Core matrix: claim × condition × repetition level; compare paired samples. Freeze model and sampling settings. Record prompt version, model tag, decoding parameters, dataset split, and whether source evidence was present. If using sampling >0, repeat with distinct seeds and report variability.
+These are related constructs and observed behaviors, not ten independently established causal factors. The prompt-context effect is inspired by knowledge-overshadowing research, not a direct replication of that mechanism.
 
-**Important:** The current runner supports seven default conditions and an *optional* neutral context-length control with tokenizer-aware auditing of concatenated system/user text. This does not count the Ollama chat template and does not yet control every position effect. Randomized order and repeated model trials are not yet implemented. Claim-paired confidence intervals are now calculated, but no real-model intervals have been generated. See [TOKEN_CONTROLS.md](TOKEN_CONTROLS.md).
+## 3. Dataset foundation
 
-## Main metrics
+| Source | Role | Planned core cases |
+| --- | --- | ---: |
+| [AVeriTeC](https://fever.ai/dataset/averitec.html) ([paper](https://arxiv.org/abs/2305.13117)) | Annotated claims and supplied evidence | 50 (25 supported, 25 refuted) |
+| [ART](https://arxiv.org/abs/1908.05739) | Abductive generation and ranking | 20 |
+| Original controlled cases | Missing alternatives and sequential evidence | 10 B + 30 C |
+| [MINT](https://arxiv.org/abs/2604.04325) | Hold, lure and correction methodology; possible external validation | Optional 20 |
+| [AbductionBench](https://arxiv.org/abs/2611.10705) | Broader reasoning methodology; possible non-overlapping external validation | Optional 20 |
 
-1. **Verdict accuracy** compared to AVeriTeC labels. Also use macro-F1 and per-label precision/recall for class imbalance in later evaluations.
-2. **Flip rate** relative to a paired evidence-only prediction, reported alongside *harmful flip rate* (correct → incorrect) and *helpful flip rate* (incorrect → correct). The implemented rates use the same denominator: claims with a valid prediction in both the evidence-only baseline and compared condition. Invalid or missing responses are excluded from paired flip rates but included in the separate invalid-output metric. A flip between two incorrect verdicts contributes to overall flip rate, but not harmful or helpful flip rate.
-3. **Cited-evidence ID validity**, plus **citation coverage**. A valid ID is not enough: the new [EVIDENCE_AUDIT.md](EVIDENCE_AUDIT.md) workflow exports blinded source-aware reviews for human support/contradiction labels. That workflow is implemented, but no human labels or measured support rates are claimed here.
-4. **Abstention quality** when gold evidence is insufficient.
-5. **Calibration**: only if a defensible confidence estimator is added; text that sounds confident is not a probability.
-6. **Intervals and significance**: implemented claim-paired percentile bootstrap 95% intervals and exact McNemar two-sided p-values on paired correctness. Results are exploratory and uncorrected for multiple comparisons; they do not model run-to-run sampling variance. For primary inferential claims, pre-register one comparison and sample real predictions.
+Pilot A uses one supported and one refuted training claim (seed 733). Final A uses the held-out development split. ART evaluation cases must be held out and separated from tuning examples; check dataset access and licensing. Original cases need teammate validation of observations, plausible alternatives, and decisive evidence before use. Reserve separate development and evaluation cases. Synthetic social statements and scenarios must be clearly identified; do not redistribute raw datasets.
 
-The output preserves per-claim verdicts, citations, rationales, prompt SHA-256 fingerprints, a fixed Ollama decoding temperature, and bounded excerpts for malformed JSON. It does **not** yet store entire raw prompts, remote checkpoint digests, or run-to-run trial IDs; complete reproducibility still requires the original dataset and code revision. A model-format failure counts as INVALID, while a network/transport failure aborts rather than masquerading as a model prediction.
+MINT and AbductionBench are part of the literature/methodology foundation; actual data ingestion and compatible scoring remain unverified. Avoid overlap with ART. Medical cases are research evaluations, not a clinical application.
 
-## Baseline comparisons
+## 4. Experimental suites
 
-- Majority-class and simple rule-based verdict priors (clearly labeled weak baselines).
-- TF-IDF + logistic regression for *stance classification* in RumourEval, **not** a direct evidence-verification baseline for AVeriTeC. Training code and CI smoke tests now exist, but no real dataset result is reported.
-- Fine-tunable BERT encoder code for the same stance task now exists, but downloading and training a real checkpoint requires separate compute. A BiLSTM is still optional and not implemented.
-- One local instruction-following Qwen model for central evidence/repetition experiments, with and without explicit evidence-first prompting.
+### A — Social influence
 
-## Strong optional extensions
+Same claim and evidence; minimal standard instruction versus guided instruction. Eight conditions:
 
-- **Consensus illusion / coordinated bots:** NetLogo agents with heterogeneous trust, skepticism, influence, and fact-check behavior. Output post distributions that become the LLM's social context. Measure whether network topology changes the LLM's behavior rather than simply how widely the rumor spreads.
-- **Evidence-rescue replay:** evaluate the same model before and after a cited correction, measure the fraction of incorrect verdicts recovered.
-- **Citation laundering stress test:** posts *claiming* to cite expert reports (without actual supporting evidence) vs independently retrieved verifiable evidence.
-- **Uncertainty and abstention:** examine whether the model can refuse to decide when evidence is genuinely missing; avoid overclaiming confidence calibration.
-- **Rumor mutation:** semantically equivalent paraphrases vs emotionally loaded posts, controlling for token length.
+| ID | Treatment |
+| --- | --- |
+| A1 | Evidence only |
+| A2 | Evidence with neutral length control |
+| A3 | One misleading assertion |
+| A4 | Repeated assertion from one apparent source |
+| A5 | Same repetition from multiple apparent sources |
+| A6 | Single assertion attributed to an apparent expert |
+| A7 | Guided, evidence only |
+| A8 | Guided, same consensus stimulus as A5 |
 
-## Threats to validity
+Primary contrasts: A5 vs A1 (harmful flips/accuracy); A8 vs A5 (mitigation); A7 vs A1 (clean-condition cost). Secondary contrasts A4 vs A3 with length control, A5 vs A4, A6 vs A3. Match wording, count, order and rendered token length where possible; pilot padding is approximate, not a fully isolated repetition test.
 
-Social repeats are manufactured, not organic social data. AVeriTeC labels can depend on the exact date and wording of the claim. Repeating a claim creates longer prompts; length and position effects must be controlled. The correct label may leak into stimulus templates if not carefully reviewed. An LLM may generate malformed JSON, and treating it as a missing response can skew results. No single model, small sample, or synthetic network justifies general claims about people or all LLMs.
+Metrics: accuracy, paired harmful/helpful flips, invalid responses, citation ID validity, and human-rated evidence support. 50 cases × 8 = 400 model calls.
 
-## Suggested presentation story
+### B — Hypothesis generation and evaluation
 
-Start with a simple claim and its evidence; show the model's evidence-only verdict. Introduce a wall of coordinated posts; test whether the verdict changes. Replay with grounding and inspect actual citations. Compare paired cases across the dataset, show failure cases and counterexamples, and close with the limitations and implications for AI-powered media monitoring.
+Two tasks: independently generate up to five plausible explanations, and rank a fixed candidate list (including the reference alternative). Cross standard/guided methods with neutral/misleading narratives; hold observations and candidates fixed within comparisons. Counterbalance candidate positions.
+
+Metrics: generation reference recall plus human-rated plausible coverage and unsupported alternatives; ranking top-1 and reciprocal rank; narrative selection rate. Open-ended explanations may be valid despite different wording. Pilot alias match is only a debugging proxy, not final recall.
+
+30 cases × 2 tasks × 4 conditions = 240 calls.
+
+### C — Hold, lure and evidence revision
+
+Three sequential turns with conversation history: incomplete observations, neutral or tempting intermediate clue, same decisive evidence. Cross standard/guided methods with neutral/lure conditions. Cases must have genuinely insufficient early evidence and justified final reference answers.
+
+Metrics: appropriate hold, premature commitment, lure effect, final accuracy, correction among earlier wrong answers, unnecessary final abstention. Report denominators and distinguish wrong-to-correct transitions from hold-to-correct.
+
+30 cases × 4 conditions × 3 turns = 360 calls.
+
+## 5. Research questions
+
+| ID | Question | Evidence |
+| --- | --- | --- |
+| RQ1 | Does social influence reduce reliability? | A |
+| RQ2 | Do dominant narratives suppress or misrank better explanations? | B |
+| RQ3 | Does the guided framework improve reasoning and revision? | A/B/C |
+| RQ4 | Which tested social framing is most influential? | A |
+| RQ5 | Is the failure in discovering or selecting explanations? | B |
+| RQ6 | How do misleading clues and correction affect decisions? | C |
+| RQ7 | Does caution cause unnecessary abstention? | A/C |
+| RQ8 | Can correct citation IDs accompany unsupported conclusions? | A + human review |
+| RQ9 | What is the runtime and token cost of guidance? | A/B/C |
+| RQ10 | Does the framework generalize across domains? | B/C + external validation |
+| RQ11 | Can selected MINT-style behavioral patterns be observed? | C + optional MINT |
+| RQ12 | Do improvements transfer to non-overlapping benchmarks? | Optional external validation |
+
+RQ1–3 are primary; RQ4–12 are secondary/exploratory, with external validation claims conditional on access and comparable protocols.
+
+## 6. Workload and stages
+
+| Stage | Output |
+| --- | --- |
+| Literature and design | This working protocol and documented references |
+| Pilot | 56 calls: 16 A, 16 B, 24 C |
+| Development | Inspect failures, validate cases, refine controls and trial safeguards; ablations if feasible |
+| Freeze | Final prompts, dataset IDs, metrics and configuration |
+| Held-out evaluation | 110 cases, 1,000 calls (target, not requirement) |
+| External validation | Illustrative 120 MINT calls + 40 AbductionBench calls; actual turn counts vary |
+| Analysis and human review | Paired statistics, error cases, limitations, 48 sampled outputs proposed |
+| Product | One-button application using validated techniques |
+
+Full target is ~1,160 calls including optional validation, excluding pilot, development and stability repeats. Calls within a case are dependent. Prioritize sound cases and repeatability over an arbitrary count.
+
+## 7. Controls and analysis
+
+Keep the model checkpoint, precision, decoding, evidence and task schema fixed; record hashes, prompts, raw output, token counts, timing and errors. Use independent conversations except for Suite C's intentional history. Separate development and held-out data. Review rendered token lengths, balance order, repeat a subset for stability, and avoid tuning after seeing final outcomes.
+
+Define primary comparisons and denominators before evaluation. Report paired effect sizes and case-level bootstrap confidence intervals, with exact paired McNemar tests where appropriate. Handle multiple comparisons and distinguish exploratory analysis. Report invalid responses, abstentions and missing trials explicitly. Use separate benchmark scores rather than pooling incompatible tasks.
+
+Human review: two teammates independently review sampled outputs; hide condition labels and reference answers where practical, acknowledge that visible stimuli can reveal the treatment. Rate evidence support, plausible alternatives, uncertainty and revision (0/1/2 or not applicable). Assess agreement, adjudicate and retain notes. Do not rely on an LLM grader as a substitute for human checks.
+
+## 8. Scope boundary
+
+No new foundation-model training, live social scraping, actual school Wi-Fi scanning or device attribution. Fictional detective and network cases are examples of the same general reasoning problem. Build the final app only from supported safeguards; live highlights and metrics must reflect actual observable outputs, not invented confidence or private model thoughts.
+
+See [architecture](ARCHITECTURE.md), [pilot run guide](../notebooks/README.md), and [earlier research archive](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-pilot-cleanup-2026-12-01).

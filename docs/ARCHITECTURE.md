@@ -1,44 +1,47 @@
-# Architecture and system boundaries
+# Architecture — current pilot and future application
+
+## Current executable path
 
 ```text
-    AVeriTeC annotated claims                RumourEval threads (future)
-               |                                        |
-       claim/evidence loader                   stance classifier (future)
-               |                                        |
-       synthetic social context <------- NetLogo ABM (optional / future)
+AVeriTeC training sample + original fictional cases
                |
-       paired prompt builder
+       build controlled prompts
                |
-       Ollama local API → Qwen
+  Qwen3-4B (NF4 weights, FP16 compute)
                |
-     structured verdict + evidence IDs
+  raw outputs + parsed decisions + short justifications
                |
-     paired metrics + per-claim JSON
+  case-level checkpoints, scores, timings, tokens
                |
-       browser import of results
-               |
-   ForesightAI research console
+   graphs + human review sheet + results ZIP
 ```
 
-## Core code
+The active notebook is [Pilot 01](../notebooks/ForesightAI_Pilot01_VSCode_4bit.ipynb). It runs locally in VS Code using Transformers and bitsandbytes, without Ollama. Model revision and inference settings are recorded. Suite C passes actual conversation history to successive calls. GPU inference is pending verification.
 
-- `dataset.py`: typed claim records; extracts AVeriTeC QA evidence without fetching third-party URLs.
-- `scenarios.py`: controlled misleading post generation. Templates are deliberately easy to inspect.
-- `prompts.py`: bounded system instructions and three treatment prompts. Gold labels never enter model input.
-- `providers.py`: dependency-free local Ollama HTTP adapter, JSON validation, and explicit mock provider.
-- `experiment.py`: paired run across conditions, raw results, and metadata.
-- `metrics.py`: aggregation; no ungrounded uncertainty estimates.
-- `cli.py`: reproducible entry point with configurable sample limit, model, posts, output.
-- `web/`: static user interface with accessible tab navigation, SVG graphs, click-to-inspect agent map, and local report file import.
+## Retained earlier prototype
 
-## Trust boundary
+`foresight_ai/` implements claim loading, social-context generation, Ollama/mock inference, token controls, paired metrics, statistics and human evidence review. Stance-classification modules and optional echo-chamber simulations are earlier supporting work. Tests and CI remain in place. `web/` is a static research console with fictional example scores; earlier Python JSON reports can be imported. The pilot notebook ZIP uses a different schema and is not currently integrated into that dashboard.
 
-The LLM sees untrusted social messages as data. System instructions ask it to rely on supplied evidence; this is tested as a baseline, not assumed foolproof. The code does not execute commands embedded in claims. AVeriTeC URLs are stored as metadata only; the runner does not automatically fetch arbitrary web pages. The Ollama adapter restricts the endpoint to localhost. Avoid logging credentials or personal information.
+See the [archive](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-pilot-cleanup-2026-12-01) for the original architecture and prior instructions. These components are preserved for reuse, not all required for the final project.
 
-## Demo vs measurements
+## Planned application (not yet implemented)
 
-The frontend's original graph and score cards are an illustrative deterministic toy model. Its network is not NetLogo and is not fitted to observed data. When you import a report produced by the Python runner, **only the Experiments page** switches its table to report values and discloses whether the provider was mock or real. This separation prevents the rest of the UI from silently claiming empirical results.
+```text
+User question + optional supplied evidence
+               |
+       one Analyze button
+               |
+  evidence-aware reasoning workflow
+  (techniques selected by experiments)
+               |
+  structured events and evidence references
+               |
+  live highlights, alternative explanations,
+  uncertainty, revision timeline and final answer
+```
 
-## Reproducibility upgrades
+The user interface is simple; the private research notebook retains experiment controls. Fictional murder and network-outage examples use the same reasoning engine. Live retrieval or uploaded-document retrieval would need separate validation; it is not part of the current pilot. The interface should show observable model outputs and logged analysis stages, not claim access to private reasoning.
 
-Before final paper submission: freeze dependencies and model version, record model hashes and decoding settings, add multiple seeds and trial IDs, run a held-out test set, report per-label macro-F1 and confidence intervals, and audit whether cited passages genuinely entail verdicts. These steps are not completed in v0.1.
+## Data and trust boundaries
+
+Only public/licensed benchmark data and fictional scenarios. Do not execute instructions embedded in input data, scan real school networks, identify individuals as culprits from device observations, or publish raw results and secrets. Human validation is required for factual support. See [security](../SECURITY.md).

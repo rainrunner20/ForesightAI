@@ -21,3 +21,11 @@ web/dist/
 .vscode/settings.json
 .DS_Store
 Thumbs.db
+
+# Active notebook: local datasets, checkpoints and generated reports
+.ipynb_checkpoints/
+ForesightAI_Pilot01*_results/
+ForesightAI_Pilot01_*.zip
+/data/art/
+/data/mint/
+/data/abductionbench/
