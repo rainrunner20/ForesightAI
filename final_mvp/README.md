@@ -38,6 +38,12 @@ JSON reports and review CSVs appear in the host's `outputs/` folder; upload a JS
 
 Docker image/Compose files are authored but not yet verified against a running Docker engine. First run the smoke test and one real case. Colab remains an alternative.
 
+## Animated replay (presentation mode)
+
+Open the **Animated replay** tab in the Streamlit app. Choose a scenario and prompting method, then click **Run live 4-stage experiment**. Watch original evidence, neutral comments, misleading repeated opinions, and decisive evidence appear with actual Qwen answers. The final stage also displays the previous answer supplied to the model (holding), alternative hypotheses, evidence summary, and whether the conclusion changed.
+
+The speed slider adjusts the display delay from 0.5 to 8 seconds per stage. Once the four calls finish, **Play saved animation** replays the recorded outputs without further inference. Use **Inspect one stage** for manual stepping and **Export replay trace** to save the prompts and responses. These are input/response visualizations, not access to Qwen's hidden internal reasoning. Runtime and UI tests remain necessary.
+
 ## Run without Docker in Windows PowerShell
 
 1. Clone the branch (or switch to it in your existing clone):
