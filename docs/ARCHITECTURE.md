@@ -16,7 +16,7 @@ AVeriTeC training sample + original fictional cases
    graphs + human review sheet + results ZIP
 ```
 
-The active notebook is [Pilot 01](../notebooks/ForesightAI_Pilot01_VSCode_4bit.ipynb). It runs locally in VS Code using Transformers and bitsandbytes, without Ollama. Model revision and inference settings are recorded. Suite C passes actual conversation history to successive calls. GPU inference is pending verification.
+The active notebook is [Pilot 01](../notebooks/01_Preliminary_Pilot.ipynb). It runs locally in VS Code using Transformers and bitsandbytes, without Ollama. Model revision and inference settings are recorded. Suite C passes actual conversation history to successive calls. Pilot 01 was executed locally; later development and held-out results remain pending.
 
 ## Retained earlier prototype
 

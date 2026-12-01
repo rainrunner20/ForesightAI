@@ -13,7 +13,7 @@ import sys
 import time
 
 REPO = Path(__file__).resolve().parent
-NOTEBOOK = REPO / "notebooks" / "ForesightAI_Pilot01_VSCode_4bit.ipynb"
+NOTEBOOK = REPO / "notebooks" / "01_Preliminary_Pilot.ipynb"
 RESULTS_NAME = "ForesightAI_Pilot01_4bit_results"
 TOTAL = 56
 STAGES = {

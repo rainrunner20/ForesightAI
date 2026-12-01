@@ -12,7 +12,7 @@ Imagine a detective who believes the crowd, overlooks a better explanation and r
 
 | Start here | Purpose |
 | --- | --- |
-| [Pilot 01 — Windows / VS Code / 4-bit](notebooks/ForesightAI_Pilot01_VSCode_4bit.ipynb) | The active notebook; 56 Qwen calls |
+| [Notebook 01 — Preliminary Pilot](notebooks/01_Preliminary_Pilot.ipynb) | The active notebook; 56 Qwen calls |
 | [Notebook 03 — Social influence controls](notebooks/03_Social_Influence_Controls.ipynb) | 48 planned development calls, exact token matching before inference |
 | [Notebook 02 — Pilot results analysis](notebooks/02_Pilot_Results_Analysis.ipynb) | Actual findings, visual lessons and next research question; no new inference |
 | [Setup and run instructions](notebooks/README.md) | Install once, pull, run, export |
@@ -68,7 +68,7 @@ The monitor reads the newest saved checkpoint in either supported output locatio
 Alternatively, if CUDA prints True, open the notebook:
 
 ```powershell
-code notebooks/ForesightAI_Pilot01_VSCode_4bit.ipynb
+code notebooks/01_Preliminary_Pilot.ipynb
 ```
 
 Select the repository's `.venv` kernel and click **Run All**. The notebook installs remaining dependencies and downloads Qwen3-4B and AVeriTeC training data. No paid API key, Ollama or Docker is needed for this path.

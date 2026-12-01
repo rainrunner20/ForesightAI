@@ -1,6 +1,6 @@
 # Research notebooks — start here
 
-Pilot 01 completed on the local RTX 4060 Ti. Start with [Notebook 02 — Pilot Results Analysis](02_Pilot_Results_Analysis.ipynb), which explains the original 56 calls and needs no new inference. The [Pilot 01 executable notebook](ForesightAI_Pilot01_VSCode_4bit.ipynb) remains available.
+Pilot 01 completed on the local RTX 4060 Ti. Start with [Notebook 02 — Pilot Results Analysis](02_Pilot_Results_Analysis.ipynb), which explains the original 56 calls and needs no new inference. The [Pilot 01 executable notebook](01_Preliminary_Pilot.ipynb) remains available.
 
 ## Next development chapter
 
@@ -38,7 +38,7 @@ The monitor reads the newest saved checkpoint in either supported output locatio
 ```powershell
 git status --short --branch
 git pull --ff-only origin main
-code notebooks/ForesightAI_Pilot01_VSCode_4bit.ipynb
+code notebooks/01_Preliminary_Pilot.ipynb
 ```
 
 If Git reports local changes or a divergent branch, preserve your work before pulling. Avoid resetting or deleting a run to fix a Git problem.
