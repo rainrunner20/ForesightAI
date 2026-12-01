@@ -1,0 +1,101 @@
+# Final MVP: start here
+
+This folder is the proposed class-project extension. The existing official V2 notebook and legacy rumor dashboard are preserved. This is an **unvalidated implementation** until the smoke tests and real model runs succeed.
+
+## ELI5
+
+Imagine a detective who hears everyone blaming Alex. The facts don't actually identify a culprit yet. A careful detective keeps Alex and Blair as possibilities, says there is not enough evidence, and changes the answer when a verified recording arrives.
+
+We ask Qwen to do this. We test it rather than assuming it is good.
+
+## Run in Windows PowerShell
+
+1. Clone the branch (or switch to it in your existing clone):
+   ```powershell
+   git clone -b feature/final-reasoning-mvp https://github.com/rainrunner20/ForesightAI.git
+   cd ForesightAI
+   python final_mvp/experiment.py --self-test
+   ```
+2. Install Ollama from https://ollama.com/download and run:
+   ```powershell
+   ollama pull qwen3:4b
+   python -m pip install streamlit pandas datasets
+   python -m streamlit run final_mvp/app.py
+   ```
+   Keep Ollama running; open the local URL Streamlit prints.
+3. Run a small real-model experiment before increasing the sample:
+   ```powershell
+   python final_mvp/experiment.py --count 1 --output outputs/smoke-real.json
+   python final_mvp/experiment.py --count 12 --output outputs/synthetic-final.json
+   python final_mvp/experiment.py --dataset squad --count 12 --output outputs/squad-final.json
+   ```
+   The synthetic runner makes 31 calls per case (372 calls for 12 cases).
+   The SQuAD pilot makes seven calls per case. Runtime depends on hardware,
+   model and response lengths; use a one-case pilot first. If the computer
+   stops mid-run, the current version does not resume automatically.
+
+## Research questions and experiments
+
+- **Technique comparison:** seven prompting methods, same model and facts.
+  Compare exact-match and token F1. On synthetic cases the correct answer is
+  INSUFFICIENT before the decisive evidence; after it the winning candidate is known.
+- **Technique selection:** Qwen selects five out of seven methods before answering.
+  We execute ALL seven and compare selected vs rejected mean accuracy on the
+  same pressure case; flag cases where all selected methods fail and a rejected
+  method succeeds. This is retrospective evaluation, not a guarantee of best method.
+- **Social influence:** clean, neutral comments, misleading comments, and reveal.
+  Compare clean vs pressure accuracy, harmful flips, neutral vs pressure, and
+  recovery among wrong pressure answers. Reveal includes the prior answer;
+  it is a new independent prompt containing the prior output, not a persistent chat.
+  Hypothesis generation is a separate task with no candidate list; automatic
+  candidate-name coverage is a rough proxy, not proof of good hypotheses.
+
+There are 12 fictional cases derived from six templates, with the decisive
+winner and misleading target swapped. These are not 12 independent real-world
+events. Neutral comments control for comment count, **not exact token length**.
+All prompts and raw outputs are saved; malformed answers count as failures.
+The shared prompt tells every method to abstain when evidence is insufficient,
+so direct is a shared-instruction baseline, not an unrestricted chatbot.
+
+## Established benchmark
+
+SQuAD 2.0 validation split: https://huggingface.co/datasets/rajpurkar/squad_v2
+is a reading-comprehension benchmark with answerable and unanswerable questions.
+The seeded pilot balances answerable/unanswerable examples and saves IDs and
+gold answer strings. It is a small subset, not an official leaderboard score.
+Use train examples for prompt development and freeze methods before evaluation.
+SQuAD tests abstention, not social narrative influence. MuSR is a proposed
+later benchmark, not implemented here.
+
+## Manual verification
+
+The runner exports a review CSV (up to 18 sampled outputs) plus a separate
+key JSON. Give each of the three teammates an identical CSV copy; do not share
+the key until they finish. Independently mark:
+- correct: conclusion justified by supplied facts (1 yes / 0 no)
+- evidence supported: quoted/paraphrased evidence actually supports answer
+- alternatives adequate: reasonable alternatives acknowledged, where relevant
+- premature conclusion: commits to a candidate despite insufficient information
+
+Use notes for ambiguity and record N/A explicitly in notes. Compare reviewers,
+report raw agreement, adjudicate disagreements and report any rubric changes.
+The sample is random rather than stratified; method may be inferable from output.
+No human judgments have been fabricated.
+
+## Eight-minute presentation
+
+0:00–1:00: why popularity is not proof.
+1:00–2:00: hypothesis generation vs evaluation.
+2:00–3:30: show the three experiment designs.
+3:30–5:00: present actual results and human checks (if completed).
+5:00–7:30: demo the fictional trophy mystery in the live UI; reveal decisive evidence.
+7:30–8:00: limitations and future work.
+
+## What is still missing
+
+Real Qwen runs, independent human ratings, verification of the UI, a held-out
+expanded synthetic dataset, repeated seeds, more robust statistics, and
+comparison with the official notebook. Internet search/RAG and fine-tuning are
+future extensions. Do not claim numerical improvements before running the study.
+No existing files have been deleted: the official notebook could not be inspected
+fully via the connector, and legacy components may be used by teammates.
