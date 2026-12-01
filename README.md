@@ -1,5 +1,16 @@
 # ForesightAI
 
+## Final MVP — start here
+
+The newest research direction studies **whether dominant social narratives cause premature conclusions under incomplete evidence, and whether better prompting approaches help**. The final MVP has seven-method comparison, shortlist auditing, controlled evidence experiments, SQuAD 2.0, manual review exports and a live Qwen demo.
+
+- [Final MVP instructions](final_mvp/README.md) — the recommended starting point.
+- [Run in Google Colab](https://colab.research.google.com/github/rainrunner20/ForesightAI/blob/feature/final-reasoning-mvp/final_mvp/Final_MVP_Launcher.ipynb) — GPU experiment launcher.
+- [Original research notebook](notebooks/ForesightAI_Research_Lab_V2.ipynb) — preserved research background.
+- Docker: from this branch, run `docker compose up --build -d`, then open http://localhost:8501 once ready.
+
+**Status:** implementation and tests added; full Docker execution, real model experiments and human checks are not yet verified. The remainder of this README describes the earlier rumor-verification prototype, retained for research provenance.
+
 **How reliable are language models when a social discussion repeatedly contradicts the evidence?**
 
 ForesightAI is a CSC 733 Natural Language Processing research prototype. We test whether repeated misleading social messages change an LLM's claim-verification verdict, and whether an evidence-first prompt helps it stay grounded. We also built a browser-based research console to explain the experimental design and visualize a fictional social network.

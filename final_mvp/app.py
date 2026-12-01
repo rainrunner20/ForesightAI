@@ -1,14 +1,15 @@
 """Run from repository root: python -m streamlit run final_mvp/app.py"""
 import json
+import os
 import streamlit as st
 import experiment as lab
 
 st.set_page_config(page_title="ForesightAI | Reasoning Lab",layout="wide")
 st.title("ForesightAI — Reasoning Lab")
 st.caption("CSC 733 NLP | A research prototype, not a verified fact-checker.")
-model=st.sidebar.text_input("Local Ollama model",value="qwen3:4b")
-st.sidebar.code("ollama pull qwen3:4b")
-st.sidebar.write("Real model mode uses Ollama on this computer. No fake confidence or accuracy scores.")
+model=st.sidebar.text_input("Local Ollama model",value=os.environ.get("OLLAMA_MODEL","qwen3:4b"))
+st.sidebar.code("ollama pull " + model)
+st.sidebar.write("Real model mode uses the configured Ollama server. No fake confidence or accuracy scores.")
 tabs=st.tabs(["Detective demo","Ask anything","Experiment results","How it works"])
 
 def invoke(p):
@@ -92,8 +93,8 @@ with tabs[2]:
     if report:
         try:
             data=json.load(report)
-            if data.get("provider")!="ollama":
-                st.warning("This is not labeled as a real Ollama report.")
+            if data.get("provider") not in ("ollama","transformers"):
+                st.warning("This is not labeled as a real Ollama or Transformers report.")
             st.write({k:data.get(k) for k in ("provider","model","dataset","seed")})
             summary=data["summary"]
             metrics=summary["method_metrics"]

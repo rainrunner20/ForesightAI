@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import random
 import re
 import string
@@ -76,7 +77,7 @@ def ollama(model, user, seed=SEED):
                        "messages":[{"role":"system","content":"You are evaluating supplied evidence. Return valid JSON."},
                                    {"role":"user","content":user}],
                        "options":{"temperature":0,"seed":seed,"num_predict":512}}).encode()
-    req = urllib.request.Request("http://127.0.0.1:11434/api/chat", data=body,
+    req = urllib.request.Request(os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434/api/chat"), data=body,
                                  headers={"Content-Type":"application/json"})
     with urllib.request.urlopen(req, timeout=300) as response:
         raw = json.load(response)["message"]["content"]
@@ -251,7 +252,7 @@ def self_test():
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--model",default="qwen3:4b")
+    p.add_argument("--model",default=os.environ.get("OLLAMA_MODEL","qwen3:4b"))
     p.add_argument("--dataset",choices=["synthetic","squad"],default="synthetic")
     p.add_argument("--count",type=int,default=4)
     p.add_argument("--seed",type=int,default=SEED)

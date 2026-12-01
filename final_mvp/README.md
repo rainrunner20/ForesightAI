@@ -8,7 +8,37 @@ Imagine a detective who hears everyone blaming Alex. The facts don't actually id
 
 We ask Qwen to do this. We test it rather than assuming it is good.
 
-## Run in Windows PowerShell
+## Quick start — Docker (recommended for the presentation)
+
+Install and start [Docker Desktop](https://www.docker.com/products/docker-desktop/) using Linux containers. Then open PowerShell:
+
+```powershell
+git clone -b feature/final-reasoning-mvp https://github.com/rainrunner20/ForesightAI.git
+cd ForesightAI
+docker compose up --build -d
+```
+
+First launch downloads Qwen and builds the application; progress is visible with `docker compose logs -f model-init`. Once ready, visit **http://localhost:8501**. No paid API key or separate Python/Ollama install is required.
+
+For an NVIDIA GPU (Windows Docker Desktop with WSL2 GPU support, or Linux with NVIDIA Container Toolkit), use the same command with the GPU override:
+```powershell
+docker compose -f compose.yaml -f compose.gpu.yaml up --build -d
+```
+CPU mode is the default fallback. Do not switch modes during experiments. If the GPU startup fails, run `docker compose down` and use the CPU command.
+
+Run tests and experiments in the same container:
+```powershell
+docker compose exec app python final_mvp/experiment.py --self-test
+docker compose exec app python final_mvp/experiment.py --count 1 --output outputs/smoke-real.json
+docker compose exec app python final_mvp/experiment.py --count 12 --output outputs/synthetic-final.json
+docker compose exec app python final_mvp/experiment.py --dataset squad --count 12 --output outputs/squad-final.json
+```
+
+JSON reports and review CSVs appear in the host's `outputs/` folder; upload a JSON in the app's Experiment results tab. Use `docker compose logs -f app` to troubleshoot. Stop with `docker compose down` (model and dataset caches persist). Avoid `down -v` unless you want to delete those caches. Default model is qwen3:4b; to change it, copy .env.example to .env, edit OLLAMA_MODEL, then run compose up again. Keep the same model for comparable experimental runs. The container binds the UI only to localhost; it is not a public deployment.
+
+Docker image/Compose files are authored but not yet verified against a running Docker engine. First run the smoke test and one real case. Colab remains an alternative.
+
+## Run without Docker in Windows PowerShell
 
 1. Clone the branch (or switch to it in your existing clone):
    ```powershell
@@ -97,5 +127,4 @@ Real Qwen runs, independent human ratings, verification of the UI, a held-out
 expanded synthetic dataset, repeated seeds, more robust statistics, and
 comparison with the official notebook. Internet search/RAG and fine-tuning are
 future extensions. Do not claim numerical improvements before running the study.
-No existing files have been deleted: the official notebook could not be inspected
-fully via the connector, and legacy components may be used by teammates.
+The obsolete initial GitHub publishing guide was removed from the MVP branch; the official notebook and legacy research components were preserved.

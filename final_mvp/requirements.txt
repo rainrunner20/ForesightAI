@@ -1,0 +1,4 @@
+# Direct dependency versions; transitive dependencies are not locked.
+streamlit==1.41.1
+pandas==2.2.3
+datasets==3.2.0

@@ -4,7 +4,7 @@
 
 [Complete illustrated research companion](../docs/Research_Companion.md)
 
-The notebook is the single executable research lab; the companion contains the detailed notes and all 21 saved visual assets.
+The notebook is the original executable research lab; the final MVP has a separate lightweight launcher at [final_mvp/Final_MVP_Launcher.ipynb](../final_mvp/Final_MVP_Launcher.ipynb). the companion contains the detailed notes and all 21 saved visual assets.
 
 ## Quick start
 
