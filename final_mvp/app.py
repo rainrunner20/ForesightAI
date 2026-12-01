@@ -189,7 +189,7 @@ with tabs[4]:
     run_live=controls[0].button("Run live 4-stage experiment",type="primary",key="replay_live")
     saved=st.session_state.get("animated_results")
     complete=bool(saved and saved[0]==replay_key and len(saved[1])==4)
-    play=controls[1].button("Play saved animation",disabled=not complete,key="replay_play")
+    play=controls[1].button("Play saved animation",key="replay_play")
     frame=st.slider("Inspect one stage",1,4,1,key="replay_frame")
     panel=st.empty()
     if run_live:
@@ -222,6 +222,8 @@ with tabs[4]:
             draw_replay(panel,replay_case,condition,rows[idx],previous)
             time.sleep(delay)
     else:
+        if play and not complete:
+            st.info("Run the four-stage experiment first for this scenario, model and method.")
         rows=saved[1] if saved and saved[0]==replay_key else []
         idx=frame-1
         result=rows[idx] if idx<len(rows) else None
