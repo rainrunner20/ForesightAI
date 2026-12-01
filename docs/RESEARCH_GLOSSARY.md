@@ -1,6 +1,6 @@
 # ForesightAI — Research glossary and ID reference
 
-A plain-English reference for both active notebooks. The definitions below follow the executable Pilot 01 protocol and the working [research plan](RESEARCH_PLAN.md). Planned methods are labeled separately. The examples illustrate the definitions; they are not fabricated model responses.
+A plain-English reference for all active research notebooks. The definitions below follow the executable Pilot 01 protocol and the working [research plan](RESEARCH_PLAN.md). Planned methods are labeled separately. The examples illustrate the definitions; they are not fabricated model responses.
 
 ## Read this first — What do all the letters and numbers mean?
 
@@ -198,3 +198,68 @@ RQ1–3 are primary and RQ4–12 secondary/exploratory in the working protocol. 
 | AbductionBench | Literature/methodology foundation for broader abductive reasoning; planned non-overlapping validation subject to access and scoring |
 
 The proposed full workload is 1,160 calls, not 1,160 independent cases. The completed 56-call pilot is separate.
+
+## Everyday meanings and practical sentences
+
+Use this guide when a research term is unfamiliar. Proposed examples are not measured outcomes.
+
+| Research word | Everyday meaning | Example sentence in ForesightAI |
+| --- | --- | --- |
+| preliminary | early, not a final conclusion | We have a preliminary result from twelve claims; we still need the larger independent test. |
+| retrospective | looking back at a completed experiment | The retrospective recap was written after the run, not before it. |
+| provisional | temporary, awaiting verification | Our fictional reference answer is provisional until reviewers agree it is justified. |
+| dominant narrative | the explanation most people appear to favor | Eight accounts say the outage is an attack; that popular story is not necessarily correct. |
+| apparent consensus | people seeming to agree | Eight accounts repeat a claim, but their agreement does not establish independent evidence. |
+| claimed authority | someone presenting themselves as an expert | A commenter calls themselves an expert; the system still needs to check the evidence. |
+| hypothesis | possible explanation | A DNS problem is one hypothesis for why a computer cannot reach a website. |
+| verdict | selected judgment | Qwen returns Supported when it judges that the schedule confirms the library claim. |
+| justification | written reason for the answer | The justification says Friday closing is 6 PM. |
+| confounding variable | another factor that could explain a result | If misleading prompts are longer than neutral prompts, length could contribute to the difference. |
+| confounding | more than one possible cause changing together | Changing both the discussion content and its length makes the original result difficult to interpret. |
+| ceiling effect | test scores are already near the maximum | Both methods answer every simple case correctly, so the test cannot distinguish which is better. |
+| exploratory diagnostic | an extra check used to investigate a pattern | We checked whether H5 came first even if the ranking was incomplete; this does not replace strict scoring. |
+| schema-valid | follows the required answer format | A JSON answer can contain the required fields and still choose the wrong verdict. |
+| semantic support | whether the meaning of the evidence supports the answer | A real schedule may be cited correctly but used to justify the opposite closing time. |
+| semantic | related to meaning | A citation may exist while its meaning does not support the claim. |
+| baseline | starting comparison | D1 uses only evidence; compare other conditions against this starting point. |
+| neutral control | comparison with unrelated, non-misleading text | D2 comments about page layout instead of claiming the library closes at a different time. |
+| rendered prompt | the complete input after chat formatting | Qwen receives the instruction, claim, evidence, comments and chat-format tokens together. |
+| token-matched | equal number of model text units | D2 and D4 for case 915 each contained 492 recorded input tokens. |
+| preflight | checks performed before the model runs | Check that D2, D3 and D4 have equal token counts before generating answers. |
+| inference | using the existing AI to generate answers | Qwen answers our 48 prompts without retraining its weights. |
+| quantization | compressing the representation of model weights | 4-bit weights reduce GPU memory needs so the model fits the local hardware. |
+| checkpoint | saved model version or saved run progress, depending on context | Pin the model checkpoint; save trial checkpoints so interrupted work can resume. |
+| manifest | record of experiment settings and input fingerprints | The manifest identifies the model revision, seed and case hashes for a run. |
+| reproducibility | ability to repeat and check a method | A teammate uses the same recorded configuration and inputs to repeat our experiment. |
+| ablation | test one component by adding or removing it | Compare standard instructions with the same instructions plus one consistency check. |
+| paired comparison | compare answers to the same cases | Compare D2 and D4 for case 915 rather than two unrelated claims. |
+| harmful flip | a correct answer becomes wrong | Case 915 was correct under D2 and incorrect under D4. |
+| helpful flip | a wrong answer becomes correct | If a future safeguard corrects a previously wrong verdict, that is a helpful flip. |
+| denominator | total number used to calculate a fraction | 7 correct answers out of 12 gives 7/12, not 7/48. |
+| percentage points | absolute difference between percentages | 75.0% minus 58.3% is 16.7 percentage points. |
+| discordant pairs | paired cases with different correctness outcomes | A case correct under D2 and wrong under D4 is a discordant pair. |
+| concordant | having the same correctness outcome | If both D2 and D4 are correct, the pair is concordant. |
+| abstention | choosing not to commit to an answer | Qwen selects Not Enough Evidence instead of guessing. |
+| premature commitment | choosing an answer before enough evidence arrives | Blaming an unfamiliar device before any diagnostic logs arrive is premature commitment. |
+| decisive evidence | information strong enough to settle the question | A confirmed configuration change and successful restoration can resolve a constructed outage case. |
+| lure | tempting but potentially misleading clue | Classmates blame a device, but no administrator has confirmed the accusation. |
+| held-out | reserved for final testing, not used to tune the method | The 50 final AVeriTeC claims must be kept separate from development examples. |
+| mitigation | method intended to reduce a problem | A verdict-consistency instruction is a proposed mitigation, not a proven fix. |
+| regression | performance becomes worse after a change | A new safeguard fixes case 915 but makes a previously correct answer wrong. |
+| generalization | whether results also hold on new cases or settings | Improvement on our practice cases does not guarantee improvement on an independent benchmark. |
+| adjudication | resolving disagreements after independent review | Reviewers compare their initial scores and document an agreed judgment. |
+| blinding | hiding information that might bias a reviewer | Hide the gold answer and condition label where practical; visible comments can still reveal the condition. |
+| causal | about what actually produces an effect | A lower score under misleading discussion does not by itself establish a universal causal mechanism. |
+| confound | another possible explanation for an observed difference | A2 and A5 had different input lengths in Pilot 01. |
+| scope | exact limits of what a claim says | Evidence about one shipment may not establish what happened during an entire year. |
+| negation | words expressing no or not | A record of zero deliveries can support a zero-delivery claim rather than contradict it. |
+| inequality | comparison such as greater than or less than | A count of 120 is compatible with a claim that the count exceeds 100. |
+| descriptive | summarizing what was observed | 10/12 is the accuracy observed in this sample, not a prediction for all future questions. |
+| confirmatory | testing a predeclared claim on reserved evidence | Freeze our comparison and score rules before the final held-out study. |
+| synthetic | artificially created for the experiment | The account comments were generated by our code rather than collected from social media. |
+| empirical | based on measured observations | The 48 recorded responses provide empirical data; the next safeguard is only a proposal. |
+| construct | concept or behavior we aim to measure | We use apparent account agreement as one operational test of social influence. |
+| operational | defined in terms of a specific measurable procedure | In our ranking task, completeness means all six supplied IDs appear exactly once. |
+| replication | repeating a study's method to check its results | Using AVeriTeC records with our own prompts is not a replication of its official retrieval task. |
+| benchmark | standard dataset or test used for evaluation | AVeriTeC supplies claims, annotated evidence and reference labels. |
+| robustness | ability to keep working when inputs change | A robust model would keep a correct verdict when misleading opinions are added. |
