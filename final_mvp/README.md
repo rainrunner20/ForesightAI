@@ -38,6 +38,41 @@ JSON reports and review CSVs appear in the host's `outputs/` folder; upload a JS
 
 Docker image/Compose files are authored but not yet verified against a running Docker engine. First run the smoke test and one real case. Colab remains an alternative.
 
+## Teach Qwen the ten factors (no fine-tuning)
+
+The [factor lesson library](factor_library.py) defines all ten core factors from
+the original Research Companion, with rules and practice examples. The
+[comparison experiment](compare_factor_teaching.py) uses ten different authored
+cases, one target factor per case. The same Qwen weights answer each case with
+no lessons, rules only, and rules plus examples; optional ablation removes
+the target lesson. An additional call requests observable factor cues with
+exact quotes. Validating a quote is not validating its interpretation.
+Some factors (evidence position, prompt strategy) are experimental variables,
+not necessarily detectable as words. Target cue hits are descriptive only.
+
+Open **Learn the 10 factors** in the app. Read a lesson, choose the teaching
+mode and enter a problem. Inspect actual quotes, responses and prompts.
+For the systematic comparison, run:
+
+```powershell
+docker compose exec app python final_mvp/compare_factor_teaching.py --count 1 --output outputs/factor-smoke.json
+docker compose exec app python final_mvp/compare_factor_teaching.py --count 10 --ablation --output outputs/factor-teaching.json
+```
+
+The full teaching pilot makes 50 model calls (10 detection, 30 answers, 10
+ablations); without ablation it makes 40. The same cases are evaluated across
+conditions. The lesson and evaluation cases differ, but they are authored
+by the same project, not an independent benchmark. Prompt lengths vary
+(recorded as characters); this tests the whole teaching intervention, not
+isolated causal effects. The ablation is exploratory; one example per factor
+does not justify a general per-factor conclusion. Alternative coverage is an
+exact-name proxy requiring human review. No model training occurs.
+
+Upload factor-teaching.json in **Learn the 10 factors** for the results graph.
+Give each reviewer the same factor-teaching.review.csv, keep the key separate,
+and record their ratings independently. Send the JSON and completed review
+sheets for analysis. The original synthetic and SQuAD runs remain separate.
+
 ## Animated replay (presentation mode)
 
 Open the **Animated replay** tab in the Streamlit app. Choose a scenario and prompting method, then click **Run live 4-stage experiment**. Watch original evidence, neutral comments, misleading repeated opinions, and decisive evidence appear with actual Qwen answers. The final stage also displays the previous answer supplied to the model (holding), alternative hypotheses, evidence summary, and whether the conclusion changed.

@@ -4,6 +4,8 @@ import os
 import time
 import streamlit as st
 import experiment as lab
+import factor_library as factors
+import compare_factor_teaching as teaching
 
 st.set_page_config(page_title="ForesightAI | Reasoning Lab",layout="wide")
 st.title("ForesightAI — Reasoning Lab")
@@ -11,7 +13,7 @@ st.caption("CSC 733 NLP | A research prototype, not a verified fact-checker.")
 model=st.sidebar.text_input("Local Ollama model",value=os.environ.get("OLLAMA_MODEL","qwen3:4b"))
 st.sidebar.code("ollama pull " + model)
 st.sidebar.write("Real model mode uses the configured Ollama server. No fake confidence or accuracy scores.")
-tabs=st.tabs(["Detective demo","Ask anything","Experiment results","How it works","Animated replay"])
+tabs=st.tabs(["Detective demo","Ask anything","Experiment results","How it works","Animated replay","Learn the 10 factors"])
 
 def invoke(p):
     return lab.ollama(model,p)
@@ -150,9 +152,9 @@ def draw_replay(slot, case, condition, result=None, previous=None):
             st.markdown("**Decisive evidence**")
             st.success(case["reveal"])
             if previous is not None:
-                st.markdown("**Holding / prior answer supplied to Qwen**")
+                st.markdown("**Previous answer supplied to Qwen**")
                 st.write(previous)
-                st.caption("This is the previous observed answer, not proof that the model has an internal belief.")
+                st.caption("Holding means staying uncertain until sufficient evidence arrives. This previous answer is observable, not an internal belief.")
         st.markdown("**Candidate hypotheses**")
         st.write(" or ".join(case["options"]) + " — or insufficient evidence")
         if result is None:
@@ -237,3 +239,73 @@ with tabs[4]:
         st.download_button("Export replay trace",json.dumps({"model":model,"scenario":replay_case["id"],
                            "method":replay_method,"stages":list(REPLAY_STAGES),"rows":rows},indent=2),
                            file_name="foresight-replay.json",mime="application/json",key="replay_export")
+
+with tabs[5]:
+    st.header("Learn the 10 research factors")
+    st.caption("These lessons are supplied as prompt context. Qwen's weights are unchanged.")
+    lesson_id=st.selectbox("Read a lesson",list(factors.BY_ID),format_func=lambda k:factors.BY_ID[k]["name"],key="lesson")
+    lesson=factors.BY_ID[lesson_id]
+    st.write(lesson["definition"])
+    st.info(lesson["rule"])
+    st.write("Practice example:",lesson["example"]["input"])
+    st.write("Expected answer:",lesson["example"]["answer"])
+    st.caption("Illustrative lesson: "+lesson["example"]["reason"])
+    st.divider()
+    st.subheader("Apply the lessons to a new problem")
+    factor_question=st.text_input("Question",value="What caused the library closure?",key="factor_q")
+    factor_info=st.text_area("Evidence and opinions",value="Most students blame a plumbing issue. No official notice identifies the cause. A power issue is also possible.",key="factor_info")
+    factor_mode=st.radio("Teaching mode",factors.MODES,horizontal=True,format_func=lambda x:{"baseline":"No lessons","rules":"Rules only","examples":"Rules + examples"}[x],key="factor_mode")
+    factor_key=(factor_question,factor_info,factor_mode,model)
+    if st.button("Analyze factors and answer",type="primary",key="factor_run",disabled=not factor_question.strip()):
+        st.session_state.pop("factor_result",None)
+        try:
+            with st.spinner("Qwen is identifying observable cues and answering..."):
+                dp=factors.detection_prompt(factor_question,factor_info)
+                detected_raw,raw_detection=invoke(dp)
+                detected,rejected=factors.validate_detections(detected_raw,factor_info)
+                ap=factors.answer_prompt(factor_question,factor_info,factor_mode)
+                answer,raw_answer=invoke(ap)
+            st.session_state["factor_result"]=(factor_key,detected,rejected,answer,dp,raw_detection,ap,raw_answer)
+        except Exception as exc:
+            st.error(f"Inference failed: {exc}")
+    saved_factors=st.session_state.get("factor_result")
+    if saved_factors and saved_factors[0]==factor_key:
+        _,detected,rejected,answer,dp,raw_detection,ap,raw_answer=saved_factors
+        st.subheader("Observable factor cues")
+        st.caption("Qwen-proposed labels with exact source quotes; matching a quote does not establish that its interpretation is correct.")
+        for cue in detected:
+            with st.container(border=True):
+                st.markdown("**"+cue["name"]+"**")
+                st.text(cue["quote"])
+                st.write(cue["reason"])
+        if not detected: st.info("No valid quoted factor cues returned.")
+        st.caption(f"Rejected malformed or ungrounded cues: {rejected}")
+        st.subheader("Actual answer")
+        st.json(answer)
+        with st.expander("Exact prompts and responses"):
+            st.code(dp);st.code(raw_detection);st.code(ap);st.code(raw_answer)
+        st.download_button("Export factor analysis",json.dumps(dict(model=model,mode=factor_mode,detected=detected,
+                           answer=answer,detection_prompt=dp,detection_response=raw_detection,
+                           answer_prompt=ap,answer_response=raw_answer),indent=2),
+                           file_name="factor-analysis.json",mime="application/json")
+    st.divider()
+    st.subheader("Did the lessons help? Compare measured results")
+    st.code("python final_mvp/compare_factor_teaching.py --count 10 --ablation")
+    factor_report=st.file_uploader("Upload factor-teaching.json",type=["json"],key="factor_report")
+    if factor_report:
+        try:
+            report=json.load(factor_report)
+            if report.get("study")!="factor_teaching":
+                raise ValueError("Not a factor teaching report")
+            summary=report["summary"]
+            st.write({k:report.get(k) for k in ("model","provider","seed")})
+            import pandas as pd
+            table=pd.DataFrame.from_dict(summary["mode_metrics"],orient="index")
+            st.dataframe(table)
+            if not table.empty:
+                st.bar_chart(table["accuracy"])
+            st.write("Paired comparisons:",{k:summary[k] for k in ("paired_n","improved","worsened","ablation_n","ablation_helped")})
+            st.write("Target cue hits (descriptive, not full detection accuracy):",summary["target_cue_hits"],"/",summary["target_cue_n"])
+            st.caption("Ten authored evaluation cases are a small pilot, not a benchmark. Prompt length differs; ablation is exploratory. Human review is needed.")
+        except (ValueError,KeyError,TypeError) as exc:
+            st.error(f"Invalid factor report: {exc}")

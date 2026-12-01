@@ -2,6 +2,9 @@
 
 ## Final MVP — start here
 
+[**START HERE — run the project, file map, and submission checklist**](START_HERE.md)
+
+
 The newest research direction studies **whether dominant social narratives cause premature conclusions under incomplete evidence, and whether better prompting approaches help**. The final MVP has seven-method comparison, shortlist auditing, controlled evidence experiments, SQuAD 2.0, manual review exports and a live Qwen demo.
 
 - [Final MVP instructions](final_mvp/README.md) — the recommended starting point.

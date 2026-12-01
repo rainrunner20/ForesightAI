@@ -5,3 +5,4 @@
 !final_mvp/requirements.txt
 !tests/
 !tests/test_final_mvp.py
+!tests/test_factor_teaching.py
