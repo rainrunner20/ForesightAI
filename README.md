@@ -46,7 +46,24 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'GPU unavailable')"
 ```
 
-If CUDA prints True, open the notebook:
+
+### Recommended: live terminal progress
+
+After the one-time setup, run from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -u run_pilot.py
+```
+
+This executes the active notebook's Python cells directly with the selected virtual environment, prints stages and streams the 56-call progress bar with elapsed time and estimated remaining time. It saves the same graphs, tables and ZIP; it does not create an executed notebook file. It uses the notebook directory as its working directory, matching the usual nbconvert run location. To monitor an already running notebook without starting another GPU job, open a second terminal and run:
+
+```powershell
+.\.venv\Scripts\python.exe -u run_pilot.py --watch
+```
+
+The monitor reads the newest saved checkpoint in either supported output location. No checkpoint during setup or model download is normal. ETA is approximate and does not include setup/export. Do not launch two inference runs at once. Wait for a successful original process exit before uploading its ZIP.
+
+Alternatively, if CUDA prints True, open the notebook:
 
 ```powershell
 code notebooks/ForesightAI_Pilot01_VSCode_4bit.ipynb

@@ -29,3 +29,5 @@ ForesightAI_Pilot01_*.zip
 /data/art/
 /data/mint/
 /data/abductionbench/
+# Optional executed notebooks from nbconvert
+Pilot01_Completed.ipynb

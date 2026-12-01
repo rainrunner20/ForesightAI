@@ -8,6 +8,23 @@ Follow the [Windows quick start](../README.md#windows-quick-start). Use Python 3
 
 The first run downloads the original checkpoint before quantizing it. Close games and GPU-heavy applications. If CUDA is unavailable or memory runs out, stop and share the exact error; don't change precision or silently switch to CPU. Actual GPU inference remains to be verified.
 
+
+### Recommended: live terminal progress
+
+After the one-time setup, run from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -u run_pilot.py
+```
+
+This executes the active notebook's Python cells directly with the selected virtual environment, prints stages and streams the 56-call progress bar with elapsed time and estimated remaining time. It saves the same graphs, tables and ZIP; it does not create an executed notebook file. It uses the notebook directory as its working directory, matching the usual nbconvert run location. To monitor an already running notebook without starting another GPU job, open a second terminal and run:
+
+```powershell
+.\.venv\Scripts\python.exe -u run_pilot.py --watch
+```
+
+The monitor reads the newest saved checkpoint in either supported output location. No checkpoint during setup or model download is normal. ETA is approximate and does not include setup/export. Do not launch two inference runs at once. Wait for a successful original process exit before uploading its ZIP.
+
 ## On subsequent updates
 
 ```powershell
