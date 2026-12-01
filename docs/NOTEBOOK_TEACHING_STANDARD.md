@@ -1,0 +1,38 @@
+# Notebook teaching standard
+
+Every active ForesightAI research notebook is also a visual lecture for students, teammates and the professor. Make it easy to read without weakening the scientific method.
+
+## Required opening (before setup code)
+
+Use the heading **ELI5 — Start here (one-minute summary)**. In a short paragraph or a few bullets answer:
+1. What did the previous notebook establish? (For Notebook 01, explain the problem instead.)
+2. What question are we asking now?
+3. What are we doing and why?
+4. What did we learn, if the experiment has been run? Otherwise say results are pending.
+5. How does this lead to the next notebook or the full project?
+
+## Standard chapter flow
+
+| Section | What to include |
+| --- | --- |
+| Recap | Actual prior findings and their limitations; link the preceding chapter |
+| Learning objectives | What a reader should understand by the end |
+| Research question | Plain English and technical wording, with relevant RQ IDs |
+| Background | Exact verified paper or dataset connections; distinguish inspiration from replication |
+| Visual explanation | Diagram, timeline, small worked example or chart with caption and source |
+| Method | Variables, controls, cases, prompt snippets, scoring, reproducibility |
+| Code | Small readable sections; move reusable infrastructure to Python modules when appropriate |
+| Findings | Actual outputs and metrics; separate schema validity, accuracy, exploratory diagnostics and human judgments |
+| Limitations | What cannot yet be established; confounds, sample size and uncertainty |
+| Next step | Which remaining question motivates the next experiment |
+| Teach it back | Short classroom explanation and a few self-check questions with answers |
+
+## Inline ELI5 rule
+
+At the first occurrence of a difficult concept, add a short labeled **ELI5** analogy next to the precise technical definition. Examples: confounding variable, tokenization, paired comparison, ablation, schema validity, hypothesis generation vs evaluation, ceiling effect, abstention, recovery rate, confidence interval. Do not repeat an analogy if it adds no value. Keep the real terminology so students learn the vocabulary.
+
+## Visual and scientific integrity
+
+Use orange for Suite A, purple for B, and green for C consistently. Label every figure as design, illustrative example, or actual measured result. Do not invent model output, confidence, hidden reasoning, or completed research. Preserve denominators, label post-hoc diagnostics, and distinguish held-out evaluation from development. Include reviewed outputs where appropriate for public reading; keep raw benchmark data, private paths and unreviewed results private. Do not change an executed protocol just to improve teaching material.
+
+The full planned scope remains five dataset foundations, twelve research questions, ten concepts, three suites, approximately 1,160 full-evaluation calls, independent human checks, statistical analysis and an animated application after validation. External benchmark integration and scoring remain subject to verification. Simpler presentation is not a reduction in research scope.

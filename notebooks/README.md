@@ -2,11 +2,15 @@
 
 Pilot 01 completed on the local RTX 4060 Ti. Start with [Notebook 02 — Pilot Results Analysis](02_Pilot_Results_Analysis.ipynb), which explains the original 56 calls and needs no new inference. The [Pilot 01 executable notebook](ForesightAI_Pilot01_VSCode_4bit.ipynb) remains available.
 
+## Notebook teaching style
+
+Each active notebook starts with a one-minute ELI5 summary, followed by visual explanations, technical detail and inline ELI5 callouts for difficult concepts. See the [notebook teaching standard](../docs/NOTEBOOK_TEACHING_STANDARD.md). Read the lesson first; run only when needed.
+
 ## First run
 
 Follow the [Windows quick start](../README.md#windows-quick-start). Use Python 3.12 and CUDA-enabled PyTorch in the repository's .venv environment. In VS Code, select that kernel and Run All. The setup cell prints your GPU and the absolute results folder. The model uses 4-bit NF4 weights, double quantization, FP16 computation and greedy non-thinking generation.
 
-The first run downloads the original checkpoint before quantizing it. Close games and GPU-heavy applications. If CUDA is unavailable or memory runs out, stop and share the exact error; don't change precision or silently switch to CPU. Actual GPU inference remains to be verified.
+The first run downloads the original checkpoint before quantizing it. Close games and GPU-heavy applications. If CUDA is unavailable or memory runs out, stop and share the exact error; don't change precision or silently switch to CPU. Pilot 01 completed on the local GPU; other environments still need verification.
 
 
 ### Recommended: live terminal progress
