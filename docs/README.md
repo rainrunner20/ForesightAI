@@ -2,6 +2,7 @@
 
 ## Current project — read these first
 
+- [Illustrated beginner and technical guide](VISUAL_RESEARCH_GUIDE.md): all ten concepts, diagrams, examples and a mini self-check.
 - [Research plan](RESEARCH_PLAN.md): research questions, dataset roles, experiment design, controls and evaluation.
 - [Architecture](ARCHITECTURE.md): what exists, what is planned, how the pieces fit together.
 - [Run the pilot](../notebooks/README.md): setup, checkpointing and result export.
