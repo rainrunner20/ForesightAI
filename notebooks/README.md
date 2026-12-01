@@ -2,6 +2,10 @@
 
 Pilot 01 completed on the local RTX 4060 Ti. Start with [Notebook 02 — Pilot Results Analysis](02_Pilot_Results_Analysis.ipynb), which explains the original 56 calls and needs no new inference. The [Pilot 01 executable notebook](ForesightAI_Pilot01_VSCode_4bit.ipynb) remains available.
 
+## Next development chapter
+
+[Notebook 03 — Social influence controls](03_Social_Influence_Controls.ipynb) plans 48 new calls on twelve separate AVeriTeC training claims with exact token matching before inference. Run Notebook 02 to understand the pilot first; human reviews may proceed in parallel. Keep the original pilot ZIP and its cached training source locally. Close other model kernels before running Notebook 03. Results remain pending.
+
 ## Notebook teaching style
 
 Each active notebook starts with a one-minute ELI5 summary, followed by visual explanations, technical detail and inline ELI5 callouts for difficult concepts. See the [notebook teaching standard](../docs/NOTEBOOK_TEACHING_STANDARD.md). Read the lesson first; run only when needed. The [research glossary and ID reference](../docs/RESEARCH_GLOSSARY.md) defines A1–A8, B/C conditions, evidence and hypothesis IDs, all twelve RQs, and technical metrics.
