@@ -1,0 +1,11 @@
+# Optional NVIDIA acceleration. Requires Docker Desktop WSL2 GPU support
+# on Windows or NVIDIA Container Toolkit on Linux.
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

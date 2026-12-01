@@ -1,0 +1,43 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 10s
+      retries: 60
+    restart: unless-stopped
+  model-init:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    command: ["pull", "${OLLAMA_MODEL:-qwen3:4b}"]
+    restart: "no"
+  app:
+    build: .
+    depends_on:
+      model-init:
+        condition: service_completed_successfully
+    environment:
+      OLLAMA_URL: http://ollama:11434/api/chat
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-qwen3:4b}"
+      HF_HOME: /cache/huggingface
+    volumes:
+      - ./outputs:/app/outputs
+      - benchmark-cache:/cache/huggingface
+    ports:
+      - "127.0.0.1:8501:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 10
+    restart: unless-stopped
+volumes:
+  ollama-models:
+  benchmark-cache:

@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!final_mvp/
+!final_mvp/*.py
+!final_mvp/requirements.txt
+!tests/
+!tests/test_final_mvp.py
+!tests/test_factor_teaching.py
