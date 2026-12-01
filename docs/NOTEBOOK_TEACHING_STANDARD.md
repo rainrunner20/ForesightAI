@@ -44,3 +44,7 @@ The full planned scope remains five dataset foundations, twelve research questio
 ## Results and export wording
 
 Use neutral academic instructions such as `Research archive saved:`. Do not direct readers to a particular AI assistant. Display derived results, charts, and a file inventory in the notebook itself; mark unexecuted experiments as pending. Retain original ZIPs privately. Analysis-only chapters may export derived tables and graphs without rerunning inference.
+
+## Worked text examples (required)
+
+Before introducing any condition, task, metric or abstract reasoning concept, include a concrete worked example whenever the explanation would otherwise be ambiguous. Show the actual instruction wording and input format from the implemented protocol, the fixed claim/evidence or observations, the exact changed text or a clearly labeled illustrative variant, and an example of the required output. Use one consistent, invented teaching case across related prompt comparisons where practical. For authored fictional test cases, quote the actual input snippets when useful. Clearly distinguish teaching examples, actual generated prompt text, reference answers and measured model responses. Do not publish restricted benchmark passages or pretend that an illustrative neutral block has verified token matching. Where useful, display actual safe synthetic prompt components and measured token counts after preparation, without new model calls. Keep the examples before their charts and explain why each difference matters.
