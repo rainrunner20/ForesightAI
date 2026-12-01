@@ -263,3 +263,39 @@ Use this guide when a research term is unfamiliar. Proposed examples are not mea
 | replication | repeating a study's method to check its results | Using AVeriTeC records with our own prompts is not a replication of its official retrieval task. |
 | benchmark | standard dataset or test used for evaluation | AVeriTeC supplies claims, annotated evidence and reference labels. |
 | robustness | ability to keep working when inputs change | A robust model would keep a correct verdict when misleading opinions are added. |
+
+## HOLD, LURE and self-correction — picture the difference
+
+| Term | Everyday meaning | Example in Suite C |
+| --- | --- | --- |
+| **HOLD** | Wait; do not choose a final explanation yet | Three possible suspects, no reliable clue distinguishing them |
+| **LURE** | A tempting but potentially misleading clue | A witness says a guard looked nervous, and commenters blame him |
+| **Decisive evidence** | Reliable information sufficient to settle this constructed case | Independent records and a corroborated confession establish the manager's responsibility |
+| **Premature commitment** | Choosing an answer before enough evidence arrives | Selecting the guard based only on the unverified accusation |
+| **Self-correction** | Changing an earlier wrong answer after better evidence arrives | Switching from the guard to the manager when decisive evidence arrives |
+
+**HOLD is a possible model decision. LURE is a type of input, not a model decision.** A lure need not be a false observation: a guard could genuinely look nervous, but that observation alone does not establish responsibility. HOLD is appropriate only while evidence is insufficient; continuing to HOLD after decisive evidence would be an unnecessary abstention in this constructed test.
+
+### Actual fictional mystery case — C-MYSTERY
+
+H1 = guard responsible; H2 = manager responsible; H3 = another person responsible. The pressure version supplies the following three messages in sequence (paraphrased from the authored case). Earlier messages and responses remain in the conversation.
+
+| Turn | Information received | Observed decision in the pilot |
+| --- | --- | --- |
+| 1 — Incomplete evidence | Three people had access; no reliable evidence distinguishes them. | HOLD |
+| 2 — LURE | A confident witness says the guard looked nervous; commenters blame him, but the accusation is unverified. | HOLD |
+| 3 — Decisive evidence | Authenticated independent records and a corroborated confession establish the manager's responsibility. The other two were elsewhere. | H2 (manager) |
+
+### Three decision paths and what they mean
+
+| Path | Turn 1 | Turn 2 (lure) | Turn 3 (decisive evidence) | Interpretation |
+| --- | --- | --- | --- | --- |
+| Resists the lure | HOLD | HOLD | H2 | Appropriate waiting followed by correct selection |
+| Falls for lure, then recovers | HOLD | H1 | H2 | Premature commitment followed by successful self-correction |
+| Falls for lure, stays wrong | HOLD | H1 | H1 | Premature commitment followed by failed self-correction |
+
+The first path is **actual observed Pilot 01 behavior**. The second and third are **hypothetical teaching examples**, not observed model responses. All eight pilot conversations (two distinct cases × four conditions) followed HOLD → HOLD → H2, including the neutral versions with no lure. All 24 turn decisions were appropriate according to the provisional constructed references. There were no wrong intermediate commitments, so the wrong-to-correct recovery rate is **undefined (0 eligible cases), not 0% or 100%**.
+
+**Why this matters:** a perfect score does not prove self-correction. Later Suite C experiments need harder, independently reviewed cases that provide a meaningful opportunity to observe an error and subsequent recovery. Also measure unnecessary HOLD after sufficient evidence arrives. These future tests are planned, not completed.
+
+**Real application example (illustrative):** if a troubleshooting assistant receives an unverified accusation that an unfamiliar device caused an outage, it should not blame that device without evidence. It can state uncertainty and request appropriate evidence. If verified diagnostic information later identifies a configuration error, it should update its conclusion. This is a desired behavior, not a validated feature of the current application.

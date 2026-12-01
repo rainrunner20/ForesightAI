@@ -64,3 +64,7 @@ At the first useful appearance of an unfamiliar term, keep the precise research 
 ## Visual replays and timelines (required when useful)
 
 When a result is hard to picture from a score alone, show the actual ordered answers, input changes and observed decisions. For ranking, draw each returned candidate in its position, highlight the reference first choice separately from full-format validity, show missing and repeated IDs, and state the denominator. For sequential evidence, show input and actual decision at each conversation turn. For independent treatments, use side-by-side panels, not a chronological timeline that falsely implies conversation history. Mark whether a visual is measured data, a paraphrased source excerpt or a teaching illustration. Never visualize hidden model thoughts as observations. Embed readable figures and captions so a GitHub reader does not need to run the notebook. Use diagrams only where they clarify the science; do not add decorative images.
+
+## Sequential reasoning vocabulary
+
+When introducing Suite C, distinguish HOLD (a model decision) from LURE (an input). Show a concrete three-turn example and the three paths: HOLD-to-correct, wrong-to-correct, and wrong-to-wrong. Label observed sequences separately from hypothetical examples. Explain that recovery is undefined when there are no earlier wrong commitments, and measure excessive final abstention separately. Use the exact case-specific hypothesis meanings and keep the pilot's limitations visible.
