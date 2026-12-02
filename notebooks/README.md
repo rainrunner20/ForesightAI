@@ -10,6 +10,9 @@ Pilot 01 completed on the local RTX 4060 Ti. Start with [Notebook 02 — Pilot R
 
 ## Notebook teaching style
 
+Start with the [quick learning path](../docs/LEARNING_PATH.md). Each notebook has a quick reading route; optional detailed material in Chapters 01–04 is at the end. Before Notebook 07, follow the [Development05 human-review instructions](../docs/HUMAN_REVIEW_05.md).
+
+
 Each active notebook starts with a one-minute ELI5 summary, followed by visual explanations, technical detail and inline ELI5 callouts for difficult concepts. See the [notebook teaching standard](../docs/NOTEBOOK_TEACHING_STANDARD.md). Read the lesson first; run only when needed. The [research glossary and ID reference](../docs/RESEARCH_GLOSSARY.md) defines A1–A8, B/C conditions, evidence and hypothesis IDs, all twelve RQs, and technical metrics.
 
 ## First run
