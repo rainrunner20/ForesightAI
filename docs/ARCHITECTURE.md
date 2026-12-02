@@ -16,7 +16,7 @@ AVeriTeC training sample + original fictional cases
    graphs + human review sheet + results ZIP
 ```
 
-The active notebook is [Pilot 01](../notebooks/01_Preliminary_Pilot.ipynb). It runs locally in VS Code using Transformers and bitsandbytes, without Ollama. Model revision and inference settings are recorded. Suite C passes actual conversation history to successive calls. Pilot 01 was executed locally; later development and held-out results remain pending.
+The numbered [research notebooks](../notebooks/README.md) run locally in VS Code using Transformers and bitsandbytes, without Ollama. The pilot covers Suites A, B and C; Development03 and Development05 are completed Suite A development experiments. Notebook06 analyzes Development05, and Notebook07 tests the next proposed method (results not yet verified). Model revision and inference settings are recorded. Suite C passes actual conversation history to successive calls. Final held-out results remain pending. The current helper modules live in [research](../research/README.md).
 
 ## Retained earlier prototype
 

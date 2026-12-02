@@ -1,4 +1,6 @@
-# Echo Chamber Lab: two implementations, one purpose
+# Earlier prototype — Echo Chamber Lab
+
+Reference only: this is not part of the current numbered notebook pipeline. The Python model and NetLogo source below are preserved unchanged for possible later reuse.
 
 The **tested Python agent model** is the source of synthetic discussion posts fed to the LLM experiment. NetLogo is an optional teaching/demo counterpart, not a validated production data source.
 

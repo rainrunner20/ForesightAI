@@ -1,6 +1,8 @@
 # Research notebooks — start here
 
-Pilot 01 completed on the local RTX 4060 Ti. Start with [Notebook 02 — Pilot Results Analysis](02_Pilot_Results_Analysis.ipynb), which explains the original 56 calls and needs no new inference. The [Pilot 01 executable notebook](01_Preliminary_Pilot.ipynb) remains available.
+**Current chapter: Notebook 07 — structured evidence verification.** Results are pending verification. The desktop can run the experiment while a laptop reads the committed notebooks. Do not start another GPU experiment or relocate private result folders while a run is active.
+
+Pilot 01 completed on the local RTX 4060 Ti. For studying prior results, start with [Notebook 02 — Pilot Results Analysis](02_Pilot_Results_Analysis.ipynb), which explains the original 56 calls and needs no new inference. The [Pilot 01 executable notebook](01_Preliminary_Pilot.ipynb) remains available.
 
 ## Next development chapter
 
@@ -24,7 +26,7 @@ Follow the [Windows quick start](../README.md#windows-quick-start). Use Python 3
 The first run downloads the original checkpoint before quantizing it. Close games and GPU-heavy applications. If CUDA is unavailable or memory runs out, stop and share the exact error; don't change precision or silently switch to CPU. Pilot 01 completed on the local GPU; other environments still need verification.
 
 
-### Recommended: live terminal progress
+### Optional: original Pilot 01 terminal runner/monitor only
 
 After the one-time setup, run from the repository root:
 
@@ -32,7 +34,7 @@ After the one-time setup, run from the repository root:
 .\.venv\Scripts\python.exe -u run_pilot.py
 ```
 
-This executes the active notebook's Python cells directly with the selected virtual environment, prints stages and streams the 56-call progress bar with elapsed time and estimated remaining time. It saves the same graphs, tables and ZIP; it does not create an executed notebook file. It uses the notebook directory as its working directory, matching the usual nbconvert run location. To monitor an already running notebook without starting another GPU job, open a second terminal and run:
+This executes Pilot 01's Python cells directly with the selected virtual environment, prints stages and streams the 56-call progress bar with elapsed time and estimated remaining time. It saves the same graphs, tables and ZIP; it does not create an executed notebook file. It uses the notebook directory as its working directory, matching the usual nbconvert run location. To monitor an already running notebook without starting another GPU job, open a second terminal and run:
 
 ```powershell
 .\.venv\Scripts\python.exe -u run_pilot.py --watch
@@ -45,7 +47,7 @@ The monitor reads the newest saved checkpoint in either supported output locatio
 ```powershell
 git status --short --branch
 git pull --ff-only origin main
-code notebooks/01_Preliminary_Pilot.ipynb
+code notebooks/07_Structured_Evidence_Verification.ipynb
 ```
 
 If Git reports local changes or a divergent branch, preserve your work before pulling. Avoid resetting or deleting a run to fix a Git problem.
@@ -70,7 +72,7 @@ The repository ignores the result directory and generated archives. Do not push 
 
 ## Older notebooks
 
-The earlier Colab research branch remains preserved for reference. It is not maintained as the current pilot; avoid mixing FP16 and NF4 outputs as if they were identical experimental conditions.
+The earlier Colab research branch and `foresight_v2_cases.csv` historical fixture remain preserved for reference; the fixture is not used in the seven current notebooks. It is not maintained as the current pilot; avoid mixing FP16 and NF4 outputs as if they were identical experimental conditions.
 
 ## Visible outputs and archives
 

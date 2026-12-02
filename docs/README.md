@@ -1,21 +1,33 @@
-# Documentation
+# Documentation — choose your goal
 
-## Current project — read these first
+## 01 — Learn the project (start here)
 
-- [Illustrated beginner and technical guide](VISUAL_RESEARCH_GUIDE.md): all ten concepts, diagrams, examples and a mini self-check.
-- [Research plan](RESEARCH_PLAN.md): research questions, dataset roles, experiment design, controls and evaluation.
-- [Architecture](ARCHITECTURE.md): what exists, what is planned, how the pieces fit together.
-- [Run the pilot](../notebooks/README.md): setup, checkpointing and result export.
-- [Team workflow](../CONTRIBUTING.md): development and research integrity.
+| Document | When to read |
+| --- | --- |
+| [Learning path](LEARNING_PATH.md) | Start here; the research story in chapter order |
+| [Visual research guide](VISUAL_RESEARCH_GUIDE.md) | Illustrated concepts and three suites |
+| [Glossary and ID reference](RESEARCH_GLOSSARY.md) | Look up unfamiliar terms and condition IDs |
+| [Prompt examples](PROMPT_EXAMPLES.md) | Understand what the model actually receives and returns |
 
-## Earlier prototype — reference only
+## 02 — Do the research
 
-These documents explain the previous claim-verification runner, not the active notebook protocol. Reuse relevant ideas when developing the full study.
+| Document | Purpose |
+| --- | --- |
+| [Research plan](RESEARCH_PLAN.md) | Questions, datasets, controls, metrics and final evaluation |
+| [Architecture](ARCHITECTURE.md) | Current executable workflow and planned app |
+| [Human review](HUMAN_REVIEW_05.md) | Independent manual grading instructions |
+| [Notebook teaching standard](NOTEBOOK_TEACHING_STANDARD.md) | Required ELI5, visual and scientific standards |
 
-- [Human evidence audit](EVIDENCE_AUDIT.md)
-- [Token-length controls](TOKEN_CONTROLS.md)
-- [Stance classification](STANCE_CLASSIFICATION.md)
-- [Static dashboard deployment](DEPLOY.md)
-- [Echo-chamber simulation](../simulations/README.md)
+## 03 — Present and explain
 
-The original README, prior research plan, publication setup, Kaggle review, research landscape and twist notes are retained on the [pre-cleanup archive branch](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-pilot-cleanup-2026-12-01). They were removed from the active documentation path to avoid mixing project versions. No earlier source modules or tests were removed.
+[Eight-minute presentation guide and cheat sheet](PRESENTATION_GUIDE.md). Provisional until later experiments have verified results.
+
+## 04 — Run and troubleshoot
+
+[Notebook run guide](../notebooks/README.md) · [Windows memory errors](WINDOWS_MODEL_LOADING.md) · [Team workflow](../CONTRIBUTING.md) · [Data handling](../SECURITY.md)
+
+## 05 — Historical reference
+
+[Earlier prototype documentation](legacy/README.md). These files have been relocated to the legacy folder; the original links redirect through short Markdown notices. Earlier modules and the dashboard remain in their original executable locations to preserve imports, tests and deployment.
+
+[Repository map](REPOSITORY_MAP.md) explains every major folder. Earlier planning documents remain on the [archive branch](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-pilot-cleanup-2026-12-01).

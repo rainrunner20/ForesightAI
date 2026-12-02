@@ -6,13 +6,15 @@ CSC 733 — Natural Language Processing | Graduate research project
 
 Imagine a detective who believes the crowd, overlooks a better explanation and refuses to change their mind. We test whether Qwen behaves this way, then evaluate techniques that may help it investigate more reliably. The research comes first; the eventual one-button, animated application is a demonstration of the validated techniques.
 
-## Start here: run Pilot 01
+## Start here — choose what you want to do
 
 **Current stage: Pilot 01, Development03 and Development05 completed (248 model calls). Notebook 06 completed the analysis; Notebook 07 is the next planned development experiment (144 calls).** No final held-out findings yet.
 
+**New to the project?** Start with the [Learning Path](docs/LEARNING_PATH.md), then read the numbered notebooks in order. You can study the saved results on GitHub without Python or a GPU. For presenting, use the [eight-minute guide](docs/PRESENTATION_GUIDE.md). For coding, see [research helpers](research/README.md). For the full folder map, see [repository organization](docs/REPOSITORY_MAP.md).
+
 | Start here | Purpose |
 | --- | --- |
-| [Notebook 01 — Preliminary Pilot](notebooks/01_Preliminary_Pilot.ipynb) | The active notebook; 56 Qwen calls |
+| [Notebook 01 — Preliminary Pilot](notebooks/01_Preliminary_Pilot.ipynb) | Completed pilot; 56 Qwen calls |
 | [Notebook 02 — Pilot results analysis](notebooks/02_Pilot_Results_Analysis.ipynb) | Actual findings, visual lessons and next research question; no new inference |
 | [Notebook 03 — Social influence controls](notebooks/03_Social_Influence_Controls.ipynb) | 48 completed development calls with recorded exact token matching |
 | [Notebook 04 — Development results analysis](notebooks/04_Development_Results_Analysis.ipynb) | Verified archive, paired flips, five error cases, next experiment; no new inference |
@@ -53,7 +55,7 @@ py -3.12 -m venv .venv
 ```
 
 
-### Recommended: live terminal progress
+### Optional: rerun or monitor the original Pilot 01 only
 
 After the one-time setup, run from the repository root:
 
@@ -61,7 +63,7 @@ After the one-time setup, run from the repository root:
 .\.venv\Scripts\python.exe -u run_pilot.py
 ```
 
-This executes the active notebook's Python cells directly with the selected virtual environment, prints stages and streams the 56-call progress bar with elapsed time and estimated remaining time. It saves the same graphs, tables and ZIP; it does not create an executed notebook file. It uses the notebook directory as its working directory, matching the usual nbconvert run location. To monitor an already running notebook without starting another GPU job, open a second terminal and run:
+This executes the Pilot 01 notebook's Python cells directly with the selected virtual environment, prints stages and streams the 56-call progress bar with elapsed time and estimated remaining time. It saves the same graphs, tables and ZIP; it does not create an executed notebook file. It uses the notebook directory as its working directory, matching the usual nbconvert run location. To monitor an already running notebook without starting another GPU job, open a second terminal and run:
 
 ```powershell
 .\.venv\Scripts\python.exe -u run_pilot.py --watch
@@ -69,13 +71,13 @@ This executes the active notebook's Python cells directly with the selected virt
 
 The monitor reads the newest saved checkpoint in either supported output location. No checkpoint during setup or model download is normal. ETA is approximate and does not include setup/export. Do not launch two inference runs at once. Wait for a successful original process exit before treating the archive as complete.
 
-Alternatively, if CUDA prints True, open the notebook:
+For the **current** experiment, if CUDA prints True, open Notebook 07 (do not rerun previous completed experiments):
 
 ```powershell
-code notebooks/01_Preliminary_Pilot.ipynb
+code notebooks/07_Structured_Evidence_Verification.ipynb
 ```
 
-Select the repository's `.venv` kernel and click **Run All**. The notebook installs remaining dependencies and downloads Qwen3-4B and AVeriTeC training data. No paid API key, Ollama or Docker is needed for this path.
+Select the repository's `.venv` kernel and click **Run All**. Notebook 07 requires the original Pilot01 cache and Development05 ZIP, and the same established environment. If you are setting up a fresh experiment machine, follow the [notebook run guide](notebooks/README.md) to restore the required local inputs first. The laptop can read the notebooks without those inputs. No paid API key, Ollama or Docker is needed for this path.
 
 It prints the absolute local results folder. Retain the resulting archive in private research storage for authorized team review, not in this public repository. Do not edit the original results. If interrupted, restart with the same settings and output folder to resume.
 
@@ -109,12 +111,14 @@ The earlier dashboard displays synthetic examples by default. Its report import 
 ## Repository map
 
 ```text
-notebooks/       Active research notebook and run guide
-docs/            Current research plan, architecture, supporting references
+notebooks/       Numbered current research chapters and run guide
+research/        Current experiment helper modules
+docs/            Study, research, presentation and troubleshooting guides
+  legacy/        Earlier prototype documentation
+tests/           Automated checks for current and earlier code
+data/            Small fictional demo fixture; ignored local benchmark caches
 foresight_ai/    Earlier Python research engine and reusable utilities
-tests/           Tests for the Python engine
-data/            Small fictional demo fixture only
-web/             Earlier static research dashboard
+web/             Earlier static research dashboard (not final application)
 simulations/     Optional earlier echo-chamber example
 .github/         CI and manual Pages deployment
 ```
