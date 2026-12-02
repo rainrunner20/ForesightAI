@@ -72,3 +72,7 @@ When introducing Suite C, distinguish HOLD (a model decision) from LURE (an inpu
 ## Reasoning and experiment vocabulary — practical clarifications
 
 Explain abduction (best available explanation) separately from entailment (a conclusion follows from supplied information), premature convergence (settling too early), overshadowing-inspired effects, controls/treatments, robustness and meaning-level support in context. Use practical sentences, diagrams and explicit distinctions between observed outputs, hypothetical illustrations and future proposals. Preserve the exact prompt text, executable cells, saved outputs and measured findings. Introduce only currently relevant datasets; link the glossary for additional terms.
+
+## Inline plain-language explanations (required)
+
+At first use, gloss difficult technical and ordinary academic words in parentheses, even if defined in the glossary. After each important results table, figure or verification section, include a short ELI5 interpretation: what was changed, what the numbers mean, what happened, and what cannot be concluded. Explain dataset IDs, conditions, scoring, human-review tasks and timing with concrete everyday examples. Keep the formal terms, exact experiment details and limitations; distinguish teaching illustrations from measured outputs. Do not require readers to jump to the glossary to understand a chapter.
