@@ -28,3 +28,7 @@ All 248 model calls so far are pilot/development work, not final evaluation. The
 After every chapter, explain it out loud without looking. For example: "We showed Qwen the same facts with different comments. We matched token counts because extra text alone could change the answer. We saw two additional mistakes, but the sample is small." Then check the real numbers and limitations.
 
 If you cannot explain a term, use the inline definition, the actual prompt example, or the [glossary](RESEARCH_GLOSSARY.md). Use the [human-review instructions](HUMAN_REVIEW_05.md) before finalizing Notebook 07.
+
+## Next chapter
+
+[07 — Structured evidence verification](../notebooks/07_Structured_Evidence_Verification.ipynb): try an explicit evidence worksheet in the same model call, rather than a general reminder. Planned 144 additional development calls; results pending.

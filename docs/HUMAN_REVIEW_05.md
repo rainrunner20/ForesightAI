@@ -26,3 +26,7 @@ Retain both original completed files and compare scores by anonymous ID. Record 
 ## What will guide Notebook 07?
 
 Look for label–reason contradictions, missing evidence, confusion about scope, incorrect comparisons and ambiguous evidence. These are proposed error categories, not verified human findings. We plan a bounded structured evidence-verification test; the review will inform the exact frozen prompt and comparison. If staged methods require additional model calls, include an appropriate call-budget comparison. Preserve all three suites and all five planned dataset foundations.
+
+## Status update
+
+The project group reported agreeing with the general preliminary AI-assisted error findings. No independent per-response human grades or agreement statistic were supplied. Treat this as qualitative, non-independent feedback for development only; do not report a completed 48-response human evaluation. Keep the original independent review task outstanding.

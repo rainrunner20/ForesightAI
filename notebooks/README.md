@@ -8,6 +8,8 @@ Pilot 01 completed on the local RTX 4060 Ti. Start with [Notebook 02 — Pilot R
 
 [Notebook 05 — Verdict and evidence consistency](05_Verdict_and_Evidence_Consistency.ipynb) completed the development experiment: 24 cases (12 reused and 12 fresh) × 6 conditions = 144 calls. Run the CPU unit tests first with `python -m unittest discover -s tests -p test_consistency_controls.py`. Select the original CUDA kernel, close other model kernels, and run preflight; do not continue if exact matching fails. Original Pilot01 cache and Development03 ZIP are required for Notebook 05. The experiment completed. [Notebook 06 — Consistency results analysis](06_Consistency_Results_Analysis.ipynb) is the next step: open and Run All with the original Development05 ZIP. No model loading, GPU inference, or separate Python command. The primary fresh V4–V6 comparison was 8/12 to 7/12; human semantic review remains pending.
 
+[Notebook 07 — Structured evidence verification](07_Structured_Evidence_Verification.ipynb) tests a one-call structured assessment, using 12 previously fresh Development05 claims plus 12 new training claims and six conditions. Open and Run All; CPU tests and tokenizer checks run automatically before GPU inference. Keep the original Pilot01 cache and Development05 ZIP. Stop on preflight failure. Human review is still outstanding.
+
 ## Notebook teaching style
 
 Start with the [quick learning path](../docs/LEARNING_PATH.md). Each notebook has a quick reading route; optional detailed material in Chapters 01–04 is at the end. Before Notebook 07, follow the [Development05 human-review instructions](../docs/HUMAN_REVIEW_05.md).
