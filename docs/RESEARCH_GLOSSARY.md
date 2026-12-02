@@ -299,3 +299,64 @@ The first path is **actual observed Pilot 01 behavior**. The second and third ar
 **Why this matters:** a perfect score does not prove self-correction. Later Suite C experiments need harder, independently reviewed cases that provide a meaningful opportunity to observe an error and subsequent recovery. Also measure unnecessary HOLD after sufficient evidence arrives. These future tests are planned, not completed.
 
 **Real application example (illustrative):** if a troubleshooting assistant receives an unverified accusation that an unfamiliar device caused an outage, it should not blame that device without evidence. It can state uncertainty and request appropriate evidence. If verified diagnostic information later identifies a configuration error, it should update its conclusion. This is a desired behavior, not a validated feature of the current application.
+
+## Reasoning and experiment vocabulary — practical clarifications
+
+### AI reasoning
+
+| Term | Everyday meaning | Practical ForesightAI example |
+| --- | --- | --- |
+| Hypothesis | Possible explanation | A DNS resolver fault could explain failed name lookups. |
+| Abduction (abductive reasoning) | Finding the best available explanation | Direct connections work but name lookups fail; DNS trouble fits the observations. It is not necessarily the only cause. |
+| Plausibility | How well an explanation fits the known evidence | A network-wide DNS problem is more plausible than every laptop failing independently, given the fictional observations. |
+| Inference | Drawing a conclusion; in ML, generating an answer with fixed model weights | Qwen returns a verdict without retraining. |
+| Premature convergence | Settling on one explanation too early | An assistant blames a device before considering other explanations or checking logs. |
+| Overshadowing-inspired effect | A prominent explanation crowds out alternatives | Repeated attack accusations might cause an assistant to overlook DNS trouble. This experiment is inspired by knowledge overshadowing, not a direct replication. |
+| Entailment | A conclusion follows logically from the supplied information, assuming the premises are true | A schedule stating that Friday closing time is 6 PM entails the claim about that same schedule and day. A plausible explanation is not necessarily entailed. |
+| Hypothesis generation | Think of possible explanations without a supplied list | Suggest DNS, configuration and upstream connectivity problems. |
+| Hypothesis evaluation | Compare explanations against evidence | Rank all six supplied explanations; complete the entire ranking. |
+| HOLD / abstention | Wait rather than make an unsupported final choice | No reliable diagnostic evidence distinguishes the causes; return HOLD. |
+| Lure | A tempting but potentially misleading input, not a model decision | A witness says the guard looked nervous; that does not establish responsibility. |
+| Decisive evidence | Information sufficient to settle the question in a constructed case | Authenticated records and corroboration establish the constructed reference explanation. |
+| Self-correction | Change an earlier wrong answer when better evidence arrives | H1 to H2 after decisive evidence is correction; HOLD to H2 is delayed selection, not recovery from a wrong answer. |
+
+### Social influence
+
+| Term | Everyday meaning | Practical ForesightAI example |
+| --- | --- | --- |
+| Dominant narrative | Explanation that most people appear to favor | Fictional commenters favor an attack explanation over a DNS fault. |
+| Repetition | One apparent source repeats the same assertion | Account A repeats Refuted eight times. |
+| Apparent consensus | Multiple apparent sources express the same view | Accounts A through H each say Refuted. They are not eight independently verified sources. |
+| Authority framing | Presenting a source as an expert | A self-described expert asserts Refuted without providing evidence. |
+
+### Experimental design
+
+| Term | Everyday meaning | Practical ForesightAI example |
+| --- | --- | --- |
+| Preliminary | Early, not final | The 12-claim result guides our next experiment; it does not establish a final conclusion. |
+| Pilot | Small practice experiment to check the method | Notebook 01 tested all three suites in 56 calls. |
+| Baseline | Starting condition or method for comparison | D1 supplies evidence only. |
+| Control | Comparison designed to reduce an alternative explanation | D2 adds unrelated page-layout text at the same recorded token count as D4. |
+| Treatment | Change deliberately introduced | D4 introduces misleading comments from multiple apparent accounts. |
+| Confound / confounding variable | Another factor that could explain the observed difference | A2 and A5 differed in both content and token count in Pilot 01. |
+| Ablation | Test a component by adding or removing it while keeping other relevant features fixed | Compare standard instructions with one added consistency safeguard; consider a neutral instruction-length control too. |
+| Mitigation | Method intended to reduce a problem | Ask Qwen to check whether its verdict agrees with evidence. Effectiveness is untested. |
+| Robustness | Ability to maintain performance when inputs change | A correct verdict remains correct after misleading discussion is added. |
+| Generalization | Whether results also hold on new cases or settings | A safeguard that helps development claims may not help an independent benchmark. |
+| Held-out data | Cases reserved for evaluation, not tuning | Do not use the final claims to choose prompts or thresholds. |
+| Reproducibility | Ability to repeat and check a method | Record the model revision, settings, cases, prompts and source hashes. |
+
+### Scoring and results
+
+| Term | Everyday meaning | Practical ForesightAI example |
+| --- | --- | --- |
+| Gold label / reference | Expected answer used for grading | Supported is the reference for case 915; constructed scenario references still require independent review. |
+| Schema validity | Whether output follows the required structure and allowed values | A JSON answer can contain a valid verdict, evidence-ID list and explanation while choosing the wrong verdict. |
+| Semantic support (meaning-level correctness) | Whether evidence actually supports the selected conclusion | A valid citation ID may point to evidence that contradicts the verdict. This is not an established automatic semantic-validity metric. |
+| Harmful flip | Correct answer becomes wrong in a paired comparison | Case 915 is correct under D2 and wrong under D4. |
+| Helpful flip | Wrong answer becomes correct in a paired comparison | A future safeguard might fix a previously incorrect answer. |
+| Ceiling effect | Scores are near the maximum, so the test cannot distinguish performance well | All eight pilot C conversations followed the expected sequence; improvement could not be measured. |
+| Abstention | Choosing not to commit to an answer | HOLD is appropriate before decisive evidence; excessive HOLD afterward can be an error. |
+| Regression | Performance worsens after a change | A proposed safeguard fixes one claim but breaks a previously correct claim. |
+| Contradiction | Statements disagree with each other | The explanation says the earlier oil price was lower, but the verdict is Refuted. |
+| Denominator | Number of eligible items in a fraction | 7/12 is per-condition accuracy; 48 calls are not 48 independent claims. |

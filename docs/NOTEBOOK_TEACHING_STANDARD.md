@@ -68,3 +68,7 @@ When a result is hard to picture from a score alone, show the actual ordered ans
 ## Sequential reasoning vocabulary
 
 When introducing Suite C, distinguish HOLD (a model decision) from LURE (an input). Show a concrete three-turn example and the three paths: HOLD-to-correct, wrong-to-correct, and wrong-to-wrong. Label observed sequences separately from hypothetical examples. Explain that recovery is undefined when there are no earlier wrong commitments, and measure excessive final abstention separately. Use the exact case-specific hypothesis meanings and keep the pilot's limitations visible.
+
+## Reasoning and experiment vocabulary — practical clarifications
+
+Explain abduction (best available explanation) separately from entailment (a conclusion follows from supplied information), premature convergence (settling too early), overshadowing-inspired effects, controls/treatments, robustness and meaning-level support in context. Use practical sentences, diagrams and explicit distinctions between observed outputs, hypothetical illustrations and future proposals. Preserve the exact prompt text, executable cells, saved outputs and measured findings. Introduce only currently relevant datasets; link the glossary for additional terms.
