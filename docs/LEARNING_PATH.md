@@ -32,3 +32,7 @@ If you cannot explain a term, use the inline definition, the actual prompt examp
 ## Next chapter
 
 [07 — Structured evidence verification](../notebooks/07_Structured_Evidence_Verification.ipynb): try an explicit evidence worksheet in the same model call, rather than a general reminder. Planned 144 additional development calls; results pending.
+
+## Study for the presentation
+
+Read the new visual study cards at the beginning of each notebook. Rehearse from the [eight-minute presentation guide and cheat sheet](PRESENTATION_GUIDE.md). This draft is based on verified Chapters 01–06 and must be updated after later experiments. See [Windows model loading](WINDOWS_MODEL_LOADING.md) if error 1455 occurs.
