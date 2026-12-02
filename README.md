@@ -8,7 +8,7 @@ Imagine a detective who believes the crowd, overlooks a better explanation and r
 
 ## Start here: run Pilot 01
 
-**Current stage: Pilot 01 and Development 03 completed (104 calls); Notebook 04 completed and verified; Notebook 05 is a planned 144-call development test of a targeted consistency safeguard.** No final held-out findings yet.
+**Current stage: Pilot 01, Development03 and Development05 completed (248 model calls). Notebook 06 analyzes the mixed consistency-safeguard findings; no new inference.** No final held-out findings yet.
 
 | Start here | Purpose |
 | --- | --- |
@@ -16,7 +16,8 @@ Imagine a detective who believes the crowd, overlooks a better explanation and r
 | [Notebook 02 — Pilot results analysis](notebooks/02_Pilot_Results_Analysis.ipynb) | Actual findings, visual lessons and next research question; no new inference |
 | [Notebook 03 — Social influence controls](notebooks/03_Social_Influence_Controls.ipynb) | 48 completed development calls with recorded exact token matching |
 | [Notebook 04 — Development results analysis](notebooks/04_Development_Results_Analysis.ipynb) | Verified archive, paired flips, five error cases, next experiment; no new inference |
-| [Notebook 05 — Verdict and evidence consistency](notebooks/05_Verdict_and_Evidence_Consistency.ipynb) | Planned 144 calls: reused and fresh cases, token-matched control vs consistency guidance; results pending |
+| [Notebook 05 — Verdict and evidence consistency](notebooks/05_Verdict_and_Evidence_Consistency.ipynb) | 144 completed calls: reused and fresh cases, token-matched control vs consistency guidance |
+| [Notebook 06 — Consistency results analysis](notebooks/06_Consistency_Results_Analysis.ipynb) | Verified Development05 findings; analysis only, zero new calls |
 | [Setup and run instructions](notebooks/README.md) | Install once, pull, run, export |
 | [Research plan](docs/RESEARCH_PLAN.md) | Three suites, questions, metrics, sampling |
 | [Architecture](docs/ARCHITECTURE.md) | Current system versus intended application |
