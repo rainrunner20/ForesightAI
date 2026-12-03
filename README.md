@@ -140,3 +140,5 @@ Pilot observations are for debugging and development, not generalizable findings
 Do not publish raw third-party datasets, private records, credentials, or local result files. No live school network monitoring, device attribution or disruption. Do not claim unimplemented features or measured improvement before evaluation.
 
 **Current research stage:** Notebook 08 analysis completed; [Notebook 09 Suite B development](notebooks/09_Hypothesis_Generation_and_Evaluation.ipynb) is ready for its first local run (96 calls). Refresh the installed sync script to include Development09; use the existing private destination. See [notebook guide](notebooks/README.md).
+
+**Latest stage:** Suite B development completed (96 calls); [Suite C Notebook 10](notebooks/10_Hold_Lure_and_Evidence_Revision.ipynb) is ready for its first local run. Refresh installed sync script and use the launcher. No final held-out claims yet.
