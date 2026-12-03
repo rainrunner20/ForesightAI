@@ -80,3 +80,7 @@ At first use, gloss difficult technical and ordinary academic words in parenthes
 ## Two reading paths
 
 Every notebook starts with a short question, first-reading route, single takeaway and teach-back prompt. Place repeated vocabulary and standalone optional learning labs after the core chapter where useful. Preserve all content, figures, executable cell order and saved outputs. Main chapters should explain current results and limitations, not bury them behind repeated background. See [learning path](LEARNING_PATH.md).
+
+## Beginner comprehension gate
+
+Assume readers have no prior NLP or project knowledge. Link [Lesson 00](START_HERE_FUNDAMENTALS.md) at the opening. Use one simple end-to-end example, define jargon inline, explain why every experimental change is necessary, and distinguish real outputs from teaching illustrations. Include a short closed-book mastery check with answers. Verify claims against the actual experiment; readability is a design goal, not a guarantee of mastery without reader feedback. Keep the primary reading path short; put advanced implementation detail in optional labs.

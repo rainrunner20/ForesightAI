@@ -14,6 +14,9 @@ Pilot 01 completed on the local RTX 4060 Ti. For studying prior results, start w
 
 ## Notebook teaching style
 
+If you are new to NLP, start with [Lesson 00 — Fundamentals from zero](../docs/START_HERE_FUNDAMENTALS.md). It includes an end-to-end example and a mastery quiz before any experiment.
+
+
 Start with the [quick learning path](../docs/LEARNING_PATH.md). Each notebook has a quick reading route; optional detailed material in Chapters 01–04 is at the end. Before Notebook 07, follow the [Development05 human-review instructions](../docs/HUMAN_REVIEW_05.md).
 
 

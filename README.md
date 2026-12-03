@@ -10,7 +10,7 @@ Imagine a detective who believes the crowd, overlooks a better explanation and r
 
 **Current stage: Pilot 01, Development03 and Development05 completed (248 model calls). Notebook 06 completed the analysis; Notebook 07 is the next planned development experiment (144 calls).** No final held-out findings yet.
 
-**New to the project?** Start with the [Learning Path](docs/LEARNING_PATH.md), then read the numbered notebooks in order. You can study the saved results on GitHub without Python or a GPU. For presenting, use the [eight-minute guide](docs/PRESENTATION_GUIDE.md). For coding, see [research helpers](research/README.md). For the full folder map, see [repository organization](docs/REPOSITORY_MAP.md).
+**New to the project?** Start with [Lesson 00 — Fundamentals from zero](docs/START_HERE_FUNDAMENTALS.md) and the [Learning Path](docs/LEARNING_PATH.md), then read the numbered notebooks in order. You can study the saved results on GitHub without Python or a GPU. For presenting, use the [eight-minute guide](docs/PRESENTATION_GUIDE.md). For coding, see [research helpers](research/README.md). For the full folder map, see [repository organization](docs/REPOSITORY_MAP.md).
 
 | Start here | Purpose |
 | --- | --- |

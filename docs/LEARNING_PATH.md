@@ -1,5 +1,7 @@
 # ForesightAI — read the research like a course
 
+**Never studied NLP before?** Start with [Lesson 00 — Fundamentals from zero](START_HERE_FUNDAMENTALS.md), including the visual workflow and 12-question mastery check. Then read the chapters below.
+
 You do not have to memorize Python code, condition IDs, or the original dataset record numbers to understand the project.
 
 ## The five questions to ask in each chapter

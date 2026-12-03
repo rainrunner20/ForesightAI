@@ -4,6 +4,7 @@
 
 | Document | When to read |
 | --- | --- |
+| [Lesson 00 — Fundamentals from zero](START_HERE_FUNDAMENTALS.md) | First lesson for teammates with no NLP background |
 | [Learning path](LEARNING_PATH.md) | Start here; the research story in chapter order |
 | [Visual research guide](VISUAL_RESEARCH_GUIDE.md) | Illustrated concepts and three suites |
 | [Glossary and ID reference](RESEARCH_GLOSSARY.md) | Look up unfamiliar terms and condition IDs |
