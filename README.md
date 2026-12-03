@@ -8,6 +8,8 @@ Imagine a detective who believes the crowd, overlooks a better explanation and r
 
 ## Start here — choose what you want to do
 
+**New reader? [Open Notebook 00 — Start Here: Study Guide](notebooks/00_Start_Here_Study_Guide.ipynb).** One short, read-only walkthrough of all seven chapters, with plain-English steps, actual findings, vocabulary, diagrams and a self-check. No setup or Run All required.
+
 **Current stage: Pilot 01, Development03 and Development05 completed (248 model calls). Notebook 06 completed the analysis; Notebook 07 is the next planned development experiment (144 calls).** No final held-out findings yet.
 
 **New to the project?** Start with [Lesson 00 — Fundamentals from zero](docs/START_HERE_FUNDAMENTALS.md) and the [Learning Path](docs/LEARNING_PATH.md), then read the numbered notebooks in order. You can study the saved results on GitHub without Python or a GPU. For presenting, use the [eight-minute guide](docs/PRESENTATION_GUIDE.md). For coding, see [research helpers](research/README.md). For the full folder map, see [repository organization](docs/REPOSITORY_MAP.md).
