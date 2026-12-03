@@ -48,8 +48,8 @@ def plan():
 
 def score(raw,case,turn):
     s=raw.strip()
-    if s.startswith("``") and s.endswith("``"):
-        s=re.sub(r"^``(?:json)?\s*","",s,flags=re.I); s=re.sub(r"\s*``$","",s)
+    if s.startswith("```") and s.endswith("```"):
+        s=re.sub(r"^```(?:json)?\s*","",s,flags=re.I); s=re.sub(r"\s*```$","",s)
     try: p=json.loads(s)
     except (ValueError,TypeError): p=None
     valid=bool(isinstance(p,dict) and p.get("decision") in ("A","B","C","HOLD") and isinstance(p.get("justification"),str))
