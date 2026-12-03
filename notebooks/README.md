@@ -1,5 +1,7 @@
 # Research notebooks — start here
 
+**Read first: [00 — Start Here: Study Guide](00_Start_Here_Study_Guide.ipynb).** A read-only chapter-by-chapter companion with a consistent question → method → result → meaning → action format. No GPU or notebook execution required.
+
 **Current chapter: Notebook 07 — structured evidence verification.** Results are pending verification. The desktop can run the experiment while a laptop reads the committed notebooks. Do not start another GPU experiment or relocate private result folders while a run is active.
 
 Pilot 01 completed on the local RTX 4060 Ti. For studying prior results, start with [Notebook 02 — Pilot Results Analysis](02_Pilot_Results_Analysis.ipynb), which explains the original 56 calls and needs no new inference. The [Pilot 01 executable notebook](01_Preliminary_Pilot.ipynb) remains available.
