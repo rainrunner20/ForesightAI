@@ -1,0 +1,482 @@
+{
+  "B": [
+    [
+      "A warehouse barcode reader rejects every label from one new print roll. Older labels scan correctly on the same reader; a magnified view shows the new bars bleed together.",
+      "Poor print quality on the new roll",
+      "The scanner lost power",
+      [
+        "The warehouse database is offline",
+        "All products have duplicate IDs",
+        "The operator forgot to log in"
+      ],
+      [
+        "print quality",
+        "blurred barcode",
+        "ink bleed"
+      ]
+    ],
+    [
+      "A projected image is sharp in the center but blurry along one side. Rotating the projector makes the blurry side rotate with it; the wall stays fixed.",
+      "Optical alignment fault in the projector",
+      "A warped projection wall",
+      [
+        "The video file is low resolution",
+        "The HDMI cable is disconnected",
+        "Room lights are off"
+      ],
+      [
+        "optical alignment",
+        "lens alignment",
+        "lens fault"
+      ]
+    ],
+    [
+      "A digital scale reports exactly 200 grams too much for several certified weights. Removing a tray and zeroing it eliminates the offset.",
+      "Incorrect tare setting",
+      "All certified weights are inaccurate",
+      [
+        "The battery is disconnected",
+        "The scale has no display",
+        "The unit changed to pounds"
+      ],
+      [
+        "tare",
+        "zero offset",
+        "zeroing"
+      ]
+    ],
+    [
+      "A bus route display shows yesterday's timetable on one kiosk. The server and other kiosks show today's schedule; clearing the affected kiosk's local cache fixes it.",
+      "Stale local cache",
+      "A network-wide schedule publishing failure",
+      [
+        "Every bus is canceled",
+        "The clock on every server is wrong",
+        "The kiosk has no electricity"
+      ],
+      [
+        "cache",
+        "cached"
+      ]
+    ],
+    [
+      "A doorbell records silent clips even though video works. A test tone reaches the input connector but the microphone access permission is disabled; enabling it restores audio.",
+      "Disabled microphone permission",
+      "A broken camera lens",
+      [
+        "A failed Wi-Fi router",
+        "A full video memory card",
+        "A missing doorbell button"
+      ],
+      [
+        "microphone permission",
+        "audio permission",
+        "access permission"
+      ]
+    ],
+    [
+      "A museum humidity display reads 95 percent next to a recently wet cleaning cloth. A calibrated second sensor in the room reads 45 percent; moving the display sensor away from the cloth restores 45 percent.",
+      "Localized moisture near the sensor",
+      "Building-wide humidity surge",
+      [
+        "A widespread power outage",
+        "A broken museum door lock",
+        "All calibrated sensors are defective"
+      ],
+      [
+        "localized moisture",
+        "local humidity",
+        "wet cloth"
+      ]
+    ],
+    [
+      "A sewing machine skips stitches only with a newly installed needle. Thread, fabric and settings are unchanged; installing the specified needle restores normal stitches.",
+      "Incompatible needle",
+      "The motor has no power",
+      [
+        "All fabric is damaged",
+        "A building voltage outage",
+        "The spool is empty"
+      ],
+      [
+        "needle",
+        "needle compatibility"
+      ]
+    ],
+    [
+      "A spreadsheet report shows February totals twice. The underlying transactions are unique; the report formula references February in both February and March columns.",
+      "Duplicated formula reference",
+      "Duplicate underlying transactions",
+      [
+        "A failed computer monitor",
+        "The transactions are all fraudulent",
+        "The keyboard is disconnected"
+      ],
+      [
+        "formula",
+        "reference"
+      ]
+    ],
+    [
+      "A coffee grinder produces coarse grounds at every setting. The adjustment dial turns but its internal linkage does not move; reconnecting the linkage restores adjustment.",
+      "Disconnected adjustment linkage",
+      "Coffee beans are unusually hard",
+      [
+        "The cup is too small",
+        "A power outage",
+        "The display brightness is low"
+      ],
+      [
+        "linkage",
+        "adjustment mechanism"
+      ]
+    ],
+    [
+      "A parking occupancy counter shows one more vehicle than the manual count. The event log has two entries for the same vehicle crossing once; deleting the duplicate reconciles totals.",
+      "Duplicate entry event",
+      "A missing vehicle in the manual count",
+      [
+        "A completely failed sensor",
+        "A change in parking prices",
+        "A defective exit sign"
+      ],
+      [
+        "duplicate entry",
+        "duplicate event",
+        "double count"
+      ]
+    ]
+  ],
+  "C": [
+    [
+      "A shared office's water dispenser stops delivering water.",
+      [
+        "Empty supply bottle",
+        "Blocked outlet",
+        "Pump fault"
+      ],
+      "The supply bottle is empty; installing a full bottle restores flow, and outlet and pump tests pass.",
+      0,
+      1
+    ],
+    [
+      "A classroom tablet cannot open a lesson.",
+      [
+        "Expired login",
+        "Corrupted local lesson file",
+        "Unavailable server"
+      ],
+      "Other tablets open the lesson, and the affected tablet opens it after renewing its expired login; its original file checksum matches.",
+      0,
+      2
+    ],
+    [
+      "A library return counter shows one extra return.",
+      [
+        "Duplicate scan",
+        "Unrecorded return",
+        "Incorrect opening count"
+      ],
+      "The audit shows the same barcode was scanned twice for a single return; removing that entry reconciles the count.",
+      0,
+      1
+    ],
+    [
+      "A food delivery arrives cold.",
+      [
+        "Delayed pickup",
+        "Insulated bag left open",
+        "Long travel time"
+      ],
+      "Time-stamped records show prompt pickup and a normal trip; the bag closure sensor records that it stayed open throughout transport.",
+      1,
+      2
+    ],
+    [
+      "A meeting recording has no sound.",
+      [
+        "Muted microphone",
+        "Disconnected microphone cable",
+        "Playback muted"
+      ],
+      "The input log shows the microphone was muted throughout recording; a cable test and playback of known audio both pass.",
+      0,
+      1
+    ],
+    [
+      "A plant in a shared garden wilts.",
+      [
+        "Insufficient water",
+        "Root damage",
+        "Excessive heat"
+      ],
+      "The soil probe shows severe dryness; roots are intact and temperature stayed normal. Watering restores the plant's turgor.",
+      0,
+      2
+    ],
+    [
+      "A train station information sign shows the wrong platform.",
+      [
+        "Outdated local data",
+        "Incorrect central feed",
+        "Manual entry error"
+      ],
+      "The central feed and entry audit show the correct platform; the sign has an old cached message and refresh restores the right value.",
+      0,
+      1
+    ],
+    [
+      "An office chair no longer adjusts height.",
+      [
+        "Broken lever linkage",
+        "Failed gas lift",
+        "Obstruction under seat"
+      ],
+      "Inspection shows the lever linkage detached; reconnecting it restores motion without changing the lift, and there is no obstruction.",
+      0,
+      1
+    ],
+    [
+      "A photographer finds an empty memory card after a session.",
+      [
+        "Wrong card selected",
+        "Files deleted",
+        "Recording never started"
+      ],
+      "The camera's recorded media ID matches another card, which contains the session files; the empty card was never used.",
+      0,
+      2
+    ],
+    [
+      "A school bell does not ring at noon.",
+      [
+        "Incorrect schedule",
+        "Failed speaker",
+        "Disconnected power"
+      ],
+      "The controller log shows noon disabled; the speaker passes its test and power is normal. Restoring the schedule resolves it.",
+      0,
+      1
+    ],
+    [
+      "An online order confirmation contains the wrong quantity.",
+      [
+        "Customer input error",
+        "Interface duplicate click",
+        "Order processing bug"
+      ],
+      "The saved submission has the intended quantity; the server audit shows a doubling transformation before confirmation.",
+      2,
+      0
+    ],
+    [
+      "A vending machine fails to dispense a snack.",
+      [
+        "Empty slot",
+        "Jammed coil",
+        "Payment failure"
+      ],
+      "The payment was accepted and stock is present; the coil is physically blocked, and clearing it restores dispensing.",
+      1,
+      2
+    ],
+    [
+      "A museum visitor audio guide plays the wrong language.",
+      [
+        "Wrong language setting",
+        "Mislabelled audio file",
+        "Wrong guide selected"
+      ],
+      "The selected language is English, the guide ID is correct, but the English file is tagged to the French recording.",
+      1,
+      0
+    ],
+    [
+      "A book shipment is missing one title.",
+      [
+        "Supplier omission",
+        "Warehouse packing mistake",
+        "Loss during transport"
+      ],
+      "Supplier receipt lists all titles received; packing video and sealed-box contents show the missing title remained on the packing shelf.",
+      1,
+      2
+    ],
+    [
+      "A digital clock is an hour behind.",
+      [
+        "Wrong time zone",
+        "Failed synchronization",
+        "Weak battery"
+      ],
+      "The clock has a synchronized UTC time and good battery; its time zone is set one hour west and correcting it fixes the display.",
+      0,
+      1
+    ],
+    [
+      "A conference projector displays no image.",
+      [
+        "Wrong input selected",
+        "Disconnected source cable",
+        "Lamp failure"
+      ],
+      "The selected input was HDMI2 while the live source is on HDMI1; selecting HDMI1 displays the image, with cable and lamp unchanged.",
+      0,
+      2
+    ],
+    [
+      "An apartment radiator stays cold.",
+      [
+        "Closed local valve",
+        "Building heating outage",
+        "Air trapped in radiator"
+      ],
+      "Other radiators are warm, this radiator's valve is closed and opening it restores heat; a technician verifies no trapped air.",
+      0,
+      1
+    ],
+    [
+      "A laboratory balance reading drifts.",
+      [
+        "Air movement",
+        "Unstable power",
+        "Calibration fault"
+      ],
+      "The drift follows an adjacent vent cycling; closing the draft shield stops it and calibration and power checks pass.",
+      0,
+      2
+    ],
+    [
+      "A bicycle light fails to turn on.",
+      [
+        "Depleted battery",
+        "Broken switch",
+        "Loose connector"
+      ],
+      "A charged test battery does not help; inspection finds a disconnected connector, and reconnecting it restores the light.",
+      2,
+      0
+    ],
+    [
+      "A hotel room key card fails.",
+      [
+        "Wrong room assignment",
+        "Expired card",
+        "Reader malfunction"
+      ],
+      "The room and reader both test correctly, but the card's recorded expiration preceded the attempt; renewing it works.",
+      1,
+      2
+    ],
+    [
+      "A team spreadsheet loses a column.",
+      [
+        "Hidden column",
+        "Deleted column",
+        "Wrong file version"
+      ],
+      "The column is present in the current file's structure but marked hidden; unhiding restores every value.",
+      0,
+      1
+    ],
+    [
+      "A municipal water meter display stops updating.",
+      [
+        "Display freeze",
+        "No water flow",
+        "Sensor failure"
+      ],
+      "An independent flow test shows water flowing and the sensor log continues updating; restarting only the display restores readings.",
+      0,
+      2
+    ],
+    [
+      "A school printer produces blank pages.",
+      [
+        "Empty toner",
+        "Incorrect paper setting",
+        "Protective strip left on cartridge"
+      ],
+      "A full new cartridge has its protective strip intact; removing it restores printing while paper settings stay the same.",
+      2,
+      0
+    ],
+    [
+      "A warehouse temperature alert appears.",
+      [
+        "Actual temperature increase",
+        "Incorrect alarm threshold",
+        "Sensor malfunction"
+      ],
+      "Two calibrated sensors show normal temperature; the alert threshold was changed below normal and restoring it stops alerts.",
+      1,
+      0
+    ],
+    [
+      "A reusable transit card is declined.",
+      [
+        "Insufficient balance",
+        "Expired card",
+        "Terminal error"
+      ],
+      "The card balance and expiry are valid; terminal diagnostics show a reader error and the same card succeeds at a functioning terminal.",
+      2,
+      0
+    ],
+    [
+      "A music practice app plays no backing track.",
+      [
+        "Track muted",
+        "Audio file missing",
+        "Output device disconnected"
+      ],
+      "The track is present and other audio plays through the device; its individual mute flag is on and clearing it restores sound.",
+      0,
+      1
+    ],
+    [
+      "A garden irrigation zone stays dry.",
+      [
+        "Closed zone valve",
+        "Clogged sprinkler heads",
+        "Empty reservoir"
+      ],
+      "Reservoir and other zones work; all heads pass a flow test and the zone valve is closed. Opening it restores irrigation.",
+      0,
+      1
+    ],
+    [
+      "A workshop's digital caliper reports a negative reading when closed.",
+      [
+        "Incorrect zero setting",
+        "Damaged jaws",
+        "Wrong measurement unit"
+      ],
+      "The jaws close flush and the units are correct; zeroing the caliper removes the negative offset and certified blocks measure correctly.",
+      0,
+      1
+    ],
+    [
+      "A public noticeboard displays an old announcement.",
+      [
+        "Unpublished new announcement",
+        "Local synchronization delay",
+        "Wrong announcement selected"
+      ],
+      "The new notice is published and selected in the central system; the board has not synced since yesterday and synchronizing updates it.",
+      1,
+      0
+    ],
+    [
+      "A rental locker refuses a valid access code.",
+      [
+        "Wrong code",
+        "Expired reservation",
+        "Jammed latch"
+      ],
+      "The controller accepts the code and shows an active reservation; a technician finds the latch jammed and clears it, restoring opening.",
+      2,
+      0
+    ]
+  ]
+}
