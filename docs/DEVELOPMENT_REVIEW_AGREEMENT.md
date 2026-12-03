@@ -1,6 +1,6 @@
 # Development review agreement — submitted worksheets
 
-Status: preliminary audit of eight submitted Google Sheets, 144 response rows per reviewer. All 144 review IDs and displayed task/turn/context/answer fields matched across the two copies within each notebook. This is not yet an independently authenticated human review: confirm authorship and independence, verify against original archived worksheets, and adjudicate disagreements before final reporting. No raw responses, reviewer names, or private links are reproduced here.
+Status: preliminary audit of eight submitted Google Sheets, 144 response rows per reviewer. All 144 review IDs and displayed task/turn/context/answer fields matched across the two copies within each notebook. On December 3, 2026, the project coordinator reported that both reviewers confirmed they manually graded the responses independently and did not use AI to generate their scores. This is reviewer self-report relayed by the coordinator, not independent authentication. Verify against original archived worksheets and adjudicate disagreements before final reporting. No raw responses, reviewer names, or private links are reproduced here.
 
 | Notebook | Dimension | Exact agreements / jointly rated | Unweighted Cohen's kappa |
 | --- | --- | ---: | ---: |
@@ -19,4 +19,4 @@ Descriptive pooled exact agreement = 289/319 = 90.6%; 30 mismatched field rating
 
 The largest disagreement concerns unsupported assertions in Notebook09 (nine one-point discrepancies). The packet's rubric uses 0 = many material unsupported claims, 1 = some, 2 = none. Confirm both reviewers used this direction, then discuss discrepant IDs privately. Preserve the original ratings and store consensus separately. Do not change the original agreement statistic after discussion.
 
-Next: confirm reviewers produced their own judgments without sharing grades or delegating grading to AI; validate archived source inputs and applicability; compare semantic ratings with automatic metrics; report limitations and adjudication separately. These ratings concern development, not held-out evaluation.
+Next: preserve the original scores and the coordinator's reported confirmation; validate archived source inputs and applicability; compare semantic ratings with automatic metrics; report limitations and adjudication separately. These ratings concern development, not held-out evaluation.
