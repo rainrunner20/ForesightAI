@@ -10,8 +10,8 @@ if not exist ".venv\Scripts\python.exe" (
 echo.
 echo ForesightAI Research Launcher
 echo 1. Show saved progress
-echo 2. Run or resume Notebook 09
-echo 3. Run or resume Notebook 09 and shut down after verified export
+echo 2. Run or resume Notebook 10
+echo 3. Run or resume Notebook 10 and shut down after verified export
 echo 4. Exit
 choice /c 1234 /n /m "Choose: "
 if errorlevel 4 exit /b 0
