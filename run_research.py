@@ -13,14 +13,14 @@ import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-NOTEBOOK = ROOT / "notebooks" / "09_Hypothesis_Generation_and_Evaluation.ipynb"
-RESULTS = ROOT / "notebooks" / "ForesightAI_Development09_results"
+NOTEBOOK = ROOT / "notebooks" / "10_Hold_Lure_and_Evidence_Revision.ipynb"
+RESULTS = ROOT / "notebooks" / "ForesightAI_Development10_results"
 EXPECTED = 96
 REQUIRED = {
     "manifest.json", "cases.json", "planned_trials.json", "responses.json",
-    "metrics.csv", "paired.csv",
+    "metrics.csv", "paired.csv", "transitions.csv",
     "trial_summary.csv", "human_review_blank.csv", "review_key_private.json",
-    "development09.png", "README.txt",
+    "development10.png", "README.txt",
 }
 
 
@@ -46,14 +46,14 @@ def verify_archive(path, rows, planned):
 def status():
     checkpoints = sorted(RESULTS.glob("*/responses.json"))
     if not checkpoints:
-        print("No Notebook 09 response checkpoint found on this PC.")
+        print("No Notebook 10 response checkpoint found on this PC.")
     for checkpoint in checkpoints:
         try:
             rows = read_json(checkpoint)
             print(f"{checkpoint.parent.name}: {len(rows)}/{EXPECTED} saved responses")
         except (OSError, ValueError) as exc:
             print(f"{checkpoint.parent.name}: checkpoint unavailable ({exc})")
-    for archive in sorted(RESULTS.glob("ForesightAI_Development09_*.zip")):
+    for archive in sorted(RESULTS.glob("ForesightAI_Development10_*.zip")):
         print(f"Archive present: {archive.name} ({archive.stat().st_size:,} bytes)")
 
 
@@ -78,8 +78,8 @@ def run(args):
         try:
             status()
             # Never overwrite a previously exported run or its review worksheet.
-            if any(RESULTS.glob("ForesightAI_Development09_*.zip")):
-                print("Notebook 09 ZIP already exists. No run started.")
+            if any(RESULTS.glob("ForesightAI_Development10_*.zip")):
+                print("Notebook 10 ZIP already exists. No run started.")
                 print("Inspect the archive before explicitly starting another run.")
                 return 0
             print("Close or restart any VS Code/Jupyter GPU kernel before proceeding.")
