@@ -2,7 +2,7 @@
 
 ## Visual study guide
 
-Place `ForesightAI_Visual_Research_and_Presentation_Guide.pdf` in this directory. The original 18-page guide was prepared before Development10 results were verified; use the latest [research plan](../RESEARCH_PLAN.md#development10-outcome--all-three-development-suites-completed) for the updated findings. PDF upload is still pending; this README is not the PDF.
+[Download the 19-page visual study guide](ForesightAI_Visual_Research_and_Presentation_Guide.pdf). Updated after verified Development10 results; page 19 includes the measured outcomes, actual missing-package trace, and live demo modes. See the [research plan](../RESEARCH_PLAN.md#development10-outcome--all-three-development-suites-completed) for details.
 
 ## Demo: live reasoning, controlled input
 
