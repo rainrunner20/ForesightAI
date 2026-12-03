@@ -8,6 +8,8 @@ Imagine a detective who believes the crowd, overlooks a better explanation and r
 
 ## Start here — choose what you want to do
 
+**[Open the documentation library](docs/README.md)** to read the formatted notes, diagrams, research plan and presentation guide. This repository includes VS Code workspace settings that open Markdown as a readable preview by default on supported versions.
+
 **New reader? [Open Notebook 00 — Start Here: Study Guide](notebooks/00_Start_Here_Study_Guide.ipynb).** One short, read-only walkthrough of all seven chapters, with plain-English steps, actual findings, vocabulary, diagrams and a self-check. No setup or Run All required.
 
 **Current stage: Pilot 01, Development03 and Development05 completed (248 model calls). Notebook 06 completed the analysis; Notebook 07 is the next planned development experiment (144 calls).** No final held-out findings yet.
