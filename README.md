@@ -59,6 +59,10 @@ py -3.12 -m venv .venv
 ```
 
 
+### One-click Windows research launcher (Notebook 07)
+
+Double-click `Run-Research.cmd` in the repository folder, or run `.\\Run-Research.cmd` in PowerShell. Choose progress, run/resume, or run/resume with optional shutdown after the verified local ZIP. Close other model kernels first; use the same machine and environment for checkpoint resumption. Ctrl+C stops the terminal runner; completed responses stay saved. This launcher runs the original Notebook 07 Python cells without VS Code or GPU-heavy plots on screen; it saves the research archive, not executed notebook outputs. It does not run completed chapters, future experiments, or human review automatically. Google Drive upload is separate. Keep the laptop awake and ventilated, never running in a backpack. See [launcher details](notebooks/README.md#one-click-windows-launcher).
+
 ### Optional: rerun or monitor the original Pilot 01 only
 
 After the one-time setup, run from the repository root:
