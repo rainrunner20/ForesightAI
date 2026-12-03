@@ -9,8 +9,8 @@ import shutil
 import tempfile
 import zipfile
 
-PATTERN = re.compile(r"^ForesightAI_(Pilot01|Development03|Development05|Development07)_([0-9a-f]{16})\.zip$")
-COUNTS = {"Pilot01": 56, "Development03": 48, "Development05": 144, "Development07": 144}
+PATTERN = re.compile(r"^ForesightAI_(Pilot01|Development03|Development05|Development07|Development09)_([0-9a-f]{16})\.zip$")
+COUNTS = {"Pilot01": 56, "Development03": 48, "Development05": 144, "Development07": 144, "Development09": 96}
 
 
 def sha256(path):
