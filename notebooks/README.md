@@ -80,3 +80,7 @@ The earlier Colab research branch and `foresight_v2_cases.csv` historical fixtur
 ## Visible outputs and archives
 
 Each active research notebook should display its derived results, charts, and archive inventory. Notebook 02 also exports a separate analysis-only ZIP; it reuses Pilot 01 data without inference. Keep full research archives private and publish only reviewed notebook outputs.
+
+## Notebook 07 school-laptop compatibility
+
+Notebook 07 permits only the observed RTX 4060 Ti to RTX 3070 Laptop GPU and Python 3.12.2 to 3.12.7 differences from Development05. All other recorded settings must match. Alternative runs record exact deviations and a separate role in the manifest, producing a separate checkpoint ID. The original desktop configuration and run ID are unchanged. Complete each run on one machine; do not mix checkpoints or pool runtimes across hardware. If the desktop run completes, prefer that run for the original planned comparison and retain any laptop run as a separate exploratory replication. Use the laptop run for within-machine development comparisons if the original run is unavailable. Final evaluation environment choices must be frozen separately.
