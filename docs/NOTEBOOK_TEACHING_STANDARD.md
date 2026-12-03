@@ -84,3 +84,7 @@ Every notebook starts with a short question, first-reading route, single takeawa
 ## Beginner comprehension gate
 
 Assume readers have no prior NLP or project knowledge. Link [Lesson 00](START_HERE_FUNDAMENTALS.md) at the opening. Use one simple end-to-end example, define jargon inline, explain why every experimental change is necessary, and distinguish real outputs from teaching illustrations. Include a short closed-book mastery check with answers. Verify claims against the actual experiment; readability is a design goal, not a guarantee of mastery without reader feedback. Keep the primary reading path short; put advanced implementation detail in optional labs.
+
+## White-background visual walkthrough standard
+
+Use white backgrounds, dark high-contrast text, large readable labels and restrained accent colors. Embed standalone, notebook-readable visual explanations near the actual concept or result (not just the opening summary). Explain what each diagram means and distinguish measured results from teaching illustrations. Prioritize case-to-prompt-to-score flow, controlled conditions, ranking completeness, decision revision, paired outcomes and actual error anatomy. A useful diagram teaches something the surrounding prose cannot convey as quickly. Provide reusable SVG sources in [teaching visuals](visuals/teaching/README.md). Preserve executed code, recorded outputs and experimental definitions. Do not modify notebooks while their runs are in progress.

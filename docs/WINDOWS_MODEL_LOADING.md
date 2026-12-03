@@ -19,3 +19,7 @@ Get-PSDrive -PSProvider FileSystem | Select-Object Name,@{N='Free_GB';E={[math]:
 Page-file usage values are in MB. Keep local diagnostics private. Microsoft guidance: https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/how-to-determine-the-appropriate-page-file-size-for-64-bit-versions-of-windows and https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/slow-page-file-growth-memory-allocation-errors
 
 Notebook07 preflight can save a manifest before loading the model. A manifest is not proof of completed inference. A successful run prints completed calls and exports the Development07 ZIP. Previous archives remain unchanged.
+
+## VS Code cannot find the notebook kernel
+
+In the repository PowerShell terminal, check that `.venv\Scripts\python.exe` exists. If missing, create it with `py -3.12 -m venv .venv`. Install `ipykernel` and `jupyter` using that exact Python executable, then register it: ` .\.venv\Scripts\python.exe -m ipykernel install --user --name foresightai --display-name "Python 3.12 (ForesightAI)"`. Confirm registration using ` .\.venv\Scripts\python.exe -m jupyter kernelspec list`. Ensure the Python and Jupyter VS Code extensions are installed and enabled. In the command palette select Python: Select Interpreter, enter the full `.venv\Scripts\python.exe` path, reload the window, then use Select Kernel > Python Environments. The displayed custom name may vary. Reading saved notebook results does not require GPU inference.

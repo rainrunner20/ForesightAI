@@ -38,3 +38,7 @@ If you cannot explain a term, use the inline definition, the actual prompt examp
 ## Study for the presentation
 
 Read the new visual study cards at the beginning of each notebook. Rehearse from the [eight-minute presentation guide and cheat sheet](PRESENTATION_GUIDE.md). This draft is based on verified Chapters 01–06 and must be updated after later experiments. See [Windows model loading](WINDOWS_MODEL_LOADING.md) if error 1455 occurs.
+
+## Visual mastery library
+
+See the [white-background teaching diagrams](visuals/teaching/README.md), also embedded in the corresponding chapters. Try explaining each graphic without looking at its caption, then compare your explanation with the evidence and the chapter's limits.
