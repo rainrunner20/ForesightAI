@@ -59,9 +59,9 @@ py -3.12 -m venv .venv
 ```
 
 
-### One-click Windows research launcher (Notebook 07)
+### One-click Windows research launcher (Notebook 09)
 
-Double-click `Run-Research.cmd` in the repository folder, or run `.\\Run-Research.cmd` in PowerShell. Choose progress, run/resume, or run/resume with optional shutdown after the verified local ZIP. Close other model kernels first; use the same machine and environment for checkpoint resumption. Ctrl+C stops the terminal runner; completed responses stay saved. This launcher runs the original Notebook 07 Python cells without VS Code or GPU-heavy plots on screen; it saves the research archive, not executed notebook outputs. It does not run completed chapters, future experiments, or human review automatically. Google Drive upload is separate. Keep the laptop awake and ventilated, never running in a backpack. See [launcher details](notebooks/README.md#one-click-windows-launcher).
+Double-click `Run-Research.cmd` in the repository folder, or run `.\\Run-Research.cmd` in PowerShell. Choose progress, run/resume, or run/resume with optional shutdown after the verified local ZIP. Close other model kernels first; use the same machine and environment for checkpoint resumption. Ctrl+C stops the terminal runner; completed responses stay saved. This launcher runs Notebook 09 Python cells without VS Code or GPU-heavy plots on screen; it saves the research archive, not executed notebook outputs. It does not run completed chapters, future experiments, or human review automatically. Google Drive upload is separate. Keep the laptop awake and ventilated, never running in a backpack. See [launcher details](notebooks/README.md#one-click-windows-launcher).
 
 ### Optional: rerun or monitor the original Pilot 01 only
 
@@ -138,3 +138,5 @@ Earlier planning files and the previous README are preserved on the [pre-cleanup
 Pilot observations are for debugging and development, not generalizable findings. Keep model checkpoint, quantization, decoding, case IDs and full prompts in the run manifest. Validate the original scenarios with teammates; freeze methods before evaluating held-out data. Record failures and negative findings. Human reviewers must verify evidence support and plausible alternatives; citation IDs alone do not prove correctness.
 
 Do not publish raw third-party datasets, private records, credentials, or local result files. No live school network monitoring, device attribution or disruption. Do not claim unimplemented features or measured improvement before evaluation.
+
+**Current research stage:** Notebook 08 analysis completed; [Notebook 09 Suite B development](notebooks/09_Hypothesis_Generation_and_Evaluation.ipynb) is ready for its first local run (96 calls). Refresh the installed sync script to include Development09; use the existing private destination. See [notebook guide](notebooks/README.md).
