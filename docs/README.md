@@ -1,5 +1,10 @@
 # Documentation — choose your goal
 
+**Reading mode:** When you open this repository as a VS Code folder, Markdown files open as formatted previews by default (on supported VS Code versions). No extension or conversion required. Follow the links below just like a textbook. To edit a document, right-click its tab → Reopen Editor With… → Text Editor. If preview mode does not open, use Ctrl+Shift+V in the Markdown text editor. On GitHub, Markdown is rendered automatically.
+
+**Start with [Notebook 00 — Start Here](../notebooks/00_Start_Here_Study_Guide.ipynb)** for the short research story, then use these notes as a reference. None of the notes below require running an experiment.
+
+
 ## 01 — Learn the project (start here)
 
 | Document | When to read |
