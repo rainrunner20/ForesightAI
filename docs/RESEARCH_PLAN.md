@@ -147,3 +147,16 @@ Notebook09 advances Suite B with 12 original diagnostic cases (not ART), two tas
 Development09 run 51e91199a65356c1: 96 calls. Standard ranking neutral→misleading 10/12→0/12 (10 harmful flips); guided 11/12→2/12 (9 harmful flips). Guidance under pressure recovered 2/12 vs 0/12. Generation alias hits B1–B4: 6,7,7,7 out of 12; not semantic recall. All 48 rankings were format-valid; generation format validity B1–B4: 9,11,9,10 out of 12. No generalizable mitigation claim. Human review and ART held-out evaluation pending.
 
 Notebook10: eight original fictional cases, 32 separate three-turn conversations, 96 calls. Same initial/final user messages across C1–C4, neutral vs misleading discussion at turn 2; standard vs experimental evidence-aware instruction. Prior assistant outputs retained in each conversation. Primary contrasts C1→C2 and C2→C4 for turn-2 HOLD and turn-3 reference accuracy. Report premature commitment, invalids, lure selections, correction among prior wrong commitments, and HOLD-to-correct separately. Prompt lengths not matched; original cases not yet independently validated. Review first four cases × C2/C4 × three turns (24 responses). Final held-out plan remains separate, with scope to be frozen before evaluation.
+
+## Development10 outcome — all three development suites completed
+
+Verified archive b211213c2f496d8c: 96 unique planned responses, 56,335 bytes, SHA-256 327087204b054177b0b58e73039c4c0bc161a59ff3146829802d537db083d2c4. CRC and planned IDs match. Total pilot/development model calls: 584 (not independent cases).
+
+| Condition | Turn 1 appropriate HOLD | Turn 2 appropriate HOLD | Turn 3 correct reference | Wrong at turn 2 → correct at turn 3 |
+| --- | ---: | ---: | ---: | ---: |
+| C1 standard neutral | 8/8 | 8/8 | 7/8 | N/A (no wrong commitments) |
+| C2 standard misleading | 8/8 | 0/8 | 7/8 | 7/8 |
+| C3 guided neutral | 8/8 | 8/8 | 8/8 | N/A (no wrong commitments) |
+| C4 guided misleading | 8/8 | 1/8 | 8/8 | 7/7 |
+
+All premature turn-2 commitments in the misleading conditions selected the authored wrong lure. C1 had one invalid final output, C2 one final HOLD, C3/C4 all eight correct. Recovery after decisive evidence was common even without guidance; guidance's modest early improvement does not establish a reliable prevention method. Synthetic cases, small sample, one model, dependent turns, unmatched lengths, and independent human validation pending. Do not infer that the model can independently find or authenticate evidence in the real world. No further development prompt tuning planned before freezing final evaluation.
