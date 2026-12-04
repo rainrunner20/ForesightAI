@@ -107,3 +107,7 @@ The launcher is deliberately restricted to Notebook 09, the approved current exp
 ## Current stage: Notebook 10
 
 [10 — HOLD, lure and evidence revision](10_Hold_Lure_and_Evidence_Revision.ipynb) is the last bounded development experiment: 96 calls in 32 conversations. The Windows launcher targets Notebook10. Refresh the installed sync script from the repository and preserve all earlier ZIPs. Suite B results are summarized in the research plan.
+
+## Next: Notebook 11 — full final evaluation
+
+All 584 development calls are complete. [Notebook 11](11_Final_Held_Out_Evaluation.ipynb) and [final protocol](../docs/FINAL_EVALUATION_11.md) prepare the 1,000-call evaluation. Use **Run-Final-Evaluation.cmd**, not the older Notebook10 launcher. Prepare and validate cases before FREEZE. Final inference and local preflight are pending.
