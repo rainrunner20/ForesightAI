@@ -9,8 +9,8 @@ import shutil
 import tempfile
 import zipfile
 
-PATTERN = re.compile(r"^ForesightAI_(Pilot01|Development03|Development05|Development07|Development09|Development10)_([0-9a-f]{16})\.zip$")
-COUNTS = {"Pilot01": 56, "Development03": 48, "Development05": 144, "Development07": 144, "Development09": 96, "Development10": 96}
+PATTERN = re.compile(r"^ForesightAI_(Pilot01|Development03|Development05|Development07|Development09|Development10|Final11)_([0-9a-f]{16})\.zip$")
+COUNTS = {"Pilot01": 56, "Development03": 48, "Development05": 144, "Development07": 144, "Development09": 96, "Development10": 96, "Final11": 1000}
 
 
 def sha256(path):
@@ -24,7 +24,7 @@ def sha256(path):
 def candidates(repo):
     for base in (repo, repo / "notebooks"):
         for folder in (base, *base.glob("ForesightAI_Pilot01*_results"),
-                       *base.glob("ForesightAI_Development*_results")):
+                       *base.glob("ForesightAI_Development*_results"), *base.glob("ForesightAI_Final11_results")):
             if folder.is_dir():
                 for p in folder.glob("ForesightAI_*.zip"):
                     if PATTERN.fullmatch(p.name):
