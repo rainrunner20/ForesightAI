@@ -31,18 +31,19 @@
       ]
     ],
     [
-      "A digital scale reports exactly 200 grams too much for several certified weights. Removing a tray and zeroing it eliminates the offset.",
-      "Incorrect tare setting",
-      "All certified weights are inaccurate",
+      "An automated report lists a shipment as overdue even though the delivery was recorded before the deadline. The timestamp is stored in UTC but the report compares it to a local-time deadline without conversion.",
+      "Incorrect timestamp conversion",
+      "The shipment was delivered late",
       [
-        "The battery is disconnected",
-        "The scale has no display",
-        "The unit changed to pounds"
+        "The shipment ID is missing",
+        "A duplicate delivery event",
+        "The display has a defective pixel"
       ],
       [
-        "tare",
-        "zero offset",
-        "zeroing"
+        "timezone conversion",
+        "time zone conversion",
+        "utc",
+        "timestamp conversion"
       ]
     ],
     [
@@ -204,15 +205,15 @@
       1
     ],
     [
-      "A plant in a shared garden wilts.",
+      "A community center's booking system refuses a requested room reservation.",
       [
-        "Insufficient water",
-        "Root damage",
-        "Excessive heat"
+        "Conflicting reservation",
+        "Invalid account",
+        "Room unavailable for maintenance"
       ],
-      "The soil probe shows severe dryness; roots are intact and temperature stayed normal. Watering restores the plant's turgor.",
+      "The account is valid and maintenance records are clear; the schedule contains an overlapping confirmed reservation for the same room.",
       0,
-      2
+      1
     ],
     [
       "A train station information sign shows the wrong platform.",
@@ -314,13 +315,13 @@
       1
     ],
     [
-      "A conference projector displays no image.",
+      "A public fountain does not illuminate at dusk.",
       [
-        "Wrong input selected",
-        "Disconnected source cable",
-        "Lamp failure"
+        "Light sensor blocked",
+        "Timer disabled",
+        "Failed bulbs"
       ],
-      "The selected input was HDMI2 while the live source is on HDMI1; selecting HDMI1 displays the image, with cable and lamp unchanged.",
+      "The timer is enabled and the bulbs pass a test; a cover blocks the light sensor's view of the changing daylight. Removing it restores the expected control signal.",
       0,
       2
     ],
@@ -446,13 +447,13 @@
       1
     ],
     [
-      "A workshop's digital caliper reports a negative reading when closed.",
+      "A digital scoreboard shows a result for the wrong team.",
       [
-        "Incorrect zero setting",
-        "Damaged jaws",
-        "Wrong measurement unit"
+        "Swapped team mapping",
+        "Incorrect entered score",
+        "Stale match data"
       ],
-      "The jaws close flush and the units are correct; zeroing the caliper removes the negative offset and certified blocks measure correctly.",
+      "The entry audit and timestamps match the current game; the configuration maps the home identifier to the away display. Correcting the mapping restores the scoreboard.",
       0,
       1
     ],
