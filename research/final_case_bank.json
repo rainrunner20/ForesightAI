@@ -317,11 +317,11 @@
     [
       "A public fountain does not illuminate at dusk.",
       [
-        "Light sensor blocked",
+        "Light sensor affected by nearby spotlight",
         "Timer disabled",
         "Failed bulbs"
       ],
-      "The timer is enabled and the bulbs pass a test; a cover blocks the light sensor's view of the changing daylight. Removing it restores the expected control signal.",
+      "The timer is enabled and bulbs pass a test; a nearby spotlight shines directly on the sensor, which continues reporting daylight. Redirecting the spotlight restores the expected operation.",
       0,
       2
     ],
