@@ -59,3 +59,7 @@ ForesightAI_Development09_*.zip
 # Private Suite C development outputs
 ForesightAI_Development10_results/
 ForesightAI_Development10_*.zip
+
+# Final evaluation private data, checkpoints and exports
+ForesightAI_Final11_results/
+ForesightAI_Final11_*.zip
