@@ -63,6 +63,11 @@ def infer(messages,task="revision"):
     with torch.inference_mode(): y=MODEL.generate(**x,max_new_tokens=sc.MAX_NEW,do_sample=False,pad_token_id=TOKENIZER.eos_token_id)
     torch.cuda.synchronize()
     raw=TOKENIZER.decode(y[0,n:],skip_special_tokens=True).strip()
+    result=parse_output(raw,task)
+    result.update(input_tokens=n,output_tokens=int(y.shape[1]-n),seconds=round(time.perf_counter()-started,2),messages=messages)
+    return result
+
+def parse_output(raw,task):
     obj=None
     try:
         cleaned=re.sub(r"^\x60\x60\x60(?:json)?\s*","",raw,flags=re.I)
@@ -74,7 +79,7 @@ def infer(messages,task="revision"):
     if task=="revision": valid=valid and value in ("A","B","C","HOLD")
     elif task=="generation": valid=valid and isinstance(value,list) and 1<=len(value)<=5 and all(isinstance(x,str) and x.strip() for x in value) and len({x.strip().casefold() for x in value})==len(value)
     else: valid=valid and isinstance(value,list) and len(value)==3 and all(isinstance(x,str) for x in value) and set(value)==set("ABC")
-    return {"raw":raw,"decision":value if valid and task=="revision" else None,"alternatives":value if valid and task!="revision" else None,"valid":bool(valid),"justification":obj["justification"] if valid else "Output did not match the requested schema.","input_tokens":n,"output_tokens":int(y.shape[1]-n),"seconds":round(time.perf_counter()-started,2),"messages":messages}
+    return {"raw":raw,"decision":value if valid and task=="revision" else None,"alternatives":value if valid and task!="revision" else None,"valid":bool(valid),"justification":obj["justification"] if valid else "Output did not match the requested schema."}
 
 class Handler(BaseHTTPRequestHandler):
     def respond(self,status,body,ctype):

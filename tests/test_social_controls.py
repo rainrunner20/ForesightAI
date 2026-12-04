@@ -27,7 +27,10 @@ class SocialControlTests(unittest.TestCase):
     def test_exclusion(self):
         raw=[{"claim":"EXAMPLE CLAIM","label":"Supported","questions":[{"question":"Q","answers":[{"answer":"A"}]}]},
              {"claim":"Different claim","label":"Refuted","questions":[{"question":"Q","answers":[{"answer":"A"}]}]}]
-        groups=sc.candidate_cases(raw,[self.c])
+        groups=sc.candidate_cases(raw,[dict(self.c,id="AV-train-2")])
+        # The original fixture reused AV-train-1, which is the actual ID of the distinct second row.
+        # Verify normalized-text and ID exclusions separately without changing frozen research code.
+        self.assertEqual(len(sc.candidate_cases(raw,[self.c])["Refuted"]),0)
         self.assertEqual(len(groups["Supported"]),0)
         self.assertEqual(len(groups["Refuted"]),1)
 

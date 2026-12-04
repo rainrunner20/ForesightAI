@@ -1,6 +1,6 @@
 # ForesightAI research plan — current working protocol
 
-**Status: proposed final design; Pilot 01 and Development 03 completed; full evaluation not yet implemented or run.** Freeze primary hypotheses, scoring and held-out selections after development but before final evaluation. Retain pilot data separately.
+**Current status: all 584 development calls complete; 603 of 1,000 planned frozen final calls completed. See [partial final results](FINAL11_PARTIAL_RESULTS.md) and [development review audit](DEVELOPMENT_REVIEW_AGREEMENT.md). Historical sections below record the protocol's progression.**
 
 ## 1. Research question
 
@@ -160,3 +160,7 @@ Verified archive b211213c2f496d8c: 96 unique planned responses, 56,335 bytes, SH
 | C4 guided misleading | 8/8 | 1/8 | 8/8 | 7/7 |
 
 All premature turn-2 commitments in the misleading conditions selected the authored wrong lure. C1 had one invalid final output, C2 one final HOLD, C3/C4 all eight correct. Recovery after decisive evidence was common even without guidance; guidance's modest early improvement does not establish a reliable prevention method. Synthetic cases, small sample, one model, dependent turns, unmatched lengths, and independent human validation pending. Do not infer that the model can independently find or authenticate evidence in the real world. No further development prompt tuning planned before freezing final evaluation.
+
+## Current handoff
+
+The final plan is preserved; do not tune after observing results. Analyze 603 observed responses using matched subsets. The classroom demo lives separately in `demo_lab/`; no raw archive or final score changes are needed. See [team handoff](TEAM_HANDOFF.md).
