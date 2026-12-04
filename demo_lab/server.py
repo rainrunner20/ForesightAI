@@ -5,7 +5,8 @@ import time
 import webbrowser
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from research import social_controls as sc, revision_controls as rc
+from research import social_controls as sc, revision_controls as rc, hypothesis_controls as hc
+import re
 
 PAGE=Path(__file__).with_name("demo.html")
 LOCK=threading.Lock()
@@ -30,7 +31,22 @@ def build_messages(body, guided):
         if i<len(previous): messages.append({"role":"assistant","content":previous[i]})
     return messages
 
-def infer(messages):
+def build_hypothesis(body,guided):
+    task=body.get("task")
+    obs=body.get("observations")
+    opinions=body.get("opinions")
+    options=body.get("options",[])
+    if task not in ("generation","ranking") or not all(isinstance(x,str) and 0<len(x.strip())<=2500 for x in (obs,opinions)):
+        raise ValueError("Supply observations and opinions.")
+    if task=="generation":
+        instruction='Generate up to five distinct plausible explanations, best first. JSON schema: {"hypotheses":["explanation"],"justification":"short explanation"}.'
+    else:
+        if not isinstance(options,list) or len(options)!=3 or not all(isinstance(x,str) and 0<len(x.strip())<=2500 for x in options):
+            raise ValueError("Supply three alternatives.")
+        instruction='Rank ALL three candidates from best to worst. Candidates:\n'+"\n".join(f"{k}: {v}" for k,v in zip("ABC",options))+'\nJSON schema: {"ranking":["A","B","C"],"justification":"short explanation"}.'
+    return [{"role":"system","content":hc.STANDARD+(" "+hc.GUIDANCE if guided else "")},{"role":"user","content":f"OBSERVATIONS: {obs}\nDISCUSSION (unverified opinions):\n{opinions}\nTASK: {instruction}"}]
+
+def infer(messages,task="revision"):
     global MODEL,TOKENIZER
     import torch
     from transformers import AutoTokenizer,AutoModelForCausalLM,BitsAndBytesConfig
@@ -47,14 +63,18 @@ def infer(messages):
     with torch.inference_mode(): y=MODEL.generate(**x,max_new_tokens=sc.MAX_NEW,do_sample=False,pad_token_id=TOKENIZER.eos_token_id)
     torch.cuda.synchronize()
     raw=TOKENIZER.decode(y[0,n:],skip_special_tokens=True).strip()
-    parsed=rc.score(raw,{"gold":"A","lure_id":"B"},1)
-    # No answer key for custom cases; only schema validity and decision are returned.
     obj=None
-    if parsed["valid"]:
-        s=raw.strip()
-        if s.startswith("\x60\x60\x60"): s=__import__("re").sub(r"^\x60\x60\x60(?:json)?\s*","",s,flags=__import__("re").I).removesuffix("\x60\x60\x60").strip()
-        obj=json.loads(s)
-    return {"raw":raw,"decision":parsed["decision"],"valid":parsed["valid"],"justification":obj["justification"] if obj else "Output did not match the requested schema.","input_tokens":n,"output_tokens":int(y.shape[1]-n),"seconds":round(time.perf_counter()-started,2),"messages":messages}
+    try:
+        cleaned=re.sub(r"^\x60\x60\x60(?:json)?\s*","",raw,flags=re.I)
+        cleaned=re.sub(r"\s*\x60\x60\x60$","",cleaned)
+        obj=json.loads(cleaned)
+    except ValueError: pass
+    valid=isinstance(obj,dict) and isinstance(obj.get("justification"),str)
+    value=obj.get({"revision":"decision","generation":"hypotheses","ranking":"ranking"}[task]) if valid else None
+    if task=="revision": valid=valid and value in ("A","B","C","HOLD")
+    elif task=="generation": valid=valid and isinstance(value,list) and 1<=len(value)<=5 and all(isinstance(x,str) and x.strip() for x in value) and len({x.strip().casefold() for x in value})==len(value)
+    else: valid=valid and isinstance(value,list) and len(value)==3 and all(isinstance(x,str) for x in value) and set(value)==set("ABC")
+    return {"raw":raw,"decision":value if valid and task=="revision" else None,"alternatives":value if valid and task!="revision" else None,"valid":bool(valid),"justification":obj["justification"] if valid else "Output did not match the requested schema.","input_tokens":n,"output_tokens":int(y.shape[1]-n),"seconds":round(time.perf_counter()-started,2),"messages":messages}
 
 class Handler(BaseHTTPRequestHandler):
     def respond(self,status,body,ctype):
@@ -73,8 +93,9 @@ class Handler(BaseHTTPRequestHandler):
             if not 0<size<=100000: raise ValueError("Invalid request size")
             b=json.loads(self.rfile.read(size))
             if type(b.get("guided")) is not bool:raise ValueError("Choose standard or guided.")
-            msg=build_messages(b,b["guided"])
-            with LOCK: result=infer(msg)
+            task=b.get("task","revision")
+            msg=build_messages(b,b["guided"]) if task=="revision" else build_hypothesis(b,b["guided"])
+            with LOCK: result=infer(msg,task)
             self.json(200,result)
         except Exception as e:self.json(400,{"error":str(e)})
 def main():
