@@ -196,7 +196,7 @@ def prepare():
     cases=ca+cb+cc; trials=ta+tb+tc
     validate_plan(cases,trials)
     plan=dict(protocol="final11-v1",seed=SEED,model="Qwen/Qwen3-4B",revision=sc.REVISION,
-              source_sha256={"AVeriTeC_dev":sha(av),"ART_validation":sha(art),"AVeriTeC_train":sc.stable_hash(train)},
+              source_sha256={"AVeriTeC_dev":sha(av),"ART_validation":sha(art),"AVeriTeC_train_canonical_json":sc.stable_hash(train)},
               source_urls=[AV,ART],code_sha256=code_hashes(),cases=cases,trials=trials,excluded=excluded,
               primary=PRIMARY,limitations="A2/A4/A5 token-matched; A3/A6 and A7/A8 not length-matched. ART two candidates, original B five. B/C length logged not matched. Generation lexical proxy only. Original cases are authored and need pre-inference human validation; pretraining contamination unknown.")
     sc.atomic_json(p,plan)
@@ -320,6 +320,7 @@ def export(rows,rd,plan,manifest,dest):
                             hold_count=int(g.hold.eq(True).sum()),premature_count=int(g.premature.eq(True).sum()),
                             lure_selected=int(g.lure_selected.eq(True).sum()) if suite=="C" else int(g.lure_top1.eq(True).sum()) if task=="ranking" else None,
                             mrr=float(g.reciprocal_rank.mean()) if task=="ranking" else None,
+                            citation_id_validity=float(g.citation_id_validity.dropna().mean()) if suite=="A" else None,
                             median_seconds=g.seconds.median(),max_seconds=g.seconds.max(),mean_input_tokens=g.input_tokens.mean(),mean_output_tokens=g.output_tokens.mean()))
     for (suite,source,task,turn),g in df.groupby(["suite","source","task","turn"]):
         key=metric_key(suite,task)
