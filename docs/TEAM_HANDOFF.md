@@ -23,3 +23,7 @@ Final evaluation stopped at 603 of 1,000 calls; 397 remain unexecuted. Paired ca
 - [Full results](FINAL11_PARTIAL_RESULTS.md)
 - [Review agreement](DEVELOPMENT_REVIEW_AGREEMENT.md)
 - [Demo instructions](../demo_lab/README.md)
+
+## Optional Studio extension
+
+The new default interface is Investigation Studio. It adds real local document retrieval, optional external public search, and a separate experimental QLoRA workflow. No adapter results are assumed until local training and separate evaluation complete. [Extension instructions](STUDIO_EXTENSION.md). The presentation's frozen research counts remain unchanged.

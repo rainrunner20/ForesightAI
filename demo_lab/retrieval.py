@@ -9,7 +9,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode, urlparse, quote
-from urllib.request import Request, urlopen
+from urllib.request import Request, HTTPRedirectHandler
 
 ROOT=Path(__file__).resolve().parents[1]
 PAPERS=ROOT/"local_research"/"papers"
@@ -33,7 +33,7 @@ def chunks(text,size=110,overlap=25):
         block=" ".join(words[i:i+size])
         if block: yield block
         if i+size>=len(words): break
-def corpus():
+def _read_corpus():
     rows=[source(t,l.replace("notes/","docs/"),s,"project method note") for t,l,s in CARDS]
     warnings=[]
     PAPERS.mkdir(parents=True,exist_ok=True)
@@ -58,6 +58,16 @@ def corpus():
             if not count: warnings.append(p.name+": no extractable text (scanned PDFs need OCR outside this app)")
         except Exception as e:warnings.append(p.name+": "+str(e)[:180])
     return rows,warnings
+_CACHE=None
+def corpus():
+    # Cache extracted passages in memory; refresh on file metadata changes.
+    global _CACHE
+    PAPERS.mkdir(parents=True,exist_ok=True)
+    signature=tuple((p.name,p.stat().st_size,p.stat().st_mtime_ns) for p in sorted(PAPERS.iterdir()) if p.is_file() and not p.is_symlink() and p.suffix.lower() in (".pdf",".txt",".md"))
+    if _CACHE is None or _CACHE[0]!=signature:
+        rows,warnings=_read_corpus()
+        _CACHE=(signature,rows,warnings)
+    return _CACHE[1],_CACHE[2]
 def search_local(query,rows,limit=4):
     q=Counter(terms(query)); counts=[Counter(terms(r["title"]+" "+r["text"])) for r in rows]
     df=Counter(t for c in counts for t in c)
@@ -66,8 +76,13 @@ def search_local(query,rows,limit=4):
         score=sum(min(c[t],3)*min(n,2)*math.log(1+len(rows)/(1+df[t])) for t,n in q.items() if c[t])
         if score>0:scored.append((score,r))
     scored.sort(key=lambda x:(-x[0],x[1]["id"]))
-    return [dict(r,relevance=round(s,2)) for s,r in scored[:limit]]
-class NoRedirect(__import__("urllib.request",fromlist=["HTTPRedirectHandler"]).HTTPRedirectHandler):
+    results=[]; titles=Counter()
+    for s,r in scored:
+        if titles[r["title"]]>=2:continue
+        results.append(dict(r,relevance=round(s,2)));titles[r["title"]]+=1
+        if len(results)>=limit:break
+    return results
+class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):return None
 def _get(url,headers=None):
     from urllib.request import build_opener

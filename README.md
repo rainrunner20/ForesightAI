@@ -5,7 +5,8 @@
 ## Start here
 
 - [Team start guide](docs/TEAM_HANDOFF.md) — study, present, and launch.
-- [Live classroom demo](demo_lab/README.md) — local Qwen and recorded replay.
+- [Investigation Studio](demo_lab/README.md) — animated investigation, live Qwen, optional document and internet retrieval.
+- [Experimental QLoRA and RAG extension](docs/STUDIO_EXTENSION.md) — local training workflow, actual source excerpts, separate evaluation.
 - [Verified partial final results](docs/FINAL11_PARTIAL_RESULTS.md) — 603/1,000 calls; matched comparisons.
 - [Development human review](docs/DEVELOPMENT_REVIEW_AGREEMENT.md) — 288 review records, 90.6% pooled exact agreement.
 - [Research plan](docs/RESEARCH_PLAN.md), [notebook index](notebooks/README.md), [final protocol](docs/FINAL_EVALUATION_11.md).
@@ -18,7 +19,7 @@ From the repository root on Windows:
 .\Run-Demo.cmd
 ```
 
-The recorded replay works with Python and no model weights. Open `demo_lab/demo.html` directly for replay-only use without Python. Live mode uses the already installed local CUDA/Qwen environment; close other inference jobs first. No paid API key or Docker is required. Live GPU execution must be tested on the target computer.
+The recorded replay works with Python and no model weights. Open `demo_lab/studio.html` directly for replay-only use without Python. The previous interface remains at `/legacy` or `demo_lab/demo.html`. Live mode uses the already installed local CUDA/Qwen environment; close other inference jobs first. No paid API key or Docker is required. Live GPU execution must be tested on the target computer.
 
 ## Research status
 
@@ -30,7 +31,7 @@ The recorded replay works with Python and no model weights. Open `demo_lab/demo.
 | B | 240 | 151 | Hypothesis generation and ranking |
 | C | 360 | 213 | HOLD, lure and evidence revision |
 
-The human review pertains to development, not the final-stage sample. Final-stage semantic evaluation and independent validation of authored cases remain outstanding. The local app is a research demonstration, not a production decision system, fact checker, or external-data retriever. It shows prompts, outputs and brief justifications, not private model reasoning.
+The human review pertains to development, not the final-stage sample. Final-stage semantic evaluation and independent validation of authored cases remain outstanding. The local app is a research demonstration, not a production decision system or fact checker. The separate Studio extension supports user-selected reference excerpts from local documents, Wikipedia, or optional Brave search. QLoRA training is implemented but unexecuted until the user trains locally; no adapter improvement is established. It shows prompts, outputs and brief justifications, not private model reasoning.
 
 ## Repository layout
 

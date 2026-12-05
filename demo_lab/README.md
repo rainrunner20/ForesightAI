@@ -1,11 +1,21 @@
-# Live classroom demonstration
+# ForesightAI Investigation Studio
 
-Run from the repository root on Windows with the existing CUDA environment:
+From the repository root on Windows, run `Run-Demo.cmd` or:
 
 ```powershell
 .\.venv\Scripts\python.exe -m demo_lab.server
 ```
 
-Open http://127.0.0.1:8765. Recorded replay needs only Python's standard library and the repository; no GPU, API key, Docker or external connection. The HTML itself also works for recorded replay when opened directly. Select Live Qwen for actual inference (requires the existing research packages, cached model or download access, CUDA and enough memory). Close the final research runner first. Live calls do not alter the research archive. Stop with Ctrl+C.
+Open http://127.0.0.1:8765. Recorded replay requires Python's standard library only. Opening `studio.html` directly also works for the GPU-free replay. The previous demo is preserved at http://127.0.0.1:8765/legacy.
 
-This is an educational revision demonstration, not a verified decision product. It accepts three alternative explanations and three successive inputs. Both variants receive the same inputs, retain their own actual response history, and display raw prompts, raw output, schema validity, tokens and latency. The recorded example uses the observed C-final-06 decisions with paraphrased rationales, not invented results. Separate live hypothesis generation and three-choice ranking are available before starting revision. The presenter can edit future evidence until that turn. No source authentication, confidence estimation, external retrieval or hidden chain-of-thought. These custom prompts are demonstrations, not additional benchmark results. Use only fictional, non-sensitive data. Do not bind the server to a public interface.
+## Three workspaces
+
+- **Investigate:** one guided three-turn workflow; live standard, guided and optional completed local adapter outputs; independent hypothesis suggestions and ranking; source selection and precise prompt/response trace.
+- **Research & metrics:** verified partial-final matched comparisons and the development human review. Counts and denominators are explicit. Mixed guidance effects.
+- **Model & training:** actual local adapter status, loss history and separate evaluation results only after files exist. No fabricated training measurements.
+
+Session metrics are measured on completed live revision calls (not a confidence score); replay displays decisions, not synthetic latency. The pipeline follows actual request/response states. The concept labels identify experimental topics, not hidden model thought or per-factor scores.
+
+Optional local RAG uses the project method notes by default and PDFs/text/Markdown placed in ignored `local_research/papers/`. Install `pypdf` for PDFs. Copy the authorized original paper collection from the Drive Desktop sync folder with `Import-Studio-Papers.ps1` (see extension guide). Internet search requires explicit public query and consent: Wikipedia provides background; Brave needs an API key in the server environment and may incur provider charges. Selected excerpts are added to all model arms; no automated verification. No private case text or files are automatically transmitted.
+
+Optional adapter is loaded only when a completed, matching model manifest and weight hash exist. Use the separate QLoRA workflow in [Studio extension](../docs/STUDIO_EXTENSION.md). Stop this server before training or research inference. Use only fictional/non-sensitive data. Server binds to 127.0.0.1; never publish it directly. No final benchmark files modified.

@@ -114,6 +114,7 @@ def load_plan():
     if plan!=build_plan():raise RuntimeError("Prepared plan changed; stop.")
     return plan
 def encode_example(tok,ex):
+    if tok.eos_token_id is None:raise ValueError("Tokenizer has no EOS token")
     prompt=tok(sc.rendered(tok,ex["messages"]),add_special_tokens=False)["input_ids"]
     response=tok(ex["target"],add_special_tokens=False)["input_ids"]+[tok.eos_token_id]
     ids=prompt+response
@@ -154,7 +155,7 @@ def train():
     log=[];updates=0;start=time.perf_counter()
     progress=OUT/"training_progress.json"
     if progress.exists():raise FileExistsError("Previous training progress exists. Preserve it separately before an intentional new attempt.")
-    env=dict(torch=torch.__version__,transformers=transformers.__version__,peft=peft.__version__,bitsandbytes=bitsandbytes.__version__,gpu=torch.cuda.get_device_name(0),compute_dtype=str(dtype))
+    env=dict(training_code_sha256=sha(Path(__file__)),torch=torch.__version__,transformers=transformers.__version__,peft=peft.__version__,bitsandbytes=bitsandbytes.__version__,gpu=torch.cuda.get_device_name(0),compute_dtype=str(dtype))
     for epoch in range(s["epochs"]):
         order=list(range(len(encoded)));random.Random(SEED+epoch).shuffle(order)
         for j in range(0,len(order),s["accumulation"]):
@@ -203,7 +204,8 @@ def evaluate():
     cp=OUT/"evaluation_responses.json"
     rows=read(cp) if cp.exists() else []
     # Refuse to mix outputs from another adapter or edited plan.
-    meta=dict(plan_sha256=manifest["plan_sha256"],adapter_sha256=manifest["adapter_sha256"],model=MODEL_ID,revision=sc.REVISION,torch=torch.__version__,gpu=torch.cuda.get_device_name(0))
+    import transformers,peft,bitsandbytes
+    meta=dict(plan_sha256=manifest["plan_sha256"],adapter_sha256=manifest["adapter_sha256"],model=MODEL_ID,revision=sc.REVISION,torch=torch.__version__,transformers=transformers.__version__,peft=peft.__version__,bitsandbytes=bitsandbytes.__version__,gpu=torch.cuda.get_device_name(0),inference_code_sha256=sha(Path(server.__file__)),evaluation_code_sha256=sha(Path(__file__)))
     ep=OUT/"evaluation_manifest.json"
     if ep.exists() and read(ep)!=meta:raise RuntimeError("Evaluation environment or adapter changed")
     if not ep.exists():write_json(ep,meta)

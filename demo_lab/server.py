@@ -101,6 +101,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status); self.send_header("Content-Type",ctype); self.send_header("Cache-Control","no-store"); self.send_header("X-Content-Type-Options","nosniff"); self.send_header("Content-Length",str(len(body))); self.end_headers(); self.wfile.write(body)
     def json(self,status,obj): self.respond(status,json.dumps(obj,ensure_ascii=False).encode(),"application/json; charset=utf-8")
     def do_GET(self):
+        if self.headers.get("Host")!="127.0.0.1:8765": self.json(403,{"error":"Use the local IP address"});return
         if self.path=="/": self.respond(200,PAGE.read_bytes(),"text/html; charset=utf-8")
         elif self.path=="/legacy": self.respond(200,LEGACY.read_bytes(),"text/html; charset=utf-8")
         elif self.path=="/health": self.json(200,{"ready":True,"model_loaded":MODEL is not None,"adapter_ready":(ADAPTER/"training_manifest.json").is_file(),"brave_ready":bool(os.environ.get("BRAVE_SEARCH_API_KEY"))})

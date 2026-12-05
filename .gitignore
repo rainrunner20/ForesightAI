@@ -63,3 +63,6 @@ ForesightAI_Development10_*.zip
 # Final evaluation private data, checkpoints and exports
 ForesightAI_Final11_results/
 ForesightAI_Final11_*.zip
+
+# Private RAG corpus; never publish local papers or source excerpts
+/local_research/

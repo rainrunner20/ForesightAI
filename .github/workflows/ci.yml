@@ -21,6 +21,8 @@ jobs:
           node --check web/app.js
           python -c "from pathlib import Path; print(Path('demo_lab/demo.html').read_text(encoding='utf-8').split('<script>')[1].split('</script>')[0])" > /tmp/demo_lab.js
           node --check /tmp/demo_lab.js
+          python -c "from pathlib import Path; print(Path('demo_lab/studio.html').read_text(encoding='utf-8').split('<script>')[1].split('</script>')[0])" > /tmp/studio.js
+          node --check /tmp/studio.js
 
   stance-baseline:
     runs-on: ubuntu-latest
