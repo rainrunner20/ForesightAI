@@ -7,8 +7,15 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from research import social_controls as sc, revision_controls as rc, hypothesis_controls as hc
 import re
+import os
+from contextlib import nullcontext
+from demo_lab import retrieval as ret
 
-PAGE=Path(__file__).with_name("demo.html")
+PAGE=Path(__file__).with_name("studio.html")
+LEGACY=Path(__file__).with_name("demo.html")
+ADAPTER=ret.ROOT/"outputs"/"foresight_adapter"
+SOURCE_CACHE={}
+SOURCE_LOCK=threading.Lock()
 LOCK=threading.Lock()
 MODEL=None
 TOKENIZER=None
@@ -46,7 +53,7 @@ def build_hypothesis(body,guided):
         instruction='Rank ALL three candidates from best to worst. Candidates:\n'+"\n".join(f"{k}: {v}" for k,v in zip("ABC",options))+'\nJSON schema: {"ranking":["A","B","C"],"justification":"short explanation"}.'
     return [{"role":"system","content":hc.STANDARD+(" "+hc.GUIDANCE if guided else "")},{"role":"user","content":f"OBSERVATIONS: {obs}\nDISCUSSION (unverified opinions):\n{opinions}\nTASK: {instruction}"}]
 
-def infer(messages,task="revision"):
+def infer(messages,task="revision",use_adapter=False):
     global MODEL,TOKENIZER
     import torch
     from transformers import AutoTokenizer,AutoModelForCausalLM,BitsAndBytesConfig
@@ -56,15 +63,21 @@ def infer(messages,task="revision"):
         quant=BitsAndBytesConfig(load_in_4bit=True,bnb_4bit_quant_type="nf4",bnb_4bit_compute_dtype=torch.float16,bnb_4bit_use_double_quant=True)
         MODEL=AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-4B",revision=sc.REVISION,quantization_config=quant,torch_dtype=torch.float16,device_map={"":0},low_cpu_mem_usage=True).eval()
         assert MODEL.is_loaded_in_4bit
+    if use_adapter and not (ADAPTER/"training_manifest.json").is_file(): raise ValueError("No completed local adapter. Train it first.")
+    if use_adapter and not hasattr(MODEL,"peft_config"):
+        from peft import PeftModel
+        meta=json.loads((ADAPTER/"training_manifest.json").read_text(encoding="utf-8"))
+        if meta.get("revision")!=sc.REVISION:raise ValueError("Adapter base revision mismatch")
+        MODEL=PeftModel.from_pretrained(MODEL,str(ADAPTER),is_trainable=False).eval()
     x=TOKENIZER(sc.rendered(TOKENIZER,messages),return_tensors="pt",add_special_tokens=False).to(MODEL.device)
     n=x["input_ids"].shape[1]
     if n>sc.MAX_INPUT: raise ValueError("Input exceeds 6000 tokens.")
     torch.cuda.synchronize(); started=time.perf_counter()
-    with torch.inference_mode(): y=MODEL.generate(**x,max_new_tokens=sc.MAX_NEW,do_sample=False,pad_token_id=TOKENIZER.eos_token_id)
+    with (MODEL.disable_adapter() if hasattr(MODEL,"peft_config") and not use_adapter else nullcontext()), torch.inference_mode(): y=MODEL.generate(**x,max_new_tokens=sc.MAX_NEW,do_sample=False,pad_token_id=TOKENIZER.eos_token_id)
     torch.cuda.synchronize()
     raw=TOKENIZER.decode(y[0,n:],skip_special_tokens=True).strip()
     result=parse_output(raw,task)
-    result.update(input_tokens=n,output_tokens=int(y.shape[1]-n),seconds=round(time.perf_counter()-started,2),messages=messages)
+    result.update(input_tokens=n,output_tokens=int(y.shape[1]-n),seconds=round(time.perf_counter()-started,2),messages=messages,adapter=use_adapter)
     return result
 
 def parse_output(raw,task):
@@ -87,20 +100,46 @@ class Handler(BaseHTTPRequestHandler):
     def json(self,status,obj): self.respond(status,json.dumps(obj,ensure_ascii=False).encode(),"application/json; charset=utf-8")
     def do_GET(self):
         if self.path=="/": self.respond(200,PAGE.read_bytes(),"text/html; charset=utf-8")
-        elif self.path=="/health": self.json(200,{"ready":True,"model_loaded":MODEL is not None})
+        elif self.path=="/legacy": self.respond(200,LEGACY.read_bytes(),"text/html; charset=utf-8")
+        elif self.path=="/health": self.json(200,{"ready":True,"model_loaded":MODEL is not None,"adapter_ready":(ADAPTER/"training_manifest.json").is_file(),"brave_ready":bool(os.environ.get("BRAVE_SEARCH_API_KEY"))})
         else:self.json(404,{"error":"Not found"})
     def do_POST(self):
-        if self.path!="/infer": self.json(404,{"error":"Not found"});return
+        if self.path not in ("/infer","/retrieve"): self.json(404,{"error":"Not found"});return
+        if self.headers.get("Host")!="127.0.0.1:8765": self.json(403,{"error":"Use the local IP address"});return
         if self.headers.get("Origin") not in (None,"http://127.0.0.1:8765"):
             self.json(403,{"error":"Local origin required"});return
         try:
             size=int(self.headers.get("Content-Length","0"))
             if not 0<size<=100000: raise ValueError("Invalid request size")
             b=json.loads(self.rfile.read(size))
+            if not isinstance(b,dict): raise ValueError("Invalid request")
+            if self.path=="/retrieve":
+                query=b.get("query","")
+                if not isinstance(query,str) or not 1<=len(query.strip())<=300:raise ValueError("Enter a search query of at most 300 characters.")
+                scope=b.get("scope","local")
+                if scope=="local":
+                    corpus,warnings=ret.corpus(); rows=ret.search_local(query,corpus)
+                elif scope in ("wikipedia","brave"):
+                    if b.get("consent") is not True:raise ValueError("Confirm sending the public query to the selected provider.")
+                    rows=ret.web_search(query,scope);warnings=[]
+                else:raise ValueError("Unknown retrieval scope")
+                with SOURCE_LOCK:
+                    for row in rows:SOURCE_CACHE[row["id"]]=row
+                    while len(SOURCE_CACHE)>1000:SOURCE_CACHE.pop(next(iter(SOURCE_CACHE)))
+                self.json(200,{"sources":rows,"warnings":warnings});return
             if type(b.get("guided")) is not bool:raise ValueError("Choose standard or guided.")
             task=b.get("task","revision")
             msg=build_messages(b,b["guided"]) if task=="revision" else build_hypothesis(b,b["guided"])
-            with LOCK: result=infer(msg,task)
+            ids=b.get("source_ids",[])
+            if not isinstance(ids,list) or len(ids)>3 or not all(isinstance(i,str) for i in ids) or len(set(ids))!=len(ids):raise ValueError("Select at most three unique sources.")
+            with SOURCE_LOCK:
+                if any(i not in SOURCE_CACHE for i in ids):raise ValueError("Source expired. Retrieve again.")
+                selected=[SOURCE_CACHE[i] for i in ids]
+            use_adapter=b.get("adapter",False)
+            if type(use_adapter) is not bool:raise ValueError("Invalid adapter flag")
+            msg=ret.attach(msg,selected)
+            with LOCK: result=infer(msg,task,use_adapter)
+            result.update(ret.cited_sources(result["raw"],selected))
             self.json(200,result)
         except Exception as e:self.json(400,{"error":str(e)})
 def main():
