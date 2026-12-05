@@ -67,7 +67,9 @@ def infer(messages,task="revision",use_adapter=False):
     if use_adapter and not hasattr(MODEL,"peft_config"):
         from peft import PeftModel
         meta=json.loads((ADAPTER/"training_manifest.json").read_text(encoding="utf-8"))
-        if meta.get("revision")!=sc.REVISION:raise ValueError("Adapter base revision mismatch")
+        if meta.get("revision")!=sc.REVISION or meta.get("model")!="Qwen/Qwen3-4B":raise ValueError("Adapter base revision mismatch")
+        import hashlib
+        if hashlib.sha256((ADAPTER/"adapter_model.safetensors").read_bytes()).hexdigest()!=meta.get("adapter_sha256"):raise ValueError("Adapter weight hash mismatch")
         MODEL=PeftModel.from_pretrained(MODEL,str(ADAPTER),is_trainable=False).eval()
     x=TOKENIZER(sc.rendered(TOKENIZER,messages),return_tensors="pt",add_special_tokens=False).to(MODEL.device)
     n=x["input_ids"].shape[1]
@@ -102,6 +104,17 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=="/": self.respond(200,PAGE.read_bytes(),"text/html; charset=utf-8")
         elif self.path=="/legacy": self.respond(200,LEGACY.read_bytes(),"text/html; charset=utf-8")
         elif self.path=="/health": self.json(200,{"ready":True,"model_loaded":MODEL is not None,"adapter_ready":(ADAPTER/"training_manifest.json").is_file(),"brave_ready":bool(os.environ.get("BRAVE_SEARCH_API_KEY"))})
+        elif self.path=="/training-status":
+            folder=ret.ROOT/"outputs"/"foresight_training"
+            def load(path,default):
+                return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else default
+            try:
+                progress=load(folder/"training_progress.json",[])
+                manifest=load(ADAPTER/"training_manifest.json",None)
+                evaluation=load(folder/"evaluation_metrics.json",None)
+                self.json(200,{"progress":progress[-100:],"manifest":manifest,"evaluation":evaluation})
+            except (OSError,ValueError):
+                self.json(503,{"error":"Training status temporarily unavailable"})
         else:self.json(404,{"error":"Not found"})
     def do_POST(self):
         if self.path not in ("/infer","/retrieve"): self.json(404,{"error":"Not found"});return
