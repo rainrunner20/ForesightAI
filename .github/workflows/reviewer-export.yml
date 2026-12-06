@@ -1,0 +1,20 @@
+name: One-time reviewer ZIP
+on:
+  push:
+    branches: [review-export-70a0f94]
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 70a0f944935ea0bb76a75c9fb2fe141a18a3a916
+          persist-credentials: false
+      - run: git archive --format=zip --output=ForesightAI_Review_70a0f94.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ForesightAI_Review_70a0f94
+          path: ForesightAI_Review_70a0f94.zip
+          retention-days: 1
