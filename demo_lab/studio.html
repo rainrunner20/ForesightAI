@@ -25,13 +25,51 @@ button{transition:background .18s,border-color .18s,transform .18s}button:not(:d
 .presentation .workspace{grid-template-columns:minmax(280px,.72fr) minmax(0,1.65fr)}.presentation .panel{padding:20px}.presentation .heroRight{display:none}.presentation .head{padding:18px 22px}.presentation .head h1{font-size:30px}.presentation #libraryPanel,.presentation #nextChecks{display:none}.presentation .decision{font-size:23px}.presentation .reason{font-size:17px}.presentation .resultcolumn{padding:12px}.presentation .nav{position:static}.presentation .subtle{font-size:13px}.presentation .head p{font-size:14px}.presentation .flow svg{max-height:165px}.presentation #sessionSummary{font-size:15px}
 .motion-off *, .motion-off *:before,.motion-off *:after{animation:none!important;transition:none!important}
 @media(max-width:880px){main{padding:14px}.head{padding:20px}.heroRight{flex-direction:row;min-width:0;align-self:stretch;justify-content:space-between}.ghostart{width:85px;height:70px}.presentation .workspace{grid-template-columns:1fr}.nav{position:static}.flow svg{max-height:160px}}@media(max-width:420px){.flow text{font-size:13px}.flow .nodeSub{display:none}.flowinfo{flex-wrap:wrap}.head{border-radius:14px}.heroRight{flex-wrap:wrap}}
+/* Visible request-driven animation, not simulated AI reasoning. */
+#radar .radarHero{padding:24px;background:radial-gradient(ellipse at 90% 10%,#184f4b55,transparent 62%),linear-gradient(145deg,#192d43,#101c2c);border:1px solid #315268;border-radius:18px;margin-bottom:16px}
+#radar .radarHero h2{font-size:clamp(24px,3vw,36px);line-height:1.15;margin:6px 0 10px}
+#radar .radarSearchGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.4fr) auto;gap:10px;align-items:end;margin-top:16px}
+#radar .radarSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
+#radar .radarStage{position:relative;min-height:76px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#111e30;overflow:hidden}
+#radar .radarStage b,#radar .radarStage small{display:block}
+#radar .radarStage.active{border-color:var(--mint);background:#163a39}
+#radar .radarStage.active:after{content:"";position:absolute;bottom:0;left:0;width:35%;height:3px;background:var(--mint);animation:radarScan 1.1s linear infinite}
+#radar .radarStage.done{border-color:#398c76}
+#radar .radarStage.done b{color:var(--mint)}
+#radar .radarStage.failed{border-color:var(--red)}
+#radar .radarStats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 16px}
+#radar .radarStats .stat b{font-size:26px;color:var(--mint)}
+#radar .radarColumns{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;align-items:start}
+#radarFeed{max-height:520px;overflow:auto;padding-right:4px}
+#radarFeed .source,#radarLedgerResult .source{animation:radarIn .4s both;animation-delay:calc(var(--entry,0)*45ms)}
+#radar .ledgerBar{height:6px;border-radius:5px;background:#294156;overflow:hidden;margin-top:8px}
+#radar .ledgerBar span{height:100%;display:block;background:var(--mint);transform-origin:left;animation:radarGrow .65s both}
+#radar .radarBriefReady{animation:radarIn .45s both}
+#radar details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+#radar summary{cursor:pointer;color:var(--cyan);font-weight:650}
+#radar .radarCTA{width:100%;font-size:16px;margin-top:12px}
+@keyframes radarScan{from{transform:translateX(-110%)}to{transform:translateX(390%)}}
+@keyframes radarIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes radarGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#challenge .notice,#challengeLog p{animation:radarIn .35s both}
+@media(max-width:760px){#radar .radarSearchGrid,#radar .radarColumns{grid-template-columns:1fr}#radar .radarSteps{grid-template-columns:repeat(2,1fr)}#radar .radarHero{padding:16px}}
+@media(prefers-reduced-motion:reduce){#radar *,#challenge *{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <header class="head"><div class="heroCopy"><div class="eyebrow">CSC 733 · NLP RESEARCH LAB</div><h1>ForesightAI <span style="color:var(--mint)">Investigation Studio</span></h1><p>Does an AI follow the crowd, or follow the evidence? Explore the same case across different model approaches.</p><div class="studio-tools"><button id="presentMode" aria-pressed="false">Presentation mode</button><button id="motionToggle" aria-pressed="true">Animations on</button><a class="pill" href="https://github.com/rainrunner20/ForesightAI/blob/main/docs/TEAM_HANDOFF.md" target="_blank" rel="noopener">Project guide</a></div></div><div class="heroRight"><svg id="ghost" class="ghostart" viewBox="0 0 150 120" aria-hidden="true"><defs><linearGradient id="ghostFill" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f2faff"/><stop offset=".68" stop-color="#aad8ef"/><stop offset="1" stop-color="#73b9cf"/></linearGradient></defs><ellipse class="ghostshadow" cx="75" cy="108" rx="32" ry="6" fill="#77e6cb"/><g class="ghostorbit"><ellipse cx="75" cy="55" rx="63" ry="40" fill="none" stroke="#a6d8fa" stroke-opacity=".3" stroke-dasharray="3 7"/><circle cx="138" cy="55" r="3.5" fill="#77e6cb"/><circle cx="12" cy="55" r="2.5" fill="#93c7ff"/></g><g class="ghostbody"><path d="M39 84V54C39 28 54 15 75 15S111 28 111 54V84Q109 98 100 88Q92 78 84 89Q75 99 66 89Q58 79 50 88Q41 98 39 84Z" fill="url(#ghostFill)" stroke="#e9f7ff" stroke-width="1.8"/><g class="eyes" fill="#122e48"><ellipse cx="63" cy="55" rx="4.2" ry="6.2"/><ellipse cx="88" cy="55" rx="4.2" ry="6.2"/><path d="M70 67Q75 72 81 67" stroke="#122e48" stroke-width="2" stroke-linecap="round" fill="none"/></g><circle cx="56" cy="65" r="4" fill="#ffc6cb" opacity=".75"/><circle cx="95" cy="65" r="4" fill="#ffc6cb" opacity=".75"/></g><path class="sparkle" d="M120 19l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffd28d"/><path class="sparkle" d="M20 76l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#93c7ff"/></svg><span class="pill"><span class="dot"></span><span id="connection">Offline replay available</span></span></div></header>
-<nav class="nav" aria-label="Workspace"><button data-tab="challenge" class="active">01 · Mystery challenge</button><button data-tab="radar">02 · Hype vs. Reality</button><button data-tab="investigate">03 · Investigate with AI</button><button data-tab="research">04 · Research lab</button><button data-tab="training">05 · Under the hood</button></nav>
-<section id="challenge"><div class="panel"><div class="eyebrow">PLAY FIRST · LEARN THE SCIENCE AFTER</div><h2>Can you resist the rumor?</h2><p>A fictional mystery. Make a decision before the next clue arrives. Try to avoid blaming anyone without enough evidence.</p><div class="workspace"><section class="panel"><h3 id="challengeTitle"></h3><div id="challengeClue" class="notice"></div><p>What is the best-supported explanation right now?</p><div id="challengeChoices" class="row"></div><p id="challengeFeedback" role="status"></p><button id="challengeNext" class="primary" disabled>Reveal next clue</button> <button id="challengeReset">Start over</button></section><section class="panel"><h3>Your decision timeline</h3><div id="challengeLog"></div><div class="notice">HOLD means wait for better evidence. Repetition is not independent proof. This activity grades your choices against the authored fictional case; it does not simulate AI scores.</div><p>Want to challenge real Qwen? Open <strong>Investigate with AI</strong>, choose Live Qwen, then the missing museum item or office connectivity scenario. Offline recorded Qwen replay uses a separate reservation case.</p></section></div></div></section>
-<section id="radar" hidden><div class="panel"><div class="eyebrow">REAL-WORLD NARRATIVES · USER-REQUESTED SEARCH</div><h2>Hype vs. Reality</h2><p>Explore what people are saying without confusing popularity with proof. Search current public discussion or paste excerpts. Nothing is automatically verified.</p>
-<div class="workspace"><div><section class="panel"><h3>1 · Collect the discussion</h3><label for="radarQuery">Public topic or search query</label><input id="radarQuery" placeholder="e.g. software outage or product recall" maxlength="300"><label for="radarProvider">Source</label><select id="radarProvider"><option value="hn">Hacker News comments (no key)</option><option value="bluesky">Bluesky posts (public search, access may vary)</option><option value="x">X / Twitter (developer token)</option><option value="reddit">Reddit submissions (approved OAuth access)</option><option value="web">Web/news snippets (Brave key)</option></select><div class="row" style="margin-top:10px"><button id="radarSearch" class="primary">Search live</button><button id="radarClear">Clear feed</button><button id="radarSample">Try product review example</button></div><p class="subtle">One request, up to 20 results. Not a continuous stream or representative poll. Only your public query is sent externally; never enter personal information.</p><label for="radarPaste">Or paste public excerpts (one post per line)</label><textarea id="radarPaste" maxlength="10000" placeholder="Paste tweets, Reddit comments, headlines or other excerpts here."></textarea><button id="radarAdd">Add pasted excerpts</button><p id="radarStatus" role="status"></p></section><section class="panel"><h3>2 · Review the feed</h3><p id="radarCounts"></p><p class="subtle">Exact normalized text repeats only; not semantic agreement, bot detection or proof of independent sources. Select up to eight excerpts for both models.</p><div id="radarFeed"></div></section></div>
-<div><section class="panel"><h3>3 · Evidence ledger</h3><p>See what the preprocessing layer measured before Qwen reads the discussion.</p><label class="check"><input type="checkbox" id="radarNeural"> Optional neural analysis (MiniLM similarity + DeBERTa NLI, downloads local CPU models)</label><button id="radarLedger">Build evidence ledger</button><div id="radarLedgerResult"><p>Select posts and build the ledger.</p></div><p class="subtle">Exact repetitions are collapsed; near matches and predicted contradictions are only flags. Authority words and details are heuristic hints, not evidence scores. A minority report is a candidate for review, not a verified alternative.</p></section><section class="panel"><h3>4 · Ask better questions</h3><label for="radarQuestion">What are you investigating?</label><input id="radarQuestion" maxlength="300" placeholder="What could explain this event?"><label for="radarEvidence">Evidence you have checked (optional)</label><textarea id="radarEvidence" maxlength="1500" placeholder="Official documents, tests, or direct observations. These are your notes, not independently verified by the app."></textarea><label for="radarMethod">Comparison mode</label><select id="radarMethod"><option value="hybrid">Standard vs. hybrid ForesightAI</option><option value="prompt">Standard vs. prompt guidance only</option></select><button id="radarAnalyze" class="primary">Generate decision briefs</button><p id="radarAnalysisStatus" role="status"></p><p class="subtle">Both arms use the same selected source excerpts. Hybrid mode sends a deduplicated ledger and guidance; prompt-only mode changes instructions alone. These are product comparisons, not frozen benchmark results. Requires the local Qwen GPU server.</p></section><section class="panel"><h3>5 · Decision briefs</h3><div class="cards"><div id="radarBaseline" class="resultcolumn"><h3>Standard Qwen</h3><p>Awaiting analysis.</p></div><div id="radarGuided" class="resultcolumn"><h3>ForesightAI (guided)</h3><p>Awaiting analysis.</p></div></div><div class="notice">These are model-generated hypotheses and suggested checks, not fact verification or calibrated confidence. No guarantee that guidance improves the answer.</div></section></div></div></div></section>
+<nav class="nav" aria-label="Workspace"><button data-tab="radar" class="active">Live social &amp; news</button><button data-tab="challenge">Play a mystery</button><button data-tab="investigate">AI investigation</button><button data-tab="research">Research</button><button data-tab="training">Advanced</button></nav>
+<section id="challenge" hidden><div class="panel"><div class="eyebrow">PLAY FIRST · LEARN THE SCIENCE AFTER</div><h2>Can you resist the rumor?</h2><p>A fictional mystery. Make a decision before the next clue arrives. Try to avoid blaming anyone without enough evidence.</p><div class="workspace"><section class="panel"><h3 id="challengeTitle"></h3><div id="challengeClue" class="notice"></div><p>What is the best-supported explanation right now?</p><div id="challengeChoices" class="row"></div><p id="challengeFeedback" role="status"></p><button id="challengeNext" class="primary" disabled>Reveal next clue</button> <button id="challengeReset">Start over</button></section><section class="panel"><h3>Your decision timeline</h3><div id="challengeLog"></div><div class="notice">HOLD means wait for better evidence. Repetition is not independent proof. This activity grades your choices against the authored fictional case; it does not simulate AI scores.</div><p>Want to challenge real Qwen? Open <strong>Investigate with AI</strong>, choose Live Qwen, then the missing museum item or office connectivity scenario. Offline recorded Qwen replay uses a separate reservation case.</p></section></div></div></section>
+<section id="radar">
+<div class="radarHero"><div class="eyebrow">FORESIGHTAI · LIVE NARRATIVE INVESTIGATION</div><h2>What is everyone saying — and what are they missing?</h2><p>Search public discussions and news. Organize repeated information, consider alternatives, and find out what to check next.</p>
+<div class="radarSearchGrid"><div><label for="radarQuery">Search a topic</label><input id="radarQuery" placeholder="e.g. software outage, product recall, AI news" maxlength="300"></div><div><label for="radarProvider">Source</label><select id="radarProvider"><option value="hn">Hacker News · comments</option><option value="bluesky">Bluesky · posts</option><option value="x">X / Twitter · key</option><option value="reddit">Reddit · OAuth</option><option value="gdelt">GDELT · news headlines</option><option value="factcheck">Google Fact Check · key</option><option value="web">Brave · search key</option></select></div><button id="radarSearch" class="primary">Search live</button></div>
+<div class="row" style="margin-top:12px"><button id="radarSample">Try an example</button><button id="radarClear">Clear feed</button></div><p id="radarStatus" role="status" style="margin-top:8px">Start with a search or the fictional product review example.</p>
+<details><summary>Paste social posts instead</summary><label for="radarPaste">One excerpt per line</label><textarea id="radarPaste" maxlength="10000" placeholder="Paste public tweets, comments, headlines or reviews."></textarea><button id="radarAdd">Add excerpts</button></details>
+<details><summary>Search limits and privacy</summary><p>One public search at a time, up to 20 results. No continuous stream, representative poll or automatic fact verification. Only the query you approve is sent externally; do not use private information. Open headlines and fact-check snippets in context.</p></details></div>
+<div class="radarSteps" id="radarStages" aria-label="Processing stages"><div class="radarStage"><b>1 · Collect</b><small>Gather posts and articles</small></div><div class="radarStage"><b>2 · Organize</b><small>Detect repeated information</small></div><div class="radarStage"><b>3 · Compare</b><small>Run standard and hybrid AI</small></div><div class="radarStage"><b>4 · Decide</b><small>Review possible next steps</small></div></div>
+<div class="radarStats"><div class="stat"><small>Collected excerpts</small><b id="radarTotal">0</b></div><div class="stat"><small>Distinct texts</small><b id="radarDistinct">0</b></div><div class="stat"><small>Exact repeats</small><b id="radarRepeats">0</b></div></div>
+<div class="radarColumns"><div><section class="panel"><h3>Discussion feed</h3><p id="radarCounts"></p><p class="subtle">Select up to eight excerpts. The first eight are selected automatically.</p><div id="radarFeed"></div></section></div>
+<div><section class="panel"><h3>Investigate this topic</h3><label for="radarQuestion">What do you want to know?</label><input id="radarQuestion" maxlength="300" placeholder="What could explain this event?"><details><summary>Optional: add evidence or change AI settings</summary><label for="radarEvidence">Your evidence notes (not independently verified)</label><textarea id="radarEvidence" maxlength="1500" placeholder="Official documents, test results, direct observations."></textarea><label for="radarMethod">Compare methods</label><select id="radarMethod"><option value="hybrid">Standard vs. hybrid ForesightAI</option><option value="prompt">Standard vs. prompt-only guidance</option></select><label class="check"><input type="checkbox" id="radarNeural"> Advanced neural similarity &amp; contradiction detection (first use downloads CPU models)</label></details><button id="radarAnalyze" class="primary radarCTA">Investigate with AI</button><button id="radarLedger" class="radarCTA">Just organize the posts</button><p id="radarAnalysisStatus" role="status">No AI response yet.</p><p class="subtle">Live AI requires local Qwen on GPU. Organizing posts does not require a GPU.</p></section>
+<section class="panel"><h3>What we found in the discussion</h3><div id="radarLedgerResult"><p>Organize the posts to reveal repeats and details worth checking.</p></div><details><summary>How this works</summary><p>Only exact normalized duplicates are collapsed. Similarity, authority words, detail hints and NLI contradictions are signals to inspect, not proof. Counts describe the selected sample, not public opinion.</p></details></section>
+<section class="panel"><h3>Decision brief</h3><div id="radarGuided" class="resultcolumn"><h3>ForesightAI</h3><p>Awaiting analysis.</p></div><details><summary>Compare against standard Qwen</summary><div id="radarBaseline" class="resultcolumn"><h3>Standard Qwen</h3><p>Awaiting analysis.</p></div></details><p class="subtle">Model-generated alternatives and next checks, not verified facts or calibrated confidence. Guidance can still fail.</p></section></div></div></section>
 <section id="investigate" hidden>
 <div class="panel compact"><div class="row"><button id="replay" class="selected">Recorded demo</button><button id="live">Live Qwen</button><button id="reset">Reset session</button><span id="modeNote" class="pill">Recorded research case · no GPU needed</span></div><p id="modeExplanation" class="subtle">Real saved decisions from a fictional booking scenario. Explanations are paraphrased. No live model is running.</p></div>
 <div class="cards" style="margin-bottom:15px"><div class="stat"><small>Completed model calls</small><b>1,187</b><small>584 development + 603 partial final</small></div><div class="stat"><small>Human review agreement</small><b>90.6%</b><small>289/319 development rating pairs</small></div><div class="stat"><small>Final-stage appropriate HOLD</small><b>0/10 → 5/10</b><small>Standard → guided; matched middle turns</small></div></div><div class="workspace"><div>
@@ -147,14 +185,16 @@ $("challengeNext").onclick=()=>{if(challengeIndex<2){challengeIndex++;challengeR
 $("challengeReset").onclick=()=>{challengeIndex=0;challengeAnswers=[];challengeRender()};
 challengeRender();
 let radarPosts=[],radarSelected=new Set(),radarBusy=false;
+function radarStage(active=-1,done=0,failed=-1){[...$("radarStages").children].forEach((e,i)=>{e.className="radarStage"+(i===failed?" failed":i===active?" active":i<done?" done":"");e.setAttribute("aria-current",i===active?"step":"false")})}
 function radarKey(t){return t.normalize("NFKC").toLowerCase().trim().replace(/\s+/g," ")}
 function radarRender(){
  let count=new Map();for(const p of radarPosts){let k=radarKey(p.text);count.set(k,(count.get(k)||0)+1)}
- $("radarCounts").textContent=radarPosts.length+" excerpts · "+count.size+" distinct texts · "+(radarPosts.length-count.size)+" exact repeats · "+radarSelected.size+"/8 selected";
+ $("radarTotal").textContent=radarPosts.length;$("radarDistinct").textContent=count.size;$("radarRepeats").textContent=radarPosts.length-count.size;
+ $("radarCounts").textContent=radarSelected.size+"/8 selected";
  $("radarFeed").replaceChildren();
  radarPosts.forEach((p,i)=>{
   const card=make("div","","source"),label=make("label","","check"),check=document.createElement("input");
-  check.type="checkbox";check.checked=radarSelected.has(i);check.disabled=radarBusy;
+  card.style.setProperty("--entry",Math.min(i,10));check.type="checkbox";check.checked=radarSelected.has(i);check.disabled=radarBusy;
   check.onchange=()=>{if(check.checked&&radarSelected.size>=8){check.checked=false;return}if(check.checked)radarSelected.add(i);else radarSelected.delete(i);ledgerDirty();radarRender()};
   label.append(check,make("strong",p.provider));card.append(label,make("small",(p.created||"No source timestamp")+" · "+count.get(radarKey(p.text))+" matching text(s)"),make("p",p.text));
   if(p.url&&/^https?:\/\//.test(p.url)){let a=make("a","Open original");a.href=p.url;a.target="_blank";a.rel="noopener noreferrer";card.append(a)}
@@ -164,17 +204,17 @@ function radarRender(){
  $("radarLedger").disabled=radarBusy||!radarSelected.size;
  $("radarAnalyze").disabled=radarBusy||!radarSelected.size;
 }
-function ledgerDirty(){$("radarLedgerResult").replaceChildren(make("p","Selection changed — rebuild ledger."));$("radarAnalysisStatus").textContent="Inputs changed; previous results may be stale."}
-function radarAppend(rows){ledgerDirty();for(const p of rows){if(radarPosts.length>=60)break;if(p.url&&radarPosts.some(q=>q.url===p.url))continue;radarPosts.push(p);if(radarSelected.size<8)radarSelected.add(radarPosts.length-1)}radarRender()}
+function ledgerDirty(){$("radarLedgerResult").replaceChildren(make("p","Ready to organize selected posts."));$("radarGuided").replaceChildren(make("h3","ForesightAI"),make("p","Awaiting analysis."));$("radarBaseline").replaceChildren(make("h3","Standard Qwen"),make("p","Awaiting analysis."));$("radarAnalysisStatus").textContent="Ready when you are.";radarStage(-1,radarPosts.length?1:0)}
+function radarAppend(rows){ledgerDirty();for(const p of rows){if(radarPosts.length>=60)break;if(p.url&&radarPosts.some(q=>q.url===p.url))continue;radarPosts.push(p);if(radarSelected.size<8)radarSelected.add(radarPosts.length-1)}radarStage(-1,radarPosts.length?1:0);radarRender()}
 $("radarAdd").onclick=()=>{let rows=$("radarPaste").value.split(/\r?\n/).map(t=>t.trim()).filter(Boolean).slice(0,20).map(text=>({provider:"Pasted excerpt",text:text.slice(0,1000),url:"",created:""}));radarAppend(rows);$("radarStatus").textContent="Added pasted excerpts; not authenticated.";$("radarPaste").value=""};
-$("radarClear").onclick=()=>{ledgerDirty();radarPosts=[];radarSelected.clear();$("radarStatus").textContent="Feed cleared.";radarRender()};
+$("radarClear").onclick=()=>{ledgerDirty();radarPosts=[];radarSelected.clear();$("radarStatus").textContent="Feed cleared.";radarStage();radarRender()};
 $("radarSearch").onclick=async()=>{
  const q=$("radarQuery").value.trim(),provider=$("radarProvider").value;
  if(!q){$("radarStatus").textContent="Enter a public topic.";return}
  if(!confirm("Send this public query to the selected search provider? Do not include private information."))return;
- radarBusy=true;radarRender();$("radarStatus").textContent="Searching public results…";
- try{let data=await api("/social",{provider,query:q,consent:true});radarAppend(data.posts);$("radarStatus").textContent=data.posts.length+" results returned · "+new Date().toLocaleTimeString()+". Results may be incomplete.";if(!$("radarQuestion").value)$("radarQuestion").value=q}
- catch(e){$("radarStatus").textContent=e.message+" You can paste excerpts instead."}
+ radarBusy=true;radarRender();radarStage(0);$("radarStatus").textContent="Searching public results…";
+ try{let data=await api("/social",{provider,query:q,consent:true});radarAppend(data.posts);$("radarStatus").textContent=data.posts.length+" results returned · "+new Date().toLocaleTimeString()+". Results may be incomplete.";$("radarQuestion").value=q}
+ catch(e){radarStage(-1,0,0);$("radarStatus").textContent=e.message+" You can paste excerpts instead."}
  finally{radarBusy=false;radarRender()}
 };
 $("radarSample").onclick=()=>{
@@ -188,11 +228,11 @@ $("radarSample").onclick=()=>{
 function radarTexts(){return [...radarSelected].sort((a,b)=>a-b).map(i=>radarPosts[i].text.slice(0,500))}
 function renderLedger(r){
  const el=$("radarLedgerResult");el.replaceChildren(make("p",r.posts+" selected excerpts → "+r.distinct+" distinct texts · "+r.repeats+" exact repeats removed in hybrid arm"),make("small",r.method));
- for(const g of r.groups){
-  const card=make("div","","source");card.append(make("strong",g.id+" · "+g.count+" excerpt(s)"),make("p",g.text),make("small","Members "+g.members.join(", ")+(g.authority_hint?" · Authority word":"")+(g.detail_hint?" · Detail/link hint":"")));
+ for(const [i,g] of r.groups.entries()){
+  const card=make("div","","source");card.style.setProperty("--entry",i);const bar=make("div","","ledgerBar"),fill=document.createElement("span");fill.style.width=(g.count/r.posts*100)+"%";bar.append(fill);card.append(make("strong",g.id+" · "+g.count+" excerpt(s)"),make("p",g.text),make("small","Members "+g.members.join(", ")+(g.authority_hint?" · Authority word":"")+(g.detail_hint?" · Detail/link hint":"")));
   if(r.dominant.includes(g.id))card.append(make("p","Most repeated text in selected sample"));
   if(r.minority.includes(g.id))card.append(make("p","Less-repeated detail worth checking"));
-  el.append(card)
+  card.append(bar);el.append(card)
  }
  for(const x of r.similar)el.append(make("p",x.ids.join(" ↔ ")+" · "+x.label+" ("+x.similarity+")"));
  for(const x of r.conflicts)el.append(make("p",x.ids.join(" ↔ ")+" · "+x.label));
@@ -202,14 +242,14 @@ $("radarLedger").onclick=async()=>{
  const neural=$("radarNeural").checked;
  if(!serverReady){$("radarLedgerResult").textContent="Start Run-Demo.cmd for the Python ledger. Offline exact-repeat counts remain available.";return}
  if(neural&&!confirm("Download/load the optional public NLP models locally on CPU? No selected post text is sent to Hugging Face."))return;
- radarBusy=true;radarRender();$("radarLedgerResult").textContent="Processing selected texts…";
- try{renderLedger(await api("/ledger",{posts:radarTexts(),neural}))}
- catch(e){$("radarLedgerResult").textContent=e.message+" Try lightweight mode."}
+ radarBusy=true;radarRender();radarStage(1,1);$("radarLedgerResult").textContent="Processing selected texts…";
+ try{renderLedger(await api("/ledger",{posts:radarTexts(),neural}));radarStage(-1,2)}
+ catch(e){radarStage(-1,1,1);$("radarLedgerResult").textContent=e.message+" Try lightweight mode."}
  finally{radarBusy=false;radarRender()}
 };
-$("radarNeural").onchange=ledgerDirty;
+$("radarNeural").onchange=ledgerDirty;$("radarMethod").onchange=ledgerDirty;$("radarEvidence").onchange=ledgerDirty;$("radarQuestion").onchange=ledgerDirty;
 function radarOutput(id,title,r){
- let el=$(id);el.replaceChildren(make("h3",title),make("p",r.assessment));
+ let el=$(id);el.classList.remove("radarBriefReady");el.replaceChildren(make("h3",title),make("p",r.assessment));void el.offsetWidth;el.classList.add("radarBriefReady");
  if(r.valid){el.append(make("h4","Competing explanations"));r.alternatives.forEach(x=>el.append(make("p","• "+x)));el.append(make("h4","What to check next"));r.next_checks.forEach(x=>el.append(make("p","• "+x)))}
  el.append(make("small",r.valid?"Model response · not independently verified":"Invalid response format"));
  let d=document.createElement("details"),s=make("summary","Exact prompt and raw response"),pre=make("pre",JSON.stringify({messages:r.messages,raw:r.raw},null,2));d.append(s,pre);el.append(d)
@@ -223,17 +263,18 @@ $("radarAnalyze").onclick=async()=>{
  try{
  if(method==="hybrid"){
   if(neural&&!confirm("Download/load optional CPU NLP models locally?"))return;
-  $("radarAnalysisStatus").textContent="Building independent evidence ledger…";
+  radarStage(1,1);$("radarAnalysisStatus").textContent="Building independent evidence ledger…";
   renderLedger(await api("/ledger",{posts,neural}))
  }
+ radarStage(2,method==="hybrid"?2:1);
  for(const guided of [false,true]){
   $("radarAnalysisStatus").textContent=guided?"Running ForesightAI…":"Running standard Qwen…";
   const r=await api("/narrative",{topic,evidence,posts,guided,method,neural});
   radarOutput(guided?"radarGuided":"radarBaseline",guided?(method==="hybrid"?"ForesightAI (hybrid)":"ForesightAI (prompt only)"):"Standard Qwen",r)
  }
- $("radarAnalysisStatus").textContent="Both models returned. Compare the explanations and suggested checks."
+ radarStage(-1,4);$("radarAnalysisStatus").textContent="Both models returned. Review the decision brief."
 }
- catch(e){$("radarAnalysisStatus").textContent=e.message}
+ catch(e){const active=[...$("radarStages").children].findIndex(e=>e.classList.contains("active"));radarStage(-1,Math.max(active,0),active);$("radarAnalysisStatus").textContent=e.message}
  finally{radarBusy=false;radarRender()}
 };
 radarRender();

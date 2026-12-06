@@ -3,7 +3,7 @@ import html
 import os
 import re
 from datetime import datetime, timezone
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlparse
 from urllib.error import HTTPError
 from demo_lab import retrieval as ret, narrative
 
@@ -60,6 +60,24 @@ def search(provider, query):
                     stamp = datetime.fromtimestamp(p["created_utc"], timezone.utc).isoformat() if isinstance(p.get("created_utc"), (int,float)) else ""
                     rows.append(row("Reddit submission (not comments)", str(p.get("title",""))+" "+str(p.get("selftext","")),
                                     "https://www.reddit.com"+path, stamp))
+        elif provider == "gdelt":
+            data = ret._get("https://api.gdeltproject.org/api/v2/doc/doc?" + urlencode(
+                {"query":query,"mode":"artlist","format":"json","maxrecords":20,"timespan":"7d","sort":"DateDesc"}))
+            for p in data.get("articles",[]):
+                url=p.get("url","")
+                if urlparse(url).scheme in ("http","https"):
+                    rows.append(row("GDELT news headline (not full article)",p.get("title"),url,p.get("seendate")))
+        elif provider == "factcheck":
+            key=os.environ.get("GOOGLE_FACT_CHECK_API_KEY")
+            if not key: raise ValueError("Set GOOGLE_FACT_CHECK_API_KEY in the local terminal.")
+            data=ret._get("https://factchecktools.googleapis.com/v1alpha1/claims:search?" + urlencode(
+                {"query":query,"pageSize":20}), {"X-Goog-Api-Key":key})
+            for claim in data.get("claims",[]):
+                for review in claim.get("claimReview",[]):
+                    url=review.get("url","")
+                    if urlparse(url).scheme in ("http","https"):
+                        publisher=review.get("publisher",{}).get("name","Publisher")
+                        rows.append(row("Published fact-check snippet",str(claim.get("text",""))+" — "+publisher+": "+str(review.get("textualRating","No rating")),url,review.get("reviewDate")))
         elif provider == "web":
             for p in ret.web_search(query, "brave"):
                 rows.append(row("Web search snippet", p["title"]+" — "+p["text"], p["url"]))
