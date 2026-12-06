@@ -65,3 +65,33 @@ class JourneyTests(unittest.TestCase):
         self.assertEqual(len(calls),2)
         self.assertFalse(r["valid"])
         self.assertIsNone(r["decision"])
+
+    def test_labeled_lines(self):
+        raw="H1: a\nH2: b\nH3: c\nDECISION: H2\nREASON: observed x\nREFS: C1, E1\nNEXT: inspect records"
+        r=journey.parse(raw)
+        self.assertTrue(r["valid"])
+        self.assertEqual(r["output_format"],"labeled_lines")
+        self.assertEqual(r["decision"],"H2")
+        self.assertEqual(r["refs"],["C1","E1"])
+        self.assertFalse(journey.parse(raw.replace("DECISION: H2","DECISION: H1|H2|H3|HOLD"))["valid"])
+        self.assertFalse(journey.parse(raw.replace("H3: c\n",""))["valid"])
+
+    def test_exact_missing_bracket_shape(self):
+        raw='{"hypotheses":["H1: repetitive jobs","H2: changing work","H3: increased demand","decision":"H2","reason":"mixed excerpts","refs":["P4","P5"],"next":"inspect roles"}'
+        r=journey.parse(raw)
+        self.assertTrue(r["valid"])
+        self.assertTrue(r["recovered"])
+        self.assertEqual(r["decision"],"H2")
+        self.assertEqual(r["raw"],raw)
+        self.assertEqual(r["hypotheses"][1],"changing work")
+        self.assertFalse(journey.parse(raw[:-1])["valid"])
+
+    def test_retries_nondecision_format_error(self):
+        calls=[]
+        def fake(msg,task,adapter):
+            calls.append(msg)
+            return journey.parse("invalid" if len(calls)==1 else "H1: a\nH2: b\nH3: c\nDECISION: HOLD\nREASON: insufficient\nREFS: NONE\nNEXT: inspect")
+        r=journey.run_with_retry(fake,[{"role":"user","content":"question"}])
+        self.assertEqual(r["attempt_count"],2)
+        self.assertEqual(r["decision"],"HOLD")
+        self.assertEqual(r["initial_attempt"]["raw"],"invalid")
