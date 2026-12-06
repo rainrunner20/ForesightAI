@@ -2,7 +2,7 @@
 
 **Read first: [00 — Start Here: Study Guide](00_Start_Here_Study_Guide.ipynb).** A read-only chapter-by-chapter companion with a consistent question → method → result → meaning → action format. No GPU or notebook execution required.
 
-**Current chapter: Notebook 07 — structured evidence verification.** Results are pending verification. The desktop can run the experiment while a laptop reads the committed notebooks. Do not start another GPU experiment or relocate private result folders while a run is active.
+**Current status:** all 584 development calls completed; Notebook 11 contains 603 of 1,000 planned final calls. See [verified partial final results](../docs/FINAL11_PARTIAL_RESULTS.md). The following sections preserve historical run guidance; do not rerun experiments simply to present.
 
 Pilot 01 completed on the local RTX 4060 Ti. For studying prior results, start with [Notebook 02 — Pilot Results Analysis](02_Pilot_Results_Analysis.ipynb), which explains the original 56 calls and needs no new inference. The [Pilot 01 executable notebook](01_Preliminary_Pilot.ipynb) remains available.
 
@@ -26,7 +26,7 @@ Each active notebook starts with a one-minute ELI5 summary, followed by visual e
 
 ## First run
 
-Follow the [Windows quick start](../README.md#windows-quick-start). Use Python 3.12 and CUDA-enabled PyTorch in the repository's .venv environment. In VS Code, select that kernel and Run All. The setup cell prints your GPU and the absolute results folder. The model uses 4-bit NF4 weights, double quantization, FP16 computation and greedy non-thinking generation.
+Follow the [Studio extension setup guide](../docs/STUDIO_EXTENSION.md). Use Python 3.12 and CUDA-enabled PyTorch in the repository's .venv environment. In VS Code, select that kernel and Run All. The setup cell prints your GPU and the absolute results folder. The model uses 4-bit NF4 weights, double quantization, FP16 computation and greedy non-thinking generation.
 
 The first run downloads the original checkpoint before quantizing it. Close games and GPU-heavy applications. If CUDA is unavailable or memory runs out, stop and share the exact error; don't change precision or silently switch to CPU. Pilot 01 completed on the local GPU; other environments still need verification.
 
@@ -77,7 +77,7 @@ The repository ignores the result directory and generated archives. Do not push 
 
 ## Older notebooks
 
-The earlier Colab research branch and `foresight_v2_cases.csv` historical fixture remain preserved for reference; the fixture is not used in the seven current notebooks. It is not maintained as the current pilot; avoid mixing FP16 and NF4 outputs as if they were identical experimental conditions.
+The earlier Colab research branch remains available. The unused historical `foresight_v2_cases.csv` is preserved on the [pre-polish archive branch](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-studio-polish-2026-12-05/notebooks), not in main. It is not maintained as the current pilot; avoid mixing FP16 and NF4 outputs as if they were identical experimental conditions.
 
 ## Visible outputs and archives
 
@@ -108,6 +108,6 @@ The launcher is deliberately restricted to Notebook 09, the approved current exp
 
 [10 — HOLD, lure and evidence revision](10_Hold_Lure_and_Evidence_Revision.ipynb) is the last bounded development experiment: 96 calls in 32 conversations. The Windows launcher targets Notebook10. Refresh the installed sync script from the repository and preserve all earlier ZIPs. Suite B results are summarized in the research plan.
 
-## Next: Notebook 11 — full final evaluation
+## Notebook 11 — original final evaluation protocol (historical)
 
-All 584 development calls are complete. [Notebook 11](11_Final_Held_Out_Evaluation.ipynb) and [final protocol](../docs/FINAL_EVALUATION_11.md) prepare the 1,000-call evaluation. Use **Run-Final-Evaluation.cmd**, not the older Notebook10 launcher. Prepare and validate cases before FREEZE. Final inference and local preflight are pending.
+All 584 development calls are complete. [Notebook 11](11_Final_Held_Out_Evaluation.ipynb) and [final protocol](../docs/FINAL_EVALUATION_11.md) prepare the 1,000-call evaluation. Use **Run-Final-Evaluation.cmd**, not the older Notebook10 launcher. Prepare and validate cases before FREEZE. The final run stopped at 603 calls. Preserve existing checkpoints and original dependencies.

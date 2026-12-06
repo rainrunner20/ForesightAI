@@ -19,7 +19,11 @@ From the repository root on Windows:
 .\Run-Demo.cmd
 ```
 
-The recorded replay works with Python and no model weights. Open `demo_lab/studio.html` directly for replay-only use without Python. The previous interface remains at `/legacy` or `demo_lab/demo.html`. Live mode uses the already installed local CUDA/Qwen environment; close other inference jobs first. No paid API key or Docker is required. Live GPU execution must be tested on the target computer.
+The recorded replay works with Python and no model weights. Open `demo_lab/studio.html` directly for replay-only use without Python. The previous local interface remains at `/legacy`. The retired static dashboard is on the backup branch. The manual GitHub Pages workflow now publishes Studio as replay-only. Live mode uses the already installed local CUDA/Qwen environment; close other inference jobs first. No paid API key or Docker is required. Live GPU execution must be tested on the target computer.
+
+### Presentation controls
+
+Click **Play full replay** for the recorded case, **Presentation mode** for larger results, or **Animations off** for reduced motion. The floating ghost is a decorative status guide; animated paths reflect the actual UI request sequence. Live mode requires the local server. Session JSON export is manual and local only; review it for private inputs before sharing.
 
 ## Research status
 
@@ -40,6 +44,8 @@ The human review pertains to development, not the final-stage sample. Final-stag
 - `notebooks/`: research history and analysis.
 - `docs/`: team handoff, research results, plans and historical notes.
 - `tests/`: CPU checks; live CUDA is separate.
-- `web/` and `foresight_ai/`: earlier prototypes retained for reproducibility.
+- `foresight_ai/`: earlier tested Python utilities retained for reproducibility.
+- `web/` and `simulations/`: archive pointers; obsolete static assets removed from main.
+- [Complete repository map](docs/REPOSITORY_MAP.md).
 
 Private data, raw benchmark archives, review worksheets and keys stay in authorized Drive storage. Older guides describe historical stages; this page supersedes stale progress labels. See the [archive branch](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-pilot-cleanup-2026-12-01) for earlier repository history.

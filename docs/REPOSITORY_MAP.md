@@ -1,39 +1,22 @@
-# Where everything belongs
+# Repository map — current delivery
 
-## Current project (use these first)
+| Folder/file | Purpose |
+|---|---|
+| `Run-Demo.cmd` | Start the maintained website locally |
+| `demo_lab/studio.html` | Self-contained animated UI, replay, research dashboard and training status |
+| `demo_lab/server.py` | Local Qwen inference and retrieval API |
+| `demo_lab/retrieval.py` | Private local paper lookup and optional explicit public search |
+| `demo_lab/training.py` | Separate QLoRA experiment (prepare/train/evaluate/status) |
+| `notebooks/` | Numbered 00–11 research and analysis notebooks; historical execution preserved |
+| `research/` | Frozen research modules and case bank |
+| `docs/` | Current handoff, results, research protocol, teaching and presentation |
+| `tests/` | Unit tests for both current and retained research tools |
+| `tools/` | Existing private Drive research sync |
+| `foresight_ai/` | Earlier tested Python utilities retained for compatibility |
+| `web/`, `simulations/` | Pointers to retired prototype assets |
 
-```text
-ForesightAI/
-  README.md                  Start here
-  notebooks/                 Numbered research lessons and experiments
-  research/                  Helpers used by current development notebooks
-  docs/                      Learning, research, presentation, run guidance
-    visuals/                 Original explanatory figures
-    legacy/                  Earlier prototype documentation
-  tests/                     Current and historical automated checks
-  data/                      Small synthetic fixtures; local benchmark caches
-  .github/                   Automated checks and manual deployment
-```
+## Archive
 
-## Earlier prototype (retained for compatibility)
+The earlier standalone dashboard, NetLogo source and old scenario CSV are preserved at [archive/pre-studio-polish-2026-12-05](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-studio-polish-2026-12-05). Removed from main: `web/app.js`, `web/styles.css`, `web/index.html`, `web/visual-lab.html`, `web/assets/icon.svg`, `simulations/echo_chamber.nls`, `notebooks/foresight_v2_cases.csv`. The old local demo HTML remains intentionally because the existing server serves it at /legacy. Older docs with redirect notices remain to preserve links. Original Git history is intact; no force push.
 
-```text
-  foresight_ai/              Previous Python engine and utilities
-  web/                       Previous static dashboard
-  simulations/               Earlier agent-based simulation
-  notebooks/foresight_v2_cases.csv
-                             Historical scenario fixture; not a current experiment input
-  run_pilot.py               Pilot 01 runner/monitor; not a Notebook 07 runner
-  pyproject.toml              Earlier Python package and optional dependencies
-  .env.example                Earlier provider configuration template
-```
-
-These items are not removed or moved: imports, test discovery, deployment workflows, historical links and ongoing desktop runs rely on established paths. Review the older code before integrating any component into the eventual application.
-
-## Private local files — not part of GitHub
-
-The model cache, `.venv`, downloaded benchmark data, run checkpoints, private human-review worksheets and research ZIPs stay local or in authorized private storage. The result directories are deliberately ignored by Git. Do not move them during an experiment: notebook helpers locate prior runs at established paths. The notebook ZIP is the source of truth; publish only reviewed derived outputs. 
-
-## How to navigate
-
-For study, use the root README, the numbered notebooks and [learning path](LEARNING_PATH.md). For coding, use research and tests. For the eight-minute class presentation, use [presentation guide](PRESENTATION_GUIDE.md). For older experiments, use [legacy documentation](legacy/README.md). No new research claims were made by reorganizing the files.
+Private outputs, checkpoints, model adapters, environment and PDFs are ignored by Git; no deletion or migration. The frozen modules, training module and inference server remain byte-identical so existing resume checks are not invalidated. UI animations represent actual request states and observed outputs, not hidden reasoning. Read [team handoff](TEAM_HANDOFF.md) before presenting.
