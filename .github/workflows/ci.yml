@@ -36,3 +36,22 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_stance_models.py' -v
       - name: Compile optional BERT runner without downloading weights
         run: python -m compileall -q foresight_ai
+
+  docker-replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose configuration
+        run: docker compose --profile gpu config --quiet
+      - name: Build and run replay image
+        run: docker compose up -d --build --wait replay
+      - name: Verify container isolation and offline replay
+        run: |
+          curl --fail --silent http://127.0.0.1:8765/ | grep 'Investigation Studio' > /dev/null
+          curl --fail --silent http://127.0.0.1:8765/health | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["mode"]=="replay" and d["ready"] is False'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8765/infer)" = 403
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://127.0.0.1:8765/retrieve)" = 403
+          docker compose exec -T replay sh -c 'test "$(id -u)" != 0 && test ! -e /app/.env && test ! -e /app/.venv && test ! -e /app/notebooks && test ! -e /app/outputs/foresight_adapter'
+      - name: Stop container
+        if: always()
+        run: docker compose --profile gpu down

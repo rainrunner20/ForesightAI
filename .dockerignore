@@ -1,0 +1,11 @@
+# Deny by default. Nothing from the private corpus, outputs, notebook archives,
+# model cache, .venv, or .env is part of the build context.
+**
+!Dockerfile
+!demo_lab/
+!demo_lab/*.py
+!demo_lab/*.html
+!research/
+!research/social_controls.py
+!research/revision_controls.py
+!research/hypothesis_controls.py

@@ -3,6 +3,7 @@
 | Folder/file | Purpose |
 |---|---|
 | `Run-Demo.cmd` | Start the maintained website locally |
+| `Dockerfile`, `compose.yaml`, `Run-Docker.ps1` | Optional replay and GPU container launch |
 | `demo_lab/studio.html` | Self-contained animated UI, replay, research dashboard and training status |
 | `demo_lab/server.py` | Local Qwen inference and retrieval API |
 | `demo_lab/retrieval.py` | Private local paper lookup and optional explicit public search |

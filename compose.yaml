@@ -1,0 +1,66 @@
+name: foresightai
+services:
+  replay:
+    build:
+      context: .
+      target: replay
+    image: foresightai:replay
+    ports:
+      - "127.0.0.1:8765:8765"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=32m"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request as u; assert json.load(u.urlopen('http://127.0.0.1:8765/health',timeout=3))['mode']=='replay'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  gpu:
+    profiles: [gpu]
+    build:
+      context: .
+      target: gpu
+      args:
+        TORCH_VERSION: "${FORESIGHT_TORCH_VERSION:-2.9.1}"
+        TORCH_INDEX: "${FORESIGHT_TORCH_INDEX:-https://download.pytorch.org/whl/cu126}"
+        TRANSFORMERS_VERSION: "${FORESIGHT_TRANSFORMERS_VERSION:-4.57.3}"
+        PEFT_VERSION: "${FORESIGHT_PEFT_VERSION:-0.18.0}"
+        ACCELERATE_VERSION: "${FORESIGHT_ACCELERATE_VERSION:-1.12.0}"
+        BNB_VERSION: "${FORESIGHT_BNB_VERSION:-0.48.2}"
+    image: foresightai:gpu
+    ports:
+      - "127.0.0.1:8765:8765"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=1g"]
+    environment:
+      BRAVE_SEARCH_API_KEY: "${BRAVE_SEARCH_API_KEY:-}"
+    volumes:
+      - hf_cache:/cache/huggingface
+      - type: bind
+        source: ./local_research/papers
+        target: /app/local_research/papers
+        read_only: true
+      - type: bind
+        source: ./outputs
+        target: /app/outputs
+        read_only: true
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request as u; assert json.load(u.urlopen('http://127.0.0.1:8765/health',timeout=3))['ready']"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 90s
+volumes:
+  hf_cache:

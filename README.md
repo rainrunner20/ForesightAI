@@ -6,6 +6,7 @@
 
 - [Team start guide](docs/TEAM_HANDOFF.md) — study, present, and launch.
 - [Investigation Studio](demo_lab/README.md) — animated investigation, live Qwen, optional document and internet retrieval.
+- [Docker quick start](docs/DOCKER.md) — optional reproducible replay and NVIDIA GPU runtime.
 - [Experimental QLoRA and RAG extension](docs/STUDIO_EXTENSION.md) — local training workflow, actual source excerpts, separate evaluation.
 - [Verified partial final results](docs/FINAL11_PARTIAL_RESULTS.md) — 603/1,000 calls; matched comparisons.
 - [Development human review](docs/DEVELOPMENT_REVIEW_AGREEMENT.md) — 288 review records, 90.6% pooled exact agreement.
@@ -19,7 +20,15 @@ From the repository root on Windows:
 .\Run-Demo.cmd
 ```
 
-The recorded replay works with Python and no model weights. Open `demo_lab/studio.html` directly for replay-only use without Python. The previous local interface remains at `/legacy`. The retired static dashboard is on the backup branch. The manual GitHub Pages workflow now publishes Studio as replay-only. Live mode uses the already installed local CUDA/Qwen environment; close other inference jobs first. No paid API key or Docker is required. Live GPU execution must be tested on the target computer.
+The recorded replay works with Python and no model weights. Open `demo_lab/studio.html` directly for replay-only use without Python. The previous local interface remains at `/legacy`. The retired static dashboard is on the backup branch. The manual GitHub Pages workflow now publishes Studio as replay-only. Live mode uses the already installed local CUDA/Qwen environment; close other inference jobs first. No paid API key or Docker is required for replay; Docker is now an optional launch method. Live GPU execution must be tested on the target computer.
+
+### Optional Docker launch (Windows)
+
+```powershell
+.\Run-Docker.ps1 -Mode Replay
+```
+
+For live Qwen with Docker Desktop's WSL2 NVIDIA GPU support: ` .\Run-Docker.ps1 -Mode Gpu ` (without the surrounding spaces). Stop the native server and other GPU jobs first. [Docker instructions](docs/DOCKER.md). Docker runtime is separate from frozen research and existing training.
 
 ### Presentation controls
 

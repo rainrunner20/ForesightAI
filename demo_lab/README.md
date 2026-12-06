@@ -23,3 +23,7 @@ Optional adapter is loaded only when a completed, matching model manifest and we
 ## Presentation polish
 
 Use Presentation mode to enlarge decision cards and hide secondary panels, Animations on/off to control motion, and Play full replay to show all three turns. The animated ghost and diagram represent request progress, not model internals. Returned model cards appear as each request finishes; metrics and history update only when a complete turn succeeds. Save session JSON exports current local demo results manually. This file can contain private inputs; do not publish it. The elapsed timer is UI wall time (replay playback time when offline), distinct from measured model latency. GitHub Pages is replay-only; use the local server for inference and retrieval.
+
+## Docker (optional)
+
+See [Docker instructions](../docs/DOCKER.md). Replay uses only Python and has no access to private files. GPU mode mounts local papers and completed outputs read-only, reuses a persistent model cache, and uses the same live API and adapter hash checks. This is a separate Linux demo environment; do not resume frozen Windows evaluations inside it.
