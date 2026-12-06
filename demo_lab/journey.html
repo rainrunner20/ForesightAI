@@ -49,7 +49,7 @@ function marks(e){
   if(!e)return [];
   const d=e.data||{},m=[];
   const add=(i,state)=>m.push({i,state,e});
-  if(e.type==="GROUP"&&d.count>1){add(0,"observed");add(1,"hint")}
+  if(e.type==="GROUP"&&d.count>1){add(0,d.simulated?"setup":"observed");add(1,d.simulated?"setup":"hint")}
   if(e.type==="FLAG"){
     if(d.label==="Most-repeated text")add(1,"hint");
     if(d.label==="Less-repeated detail hint")add(2,"hint");
@@ -170,7 +170,7 @@ function reportAt(){
     block("Important limitation",recordedMode?"Recorded research decisions; explanations paraphrased.":"These are model-generated explanations, not independently verified facts. Agreement does not establish correctness.");
   }
   const groups=visible.filter(e=>e.round===r&&e.type==="GROUP"),postsNow=visible.filter(e=>e.round===r&&e.type==="POST");
-  if(groups.length)block("What we organized",postsNow.length+" selected posts; "+groups.length+" distinct normalized texts; "+groups.reduce((n,e)=>n+Math.max(0,e.data.count-1),0)+" repeat copies grouped.");
+  if(groups.length)block(historicalMode?"Illustrated text grouping":"What we organized",postsNow.length+" selected posts; "+groups.length+" distinct normalized texts; "+groups.reduce((n,e)=>n+Math.max(0,e.data.count-1),0)+" repeat copies grouped.");
   const flags=visible.filter(e=>e.round===r&&e.type==="FLAG");if(flags.length)block("Warning signs",flags.map(e=>e.data.id+" · "+e.data.label).join("; "));
   const changes=visible.filter(e=>e.type==="CHANGE");if(changes.length)block("What changed",changes.map(e=>labels[e.data.arm]+": "+e.data.text).join("; "));
   $("worldwrap").classList.remove("closed");queueLinks();
@@ -262,8 +262,9 @@ $("historyCase").onclick=()=>{
   events.push(event("POST",0,"Documented initial observation.",{id:"P1",provider:"Historical observation",text:"Windows computers suffered widespread crashes on July 19, 2024."}));
   for(let i=2;i<=5;i++)events.push(event("POST",0,"Simulated rumor for teaching; not a historical quotation.",{id:"P"+i,provider:"Simulated comment",text:"It must be a cyberattack!"}));
   events.push(event("POST",0,"Simulated technician clue.",{id:"P6",provider:"Simulated comment",text:"A technician suspects a recent software update. Check the change records."}));
-  events.push(event("GROUP",1,"Four simulated identical comments.",{id:"C1",text:"It must be a cyberattack!",count:4,members:["P2","P3","P4","P5"]}));
-  events.push(event("GROUP",1,"Distinct simulated lead.",{id:"C2",text:"Check the software change records.",count:1,members:["P6"]}));
+  events.push(event("GROUP",1,"Four simulated identical comments.",{id:"C1",text:"It must be a cyberattack!",count:4,members:["P2","P3","P4","P5"],simulated:true}));
+  events.push(event("GROUP",1,"Distinct historical observation.",{id:"C2",text:"Windows computers suffered widespread crashes on July 19, 2024.",count:1,members:["P1"],simulated:true}));
+  events.push(event("GROUP",1,"Distinct simulated lead.",{id:"C3",text:"A technician suspects a recent software update. Check the change records.",count:1,members:["P6"],simulated:true}));
   events.push(event("CASE_LURE",2,"The rumor is a designed distraction in this reconstruction.",{text:"Simulated cyberattack speculation; not verified evidence."}));
   events.push(event("HISTORY_WAIT",4,"Teaching illustration of uncertainty, not an actual model decision.",{text:"Possible causes include a cyberattack, a faulty software update or infrastructure failure. The initial clues do not settle the question."}));
   round=2;events.push(event("ROUND",0,"Reveal the documented finding.",{}));
