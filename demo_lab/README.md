@@ -27,3 +27,21 @@ Use Presentation mode to enlarge decision cards and hide secondary panels, Anima
 ## Docker (optional)
 
 See [Docker instructions](../docs/DOCKER.md). Replay uses only Python and has no access to private files. GPU mode mounts local papers and completed outputs read-only, reuses a persistent model cache, and uses the same live API and adapter hash checks. This is a separate Linux demo environment; do not resume frozen Windows evaluations inside it.
+
+
+## Mystery challenge and Hype vs. Reality
+
+The default offline mystery asks the audience to choose before each clue arrives; it grades human choices against an authored fictional case, not simulated AI probabilities. The existing Investigate tab runs actual recorded or live Qwen comparisons.
+
+Hype vs. Reality supports public topic search through Hacker News (Algolia comments, no token), Bluesky (public search, access may vary), X (recent search), Reddit (submissions only, not thread comments), and Brave web snippets. Paste public excerpts line-by-line for offline use. No arbitrary URL fetching, scraping, or private data upload. Exact normalized text repeats are counted, not semantic narrative clusters or evidence quality. Results are bounded samples, not public opinion statistics. Select up to eight excerpts and enter an investigation question; optional evidence notes are user supplied, not authenticated. Live comparison uses the same selected texts for both Qwen prompts, with experimental guidance on one arm. It returns alternatives and suggested checks, not fact verification or confidence scores. The original benchmark prompts and results are unchanged.
+
+Run the native server with Run-Demo.cmd. For optional providers set environment variables in PowerShell before launching:
+
+```powershell
+$env:X_BEARER_TOKEN = "<your developer bearer token>"
+$env:REDDIT_ACCESS_TOKEN = "<your approved OAuth access token>"
+$env:BRAVE_SEARCH_API_KEY = "<your Brave key>"
+.\Run-Demo.cmd
+```
+
+Only use credentials you are authorized to use; never commit them. Provider terms, availability, rate limits and costs apply. The live searches are user-triggered snapshots, not streaming or automatic monitoring. Replay-only Docker and GitHub Pages support the offline mystery and pasted-text repeat counts but not live network or Qwen calls. Native integration is the first target; optional Docker GPU credentials require explicit configuration.

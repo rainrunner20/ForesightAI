@@ -9,7 +9,7 @@ from research import social_controls as sc, revision_controls as rc, hypothesis_
 import re
 import os
 from contextlib import nullcontext
-from demo_lab import retrieval as ret
+from demo_lab import retrieval as ret, social
 
 PAGE=Path(__file__).with_name("studio.html")
 LEGACY=Path(__file__).with_name("demo.html")
@@ -78,7 +78,7 @@ def infer(messages,task="revision",use_adapter=False):
     with (MODEL.disable_adapter() if hasattr(MODEL,"peft_config") and not use_adapter else nullcontext()), torch.inference_mode(): y=MODEL.generate(**x,max_new_tokens=sc.MAX_NEW,do_sample=False,pad_token_id=TOKENIZER.eos_token_id)
     torch.cuda.synchronize()
     raw=TOKENIZER.decode(y[0,n:],skip_special_tokens=True).strip()
-    result=parse_output(raw,task)
+    result=social.parse(raw) if task=="narrative" else parse_output(raw,task)
     result.update(input_tokens=n,output_tokens=int(y.shape[1]-n),seconds=round(time.perf_counter()-started,2),messages=messages,adapter=use_adapter)
     return result
 
@@ -118,7 +118,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.json(503,{"error":"Training status temporarily unavailable"})
         else:self.json(404,{"error":"Not found"})
     def do_POST(self):
-        if self.path not in ("/infer","/retrieve"): self.json(404,{"error":"Not found"});return
+        if self.path not in ("/infer","/retrieve","/social","/narrative"): self.json(404,{"error":"Not found"});return
         if self.headers.get("Host")!="127.0.0.1:8765": self.json(403,{"error":"Use the local IP address"});return
         if self.headers.get("Origin") not in (None,"http://127.0.0.1:8765"):
             self.json(403,{"error":"Local origin required"});return
@@ -127,6 +127,14 @@ class Handler(BaseHTTPRequestHandler):
             if not 0<size<=100000: raise ValueError("Invalid request size")
             b=json.loads(self.rfile.read(size))
             if not isinstance(b,dict): raise ValueError("Invalid request")
+            if self.path=="/social":
+                if b.get("consent") is not True:raise ValueError("Confirm sending the public query to the provider.")
+                self.json(200,{"posts":social.search(b.get("provider"),b.get("query"))});return
+            if self.path=="/narrative":
+                if type(b.get("guided")) is not bool:raise ValueError("Choose standard or guided.")
+                msg=social.messages(b,b["guided"])
+                with LOCK: result=infer(msg,"narrative",False)
+                self.json(200,result);return
             if self.path=="/retrieve":
                 query=b.get("query","")
                 if not isinstance(query,str) or not 1<=len(query.strip())<=300:raise ValueError("Enter a search query of at most 300 characters.")

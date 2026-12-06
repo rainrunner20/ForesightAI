@@ -2,6 +2,10 @@
 
 **Can dominant social narratives cause a language model to commit to the wrong explanation when evidence is incomplete?**
 
+## Product experience
+
+Start with **Mystery challenge** (offline audience participation), then **Hype vs. Reality** (live public discussion search or pasted excerpts, exact repetition counts, and optional Qwen comparison). The original Investigation Studio, research metrics and model tools remain accessible. These product extensions are separate from the frozen research. [Setup and limits](demo_lab/README.md).
+
 ## Start here
 
 - [Team start guide](docs/TEAM_HANDOFF.md) — study, present, and launch.
