@@ -45,3 +45,10 @@ $env:BRAVE_SEARCH_API_KEY = "<your Brave key>"
 ```
 
 Only use credentials you are authorized to use; never commit them. Provider terms, availability, rate limits and costs apply. The live searches are user-triggered snapshots, not streaming or automatic monitoring. Replay-only Docker and GitHub Pages support the offline mystery and pasted-text repeat counts but not live network or Qwen calls. Native integration is the first target; optional Docker GPU credentials require explicit configuration.
+
+
+### Hybrid evidence ledger (product extension)
+
+Hype vs. Reality now has a separate Python NLP layer: exact normalized repeat groups with member IDs, TF-IDF/cosine lexical near-match candidates, authority/detail word hints, and less-repeated detail candidates. No near matches are automatically merged, no source credibility is automatically asserted. Select up to eight excerpts. The optional neural checkbox loads MiniLM embeddings and DeBERTa NLI on CPU using the existing torch/transformers environment (first use downloads public models; tokenizer dependencies may be required). It evaluates pairs in both directions and flags possible contradiction at 0.8, semantic similarity at 0.85. These thresholds are exploratory, not calibrated. NLP models and live product performance are not independently evaluated. The model download and inference path needs local verification.
+
+Hybrid mode sends raw excerpts to baseline and exact-repeat groups + flags + guidance to ForesightAI. Prompt-only mode is the previous same-context comparison. The hybrid is a compound treatment, not a causal ablation. Both return alternatives and suggested checks. A fictional product review sample is included; no claims of improved decision accuracy, fact verification, source independence, or calibrated confidence. All frozen research files remain untouched.

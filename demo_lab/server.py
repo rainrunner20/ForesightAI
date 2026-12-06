@@ -9,7 +9,7 @@ from research import social_controls as sc, revision_controls as rc, hypothesis_
 import re
 import os
 from contextlib import nullcontext
-from demo_lab import retrieval as ret, social
+from demo_lab import retrieval as ret, social, narrative
 
 PAGE=Path(__file__).with_name("studio.html")
 LEGACY=Path(__file__).with_name("demo.html")
@@ -118,7 +118,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.json(503,{"error":"Training status temporarily unavailable"})
         else:self.json(404,{"error":"Not found"})
     def do_POST(self):
-        if self.path not in ("/infer","/retrieve","/social","/narrative"): self.json(404,{"error":"Not found"});return
+        if self.path not in ("/infer","/retrieve","/social","/narrative","/ledger"): self.json(404,{"error":"Not found"});return
         if self.headers.get("Host")!="127.0.0.1:8765": self.json(403,{"error":"Use the local IP address"});return
         if self.headers.get("Origin") not in (None,"http://127.0.0.1:8765"):
             self.json(403,{"error":"Local origin required"});return
@@ -130,10 +130,15 @@ class Handler(BaseHTTPRequestHandler):
             if self.path=="/social":
                 if b.get("consent") is not True:raise ValueError("Confirm sending the public query to the provider.")
                 self.json(200,{"posts":social.search(b.get("provider"),b.get("query"))});return
+            if self.path=="/ledger":
+                neural=b.get("neural",False)
+                with LOCK: result=narrative.ledger(b.get("posts"),neural)
+                self.json(200,result);return
             if self.path=="/narrative":
                 if type(b.get("guided")) is not bool:raise ValueError("Choose standard or guided.")
-                msg=social.messages(b,b["guided"])
-                with LOCK: result=infer(msg,"narrative",False)
+                with LOCK:
+                    msg=social.messages(b,b["guided"])
+                    result=infer(msg,"narrative",False)
                 self.json(200,result);return
             if self.path=="/retrieve":
                 query=b.get("query","")
