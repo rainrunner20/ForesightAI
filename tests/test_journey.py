@@ -12,3 +12,30 @@ class JourneyTests(unittest.TestCase):
     def test_strict_output(self):
         self.assertTrue(journey.parse('{"hypotheses":["a","b","c"],"decision":"HOLD","reason":"unclear","refs":[],"next":"inspect"}')["valid"])
         self.assertFalse(journey.parse('{"hypotheses":["a","a","b"],"decision":"H1","reason":"x","refs":[],"next":"y"}')["valid"])
+
+    def test_ref_example_matches_arm(self):
+        for arm,example in [("standard","P1"),("guided","P1"),("hybrid","C1")]:
+            msg,_=journey.messages(dict(topic="Why?",posts=["a","b"],arm=arm))
+            self.assertIn('"refs":["'+example+'"]',msg[0]["content"])
+
+    def test_format_recovery_preserves_decision(self):
+        raw='Here is the result: {"hypotheses":{"H3":"c","H1":"a","H2":"b"},"decision":"h2.","reason":"unclear","refs":"P1","next":"inspect"}.'
+        result=journey.parse(raw)
+        self.assertTrue(result["valid"])
+        self.assertTrue(result["recovered"])
+        self.assertFalse(result["strict_valid"])
+        self.assertEqual(result["hypotheses"],["a","b","c"])
+        self.assertEqual(result["decision"],"H2")
+        self.assertEqual(result["raw"],raw)
+
+    def test_no_invented_content_or_ambiguous_decision(self):
+        base='{"hypotheses":["a","b","c"],"decision":"H1","reason":"x","refs":[],"next":"inspect"}'
+        for raw in [base[:-2],base+base,base.replace('"H1"','"H1 or H2"'),base.replace('"inspect"','""')]:
+            self.assertFalse(journey.parse(raw)["valid"])
+            self.assertTrue(journey.parse(raw)["parse_error"])
+
+    def test_explicit_ids_preserve_hypothesis_order(self):
+        raw='{"hypotheses":[{"id":"H3","text":"c"},{"id":"H1","text":"a"},{"id":"H2","text":"b"}],"decision":"H3","reason":"x","refs":[],"next":"inspect"}'
+        result=journey.parse(raw)
+        self.assertTrue(result["valid"])
+        self.assertEqual(result["hypotheses"][2],"c")

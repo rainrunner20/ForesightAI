@@ -3,6 +3,7 @@ import json
 import threading
 import time
 import webbrowser
+from urllib.parse import urlsplit
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from research import social_controls as sc, revision_controls as rc, hypothesis_controls as hc
@@ -74,12 +75,17 @@ def infer(messages,task="revision",use_adapter=False):
     x=TOKENIZER(sc.rendered(TOKENIZER,messages),return_tensors="pt",add_special_tokens=False).to(MODEL.device)
     n=x["input_ids"].shape[1]
     if n>sc.MAX_INPUT: raise ValueError("Input exceeds 6000 tokens.")
+    max_new = 768 if task == "journey" else sc.MAX_NEW
     torch.cuda.synchronize(); started=time.perf_counter()
-    with (MODEL.disable_adapter() if hasattr(MODEL,"peft_config") and not use_adapter else nullcontext()), torch.inference_mode(): y=MODEL.generate(**x,max_new_tokens=sc.MAX_NEW,do_sample=False,pad_token_id=TOKENIZER.eos_token_id)
+    with (MODEL.disable_adapter() if hasattr(MODEL,"peft_config") and not use_adapter else nullcontext()), torch.inference_mode(): y=MODEL.generate(**x,max_new_tokens=max_new,do_sample=False,pad_token_id=TOKENIZER.eos_token_id)
     torch.cuda.synchronize()
     raw=TOKENIZER.decode(y[0,n:],skip_special_tokens=True).strip()
     result=journey.parse(raw) if task=="journey" else social.parse(raw) if task=="narrative" else parse_output(raw,task)
     result.update(input_tokens=n,output_tokens=int(y.shape[1]-n),seconds=round(time.perf_counter()-started,2),messages=messages,adapter=use_adapter)
+    if task == "journey":
+        result.update(max_new_tokens=max_new, reached_token_limit=result["output_tokens"] >= max_new)
+        if not result["valid"]:
+            print(f"[journey] INVALID {result['parse_error']} | tokens {result['output_tokens']}/{max_new}", flush=True)
     return result
 
 def parse_output(raw,task):
@@ -101,6 +107,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status); self.send_header("Content-Type",ctype); self.send_header("Cache-Control","no-store"); self.send_header("X-Content-Type-Options","nosniff"); self.send_header("Content-Length",str(len(body))); self.end_headers(); self.wfile.write(body)
     def json(self,status,obj): self.respond(status,json.dumps(obj,ensure_ascii=False).encode(),"application/json; charset=utf-8")
     def do_GET(self):
+        self.path = urlsplit(self.path).path
         if self.headers.get("Host")!="127.0.0.1:8765": self.json(403,{"error":"Use the local IP address"});return
         if self.path=="/": self.respond(200,PAGE.read_bytes(),"text/html; charset=utf-8")
         elif self.path=="/journey": self.respond(200,Path(__file__).with_name("journey.html").read_bytes(),"text/html; charset=utf-8")
