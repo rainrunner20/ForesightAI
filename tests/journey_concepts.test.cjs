@@ -31,3 +31,11 @@ assert.equal(lookup.get("C7").text,"new clue");
 assert.equal(lookup.get("C7").originals[0].url,"https://example.com");
 assert.equal(helpers.plainClueText("Check C7's experience",lookup),"Check grouped clue 7's experience");
 assert.match(helpers.plainClueText("Check C9",lookup),/unresolved/);
+
+const queryStart=js.indexOf("function searchQueries("),queryEnd=js.indexOf("async function findLeads(",queryStart);
+const queries=vm.runInNewContext(js.slice(queryStart,queryEnd)+"; searchQueries");
+const q="Does remote work improve productivity or reduce collaboration?";
+assert.equal(queries(q)[0],q);
+assert(queries(q).includes("remote work improve"));
+assert(queries(q).includes("remote work"));
+assert(queries(q).length<=4);
