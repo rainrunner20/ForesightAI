@@ -16,7 +16,8 @@ class JourneyTests(unittest.TestCase):
     def test_ref_example_matches_arm(self):
         for arm,example in [("standard","P1"),("guided","P1"),("hybrid","C1")]:
             msg,_=journey.messages(dict(topic="Why?",posts=["a","b"],arm=arm))
-            self.assertIn('"refs":["'+example+'"]',msg[0]["content"])
+            self.assertNotIn("H1|H2|H3|HOLD",msg[0]["content"])
+            self.assertIn("C-group IDs" if arm=="hybrid" else "P-member IDs",msg[0]["content"])
 
     def test_format_recovery_preserves_decision(self):
         raw='Here is the result: {"hypotheses":{"H3":"c","H1":"a","H2":"b"},"decision":"h2.","reason":"unclear","refs":"P1","next":"inspect"}.'
@@ -39,3 +40,28 @@ class JourneyTests(unittest.TestCase):
         result=journey.parse(raw)
         self.assertTrue(result["valid"])
         self.assertEqual(result["hypotheses"][2],"c")
+
+    def test_copied_choice_list_rejected_and_retry_logged(self):
+        raw='{"hypotheses":["a","b","c"],"decision":"H1|H2|H3|HOLD","reason":"x","refs":[],"next":"inspect"}'
+        calls=[]
+        def fake(msg,task,adapter):
+            calls.append(msg)
+            return journey.parse(raw if len(calls)==1 else raw.replace("H1|H2|H3|HOLD","H2"))
+        original=[{"role":"user","content":"question"}]
+        result=journey.run_with_retry(fake,original)
+        self.assertEqual(result["decision"],"H2")
+        self.assertEqual(result["attempt_count"],2)
+        self.assertEqual(result["initial_attempt"]["raw"],raw)
+        self.assertEqual(result["initial_attempt"]["parse_error"],"invalid_decision")
+        self.assertEqual(calls[1][-2]["content"],raw)
+        self.assertEqual(calls[0],original)
+
+    def test_retry_does_not_force_decision(self):
+        calls=[]
+        def fake(msg,task,adapter):
+            calls.append(msg)
+            return journey.parse('{"hypotheses":["a","b","c"],"decision":"H1|H2|H3|HOLD","reason":"x","refs":[],"next":"inspect"}')
+        r=journey.run_with_retry(fake,[{"role":"user","content":"question"}])
+        self.assertEqual(len(calls),2)
+        self.assertFalse(r["valid"])
+        self.assertIsNone(r["decision"])

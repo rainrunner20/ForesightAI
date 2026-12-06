@@ -150,7 +150,7 @@ class Handler(BaseHTTPRequestHandler):
                     refs=[SOURCE_CACHE[i] for i in ids]
                 with LOCK:
                     msg,known=journey.messages(b,refs)
-                    result=infer(msg,"journey",False)
+                    result=journey.run_with_retry(infer,msg)
                 result["unknown_refs"]=[i for i in result["refs"] if i not in known]
                 result["refs"]=[i for i in result["refs"] if i in known]
                 self.json(200,result);return
