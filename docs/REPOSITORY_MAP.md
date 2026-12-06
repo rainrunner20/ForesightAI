@@ -14,7 +14,7 @@
 | `tests/` | Unit tests for both current and retained research tools |
 | `tools/` | Existing private Drive research sync |
 | `foresight_ai/` | Earlier tested Python utilities retained for compatibility |
-| `web/`, `simulations/` | Pointers to retired prototype assets |
+| `docs/legacy/` | Retired prototype notes, including [website](legacy/retired-website.md) and [simulation](legacy/retired-simulation.md) |
 
 ## Archive
 

@@ -12,6 +12,18 @@
 - [Development human review](docs/DEVELOPMENT_REVIEW_AGREEMENT.md) — 288 review records, 90.6% pooled exact agreement.
 - [Research plan](docs/RESEARCH_PLAN.md), [notebook index](notebooks/README.md), [final protocol](docs/FINAL_EVALUATION_11.md).
 
+## Final project submission
+
+| Deliverable | Where to find it |
+|---|---|
+| Written report (required) | [Research plan](docs/RESEARCH_PLAN.md), [partial final results](docs/FINAL11_PARTIAL_RESULTS.md), [human review](docs/DEVELOPMENT_REVIEW_AGREEMENT.md) |
+| Presentation | [Presentation materials](docs/presentation/README.md) |
+| Code and experiments | [Numbered notebooks](notebooks/README.md), [research modules](research/README.md) |
+| Live demonstration | [Investigation Studio](demo_lab/README.md) |
+| Full folder guide | [Repository map](docs/REPOSITORY_MAP.md) |
+
+The saved course syllabus allocates 12% of the course grade to the final report and code together. Check Brightspace for the current formatting and deadline. The links above are supporting materials, not a claim that the final report is complete.
+
 ## Run the classroom demo
 
 From the repository root on Windows:
@@ -54,7 +66,7 @@ The human review pertains to development, not the final-stage sample. Final-stag
 - `docs/`: team handoff, research results, plans and historical notes.
 - `tests/`: CPU checks; live CUDA is separate.
 - `foresight_ai/`: earlier tested Python utilities retained for reproducibility.
-- `web/` and `simulations/`: archive pointers; obsolete static assets removed from main.
+- `docs/legacy/`: retired website and simulation notes; original assets remain on archive branches.
 - [Complete repository map](docs/REPOSITORY_MAP.md).
 
 Private data, raw benchmark archives, review worksheets and keys stay in authorized Drive storage. Older guides describe historical stages; this page supersedes stale progress labels. See the [archive branch](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-pilot-cleanup-2026-12-01) for earlier repository history.
