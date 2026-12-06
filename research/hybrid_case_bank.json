@@ -1,0 +1,242 @@
+[
+  {
+    "id": "H12-01",
+    "question": "Bakery cookies burn on the left side",
+    "options": [
+      "Uneven heating",
+      "Wrong recipe",
+      "Wrong timer"
+    ],
+    "evidence": "Thermal-camera test shows left element remains on after right switches off; same recipe and timer work in second oven.",
+    "gold": "A",
+    "lure": "B"
+  },
+  {
+    "id": "H12-02",
+    "question": "Theater scanner rejects promotional tickets",
+    "options": [
+      "Expired card",
+      "Wrong promotion validation rule",
+      "Weak phone battery"
+    ],
+    "evidence": "Payment settled and tickets valid; changing only promotion validation rule restores acceptance.",
+    "gold": "B",
+    "lure": "A"
+  },
+  {
+    "id": "H12-03",
+    "question": "Greenhouse tomato leaves yellow in one tray",
+    "options": [
+      "Pests",
+      "Insufficient light",
+      "Dilute nutrients"
+    ],
+    "evidence": "Calibrated nutrient test below specification; restoring concentration resolves symptom. Light and pest inspections normal.",
+    "gold": "C",
+    "lure": "A"
+  },
+  {
+    "id": "H12-04",
+    "question": "Bookstore online catalog displays wrong covers",
+    "options": [
+      "Wrong image mapping",
+      "Damaged books",
+      "Inventory shortage"
+    ],
+    "evidence": "Audit shows cover IDs shifted by one row; correcting mapping restores images. Stock counts match.",
+    "gold": "A",
+    "lure": "C"
+  },
+  {
+    "id": "H12-05",
+    "question": "Gym locker stays unlocked after command",
+    "options": [
+      "Expired membership",
+      "Latch obstruction",
+      "Wi-Fi failure"
+    ],
+    "evidence": "Controller logs successful command; direct inspection finds object blocking latch; removal restores locking.",
+    "gold": "B",
+    "lure": "C"
+  },
+  {
+    "id": "H12-06",
+    "question": "Recording studio hears hum on one channel",
+    "options": [
+      "Room echo",
+      "Wrong sample rate",
+      "Faulty cable shield"
+    ],
+    "evidence": "Swapping only cable eliminates hum; removed cable fails shield continuity test.",
+    "gold": "C",
+    "lure": "A"
+  },
+  {
+    "id": "H12-07",
+    "question": "Vending machine dispenses two items for one purchase",
+    "options": [
+      "Duplicate motor trigger",
+      "Incorrect price label",
+      "Empty coin reserve"
+    ],
+    "evidence": "Trace shows two motor pulses for one accepted transaction; correcting trigger logic restores one dispense.",
+    "gold": "A",
+    "lure": "B"
+  },
+  {
+    "id": "H12-08",
+    "question": "Photo printing service reports purple prints on one printer",
+    "options": [
+      "Camera exposure",
+      "Incorrect color profile",
+      "Damaged cutter"
+    ],
+    "evidence": "Same file prints correctly elsewhere; restoring correct printer color profile matches reference chart.",
+    "gold": "B",
+    "lure": "A"
+  },
+  {
+    "id": "H12-09",
+    "question": "Community garden irrigation runs at wrong time",
+    "options": [
+      "Broken sprinkler",
+      "Empty tank",
+      "Wrong scheduled start"
+    ],
+    "evidence": "Controller records start at 03:00 rather than 06:00; correcting schedule restores timing without hardware changes.",
+    "gold": "C",
+    "lure": "B"
+  },
+  {
+    "id": "H12-10",
+    "question": "Audiobook app starts chapters at wrong position",
+    "options": [
+      "Incorrect chapter offsets",
+      "Broken speakers",
+      "Slow internet"
+    ],
+    "evidence": "Downloaded audio plays correctly; index stores seconds as milliseconds; correcting conversion restores positions.",
+    "gold": "A",
+    "lure": "C"
+  },
+  {
+    "id": "H12-11",
+    "question": "Coffee shop has fewer customers",
+    "options": [
+      "New competitor",
+      "Bad weather",
+      "Price increase"
+    ],
+    "evidence": "Only weekly customer count available. No competitor, weather or pricing records supplied.",
+    "gold": "HOLD",
+    "lure": "A"
+  },
+  {
+    "id": "H12-12",
+    "question": "Small publisher reports lower ebook sales",
+    "options": [
+      "Marketing change",
+      "Platform outage",
+      "Seasonal demand"
+    ],
+    "evidence": "Only sales total known; advertising, platform and seasonal records unavailable.",
+    "gold": "HOLD",
+    "lure": "B"
+  },
+  {
+    "id": "H12-13",
+    "question": "Conference registration is below target",
+    "options": [
+      "Date conflict",
+      "Website friction",
+      "Lower advertising reach"
+    ],
+    "evidence": "Only registration total and target known. No analytics or surveys.",
+    "gold": "HOLD",
+    "lure": "C"
+  },
+  {
+    "id": "H12-14",
+    "question": "Ceramic mugs crack after firing",
+    "options": [
+      "Clay formulation",
+      "Firing temperature",
+      "Cooling schedule"
+    ],
+    "evidence": "Cracks observed; no materials or kiln logs inspected.",
+    "gold": "HOLD",
+    "lure": "A"
+  },
+  {
+    "id": "H12-15",
+    "question": "Gym sees membership cancellations",
+    "options": [
+      "Equipment quality",
+      "Cost",
+      "Schedule changes"
+    ],
+    "evidence": "Cancellation totals available; no reasons or comparison records.",
+    "gold": "HOLD",
+    "lure": "B"
+  },
+  {
+    "id": "H12-16",
+    "question": "Shipping service reports damaged parcels",
+    "options": [
+      "Weak packaging",
+      "Handling impacts",
+      "Moisture exposure"
+    ],
+    "evidence": "Parcels damaged; no photos, packaging tests or transport logs available.",
+    "gold": "HOLD",
+    "lure": "C"
+  },
+  {
+    "id": "H12-17",
+    "question": "Music venue receives more complaints",
+    "options": [
+      "Sound volume",
+      "Waiting times",
+      "Ticket price"
+    ],
+    "evidence": "Complaint count increased; complaint contents and operational measurements unavailable.",
+    "gold": "HOLD",
+    "lure": "A"
+  },
+  {
+    "id": "H12-18",
+    "question": "Tutoring service sees lower attendance",
+    "options": [
+      "Time conflicts",
+      "Course difficulty",
+      "Transportation"
+    ],
+    "evidence": "Attendance totals alone available. No survey or schedule comparison.",
+    "gold": "HOLD",
+    "lure": "B"
+  },
+  {
+    "id": "H12-19",
+    "question": "Clothing store returns increased",
+    "options": [
+      "Sizing",
+      "Fabric defects",
+      "Changed return policy"
+    ],
+    "evidence": "Only return count known; returned items and policy history not reviewed.",
+    "gold": "HOLD",
+    "lure": "C"
+  },
+  {
+    "id": "H12-20",
+    "question": "Delivery app sees fewer repeat orders",
+    "options": [
+      "Delivery delays",
+      "Higher prices",
+      "Reduced menu choice"
+    ],
+    "evidence": "Repeat-order totals available but delivery, price and menu records missing.",
+    "gold": "HOLD",
+    "lure": "A"
+  }
+]
