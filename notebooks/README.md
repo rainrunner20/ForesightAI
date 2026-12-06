@@ -6,7 +6,11 @@
 
 Pilot 01 completed on the local RTX 4060 Ti. For studying prior results, start with [Notebook 02 — Pilot Results Analysis](02_Pilot_Results_Analysis.ipynb), which explains the original 56 calls and needs no new inference. The [Pilot 01 executable notebook](01_Preliminary_Pilot.ipynb) remains available.
 
-## Next development chapter
+## New product evaluation
+
+[Notebook 12 — Hybrid pipeline ablation](12_Hybrid_Pipeline_Ablation.ipynb) defines the separate 120-call product comparison. No results yet. Review the authored cases before execution; the original 1,187 calls remain unchanged.
+
+## Historical development chapters
 
 [Notebook 03 — Social influence controls](03_Social_Influence_Controls.ipynb) completed 48 calls on twelve separate AVeriTeC training claims with exact token matching before inference. Run Notebook 02 to understand the pilot first; human reviews may proceed in parallel. Keep the original pilot ZIP and its cached training source locally. Close other model kernels before running Notebook 03. See [Notebook 04 — Development results analysis](04_Development_Results_Analysis.ipynb) for verified findings, paired case comparisons, concrete error examples, and the next proposed experiment. Notebook 04 uses the original Development03 ZIP and runs zero new model calls. The completed Analysis04 export matched all five source-derived tables.
 
