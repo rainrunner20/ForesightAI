@@ -55,3 +55,7 @@ Hybrid mode sends raw excerpts to baseline and exact-repeat groups + flags + gui
 
 ### Simplified live-social landing screen
 The default tab is now Live social & news. Search or try the fictional sample, select excerpts, then Investigate with AI. Technical settings and the baseline brief are expandable. Feed entrance, ledger bars and request-driven stage animations use actual state, with reduced-motion support. GDELT provides headlines (not full text); Google Fact Check returns published claim review snippets with source links. Set GOOGLE_FACT_CHECK_API_KEY locally for the latter. Both are optional; live access still needs testing. Never commit credentials.
+
+
+## Spectral Investigator / narrative radar
+Original SVG/CSS investigator and animated lead cards, exact-repeat stacks, detail flags, possible NLI conflict links, returned alternatives, and observed decision changes. Inspired by investigative games such as Lost Judgment's Buzz Researcher, without game assets or individual location tracking. Live social retrieval remains the default screen. The existing three-turn investigation now has live-only rumor/authority/lure controls and a preset evidence button; these are not used for recorded replay. The duel compares standard and guided prompts (not the hybrid narrative pipeline). No claim that one model always wins. All animation changes are tied to actual UI stages and returned results; no hidden thought or fabricated confidence. No new CDN dependencies. Optional future work: full server-sent event streaming and semantic graph layout.
