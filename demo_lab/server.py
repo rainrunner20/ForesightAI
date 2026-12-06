@@ -9,7 +9,7 @@ from research import social_controls as sc, revision_controls as rc, hypothesis_
 import re
 import os
 from contextlib import nullcontext
-from demo_lab import retrieval as ret, social, narrative
+from demo_lab import retrieval as ret, social, narrative, journey
 
 PAGE=Path(__file__).with_name("studio.html")
 LEGACY=Path(__file__).with_name("demo.html")
@@ -78,7 +78,7 @@ def infer(messages,task="revision",use_adapter=False):
     with (MODEL.disable_adapter() if hasattr(MODEL,"peft_config") and not use_adapter else nullcontext()), torch.inference_mode(): y=MODEL.generate(**x,max_new_tokens=sc.MAX_NEW,do_sample=False,pad_token_id=TOKENIZER.eos_token_id)
     torch.cuda.synchronize()
     raw=TOKENIZER.decode(y[0,n:],skip_special_tokens=True).strip()
-    result=social.parse(raw) if task=="narrative" else parse_output(raw,task)
+    result=journey.parse(raw) if task=="journey" else social.parse(raw) if task=="narrative" else parse_output(raw,task)
     result.update(input_tokens=n,output_tokens=int(y.shape[1]-n),seconds=round(time.perf_counter()-started,2),messages=messages,adapter=use_adapter)
     return result
 
@@ -103,6 +103,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get("Host")!="127.0.0.1:8765": self.json(403,{"error":"Use the local IP address"});return
         if self.path=="/": self.respond(200,PAGE.read_bytes(),"text/html; charset=utf-8")
+        elif self.path=="/journey": self.respond(200,Path(__file__).with_name("journey.html").read_bytes(),"text/html; charset=utf-8")
         elif self.path=="/legacy": self.respond(200,LEGACY.read_bytes(),"text/html; charset=utf-8")
         elif self.path=="/health": self.json(200,{"ready":True,"model_loaded":MODEL is not None,"adapter_ready":(ADAPTER/"training_manifest.json").is_file(),"brave_ready":bool(os.environ.get("BRAVE_SEARCH_API_KEY"))})
         elif self.path=="/training-status":
@@ -118,7 +119,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.json(503,{"error":"Training status temporarily unavailable"})
         else:self.json(404,{"error":"Not found"})
     def do_POST(self):
-        if self.path not in ("/infer","/retrieve","/social","/narrative","/ledger"): self.json(404,{"error":"Not found"});return
+        if self.path not in ("/infer","/retrieve","/social","/narrative","/ledger","/journey-model"): self.json(404,{"error":"Not found"});return
         if self.headers.get("Host")!="127.0.0.1:8765": self.json(403,{"error":"Use the local IP address"});return
         if self.headers.get("Origin") not in (None,"http://127.0.0.1:8765"):
             self.json(403,{"error":"Local origin required"});return
@@ -133,6 +134,18 @@ class Handler(BaseHTTPRequestHandler):
             if self.path=="/ledger":
                 neural=b.get("neural",False)
                 with LOCK: result=narrative.ledger(b.get("posts"),neural)
+                self.json(200,result);return
+            if self.path=="/journey-model":
+                ids=b.get("source_ids",[])
+                if not isinstance(ids,list) or len(ids)>3 or not all(isinstance(i,str) for i in ids) or len(set(ids))!=len(ids):raise ValueError("Select at most three unique references.")
+                with SOURCE_LOCK:
+                    if any(i not in SOURCE_CACHE for i in ids):raise ValueError("Reference expired; retrieve again.")
+                    refs=[SOURCE_CACHE[i] for i in ids]
+                with LOCK:
+                    msg,known=journey.messages(b,refs)
+                    result=infer(msg,"journey",False)
+                result["unknown_refs"]=[i for i in result["refs"] if i not in known]
+                result["refs"]=[i for i in result["refs"] if i in known]
                 self.json(200,result);return
             if self.path=="/narrative":
                 if type(b.get("guided")) is not bool:raise ValueError("Choose standard or guided.")
