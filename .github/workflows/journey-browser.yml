@@ -1,0 +1,29 @@
+name: Journey browser checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'demo_lab/journey.html'
+      - 'tests/journey_browser.cjs'
+      - '.github/workflows/journey-browser.yml'
+  workflow_dispatch:
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test tools
+        run: |
+          npm install --prefix /tmp/journey-browser playwright
+          /tmp/journey-browser/node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify persistent scene and animated motion
+        run: NODE_PATH=/tmp/journey-browser/node_modules node tests/journey_browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: journey-browser
+          path: journey-browser.png
+          if-no-files-found: ignore

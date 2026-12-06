@@ -291,7 +291,7 @@ function buildFlow(){
   flowSlots={left:svgNode("g",{},g),right:svgNode("g",{},g),action:svgNode("g",{},g),packets:svgNode("g",{},g)};
   flowKeys={};flowStage=-1;$("cinemaTrail").replaceChildren();
 }
-function flowCard(slot,items,animate){
+function flowCard(slot,items,animate,travel=false){
   const key=JSON.stringify(items.map(v=>[v.title,v.text,v.tone,v.data?.id,v.data?.arm]));
   if(flowKeys[slot]===key)return;flowKeys[slot]=key;
   const parent=flowSlots[slot],prior=parent.firstChild;
@@ -300,7 +300,7 @@ function flowCard(slot,items,animate){
   const g=svgNode("g",{},parent),x=slot==="left"?32:627;
   const h=items.length===1?205:items.length===2?99:64;
   items.slice(0,3).forEach((v,i)=>sceneCard(g,x,45+i*(h+7),341,h,v.title,v.text,v.tone||"blue",v.data||null,{highlight:!!v.highlight}));
-  if(animate)sceneAnimate(g,[{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"translateY(0)"}],600)
+  if(animate){if(travel)sceneAnimate(g,[{opacity:0,transform:"translateY(10px)"},{opacity:0,transform:"translateY(10px)",offset:.55},{opacity:1,transform:"translateY(0)"}],1550);else sceneAnimate(g,[{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"translateY(0)"}],600)}
 }
 function flowAction(text,tone,animate){
   if(flowKeys.action===text)return;flowKeys.action=text;flowSlots.action.replaceChildren();
@@ -375,7 +375,7 @@ function drawCinema(e,animate){
     case "ERROR":left=[item("Request failed",d.text,"red",d)];right=[item("Try again","Check the error before continuing.","red")];tone="red";action="Stop";break;
     default:left=[item(title,caption,"blue",d)];right=[item("What this means",speech,"mint",d)];
   }
-  flowCard("left",left,forward);flowCard("right",right,forward);flowAction(action,tone,forward);
+  flowCard("left",left,forward);flowCard("right",right,forward,tokens.length>0);flowAction(action,tone,forward);
   const hero=$("cinemaHero");hero.style.color=colors[tone]||colors.blue;hero.setAttribute("transform","translate(500 102)");
   if(forward){const mover=hero;sceneAnimate(mover,[{transform:"translate(470px,102px)"},{transform:"translate(500px,92px)",offset:.5},{transform:"translate(500px,102px)"}],800);
     tokens.slice(0,8).forEach((t,i)=>packet(String(t).slice(0,5),tone,i,Math.min(tokens.length,8)));
