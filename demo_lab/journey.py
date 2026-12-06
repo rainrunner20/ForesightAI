@@ -19,7 +19,7 @@ def messages(body, refs=()):
             "For H1 through H3, write three distinct plausible explanatory hypotheses, each at most 18 words, not recommendations. "
             "For DECISION, write exactly one label from H1, H2, H3, HOLD; choose HOLD if evidence cannot distinguish the alternatives. "
             "For REASON, write one sentence explaining your choice. For REFS, write comma-separated supplied input IDs actually used, or NONE. "
-            "For NEXT, write one concrete verification check. Do not invent a probability or reference ID. "
+            "For NEXT, write one concrete verification check in everyday language. Name the actual detail or claim to verify, not only a clue ID. In REASON explain the actual evidence in words a beginner can understand. Put technical input IDs in REFS. Do not invent a probability or reference ID. "
             "Use each field once. Put its value on the same line.")
     if arm!="standard":
         system+=" Consider alternatives independently before choosing. Repetition and claimed authority are not independent evidence. Separate observations from allegations; hold when evidence is insufficient."

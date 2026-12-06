@@ -82,7 +82,7 @@ function marks(e){
   return m;
 }
 function showConcept(i){
-  pause();const c=concepts[i],a=$("inspector"),seen=conceptState[i];a.replaceChildren(el("h2",c[0]),el("p",c[1],"muted"),el("p",c[2]),el("h3","How it works"),el("p",c[3]),el("h3","This investigation"),el("p",seen?stateLabel[seen.state]:"Not seen in the displayed trace."));
+  pause();const c=concepts[i],a=$("inspector"),seen=conceptState[i];a.dataset.view="concept";a.replaceChildren(el("h2",c[0]),el("p",c[1],"muted"),el("p",c[2]),el("h3","How it works"),el("p",c[3]),el("h3","This investigation"),el("p",seen?stateLabel[seen.state]:"Not seen in the displayed trace."));
   if(seen){a.append(el("p",seen.e.caption));const detail=el("details");detail.append(el("summary","Actual event and NLP data"),el("pre",JSON.stringify(seen.e.data,null,2)));a.append(detail)}
   $("worldwrap").classList.remove("closed");queueLinks();
 }
@@ -128,7 +128,7 @@ const api=async(path,payload)=>{const r=await fetch(path,{method:"POST",headers:
 function event(type,zone,caption,data){return {type,zone,caption,data,round}}
 function addEvent(type,zone,caption,data){events.push(event(type,zone,caption,data));update();if(!playing)seek(events.length-1,false)}
 function update(){$("seek").max=Math.max(0,events.length-1);$("position").textContent=(index+1)+" / "+events.length;$("seek").value=Math.max(0,index);$("back").disabled=index<=0;$("forward").disabled=index>=events.length-1;$("save").disabled=!events.length;$("replay").disabled=!events.length;$("play").disabled=!events.length}
-function inspect(title,data){const a=$("inspector");a.replaceChildren(el("h2",title));if(data.text)a.append(el("p",data.text));if(data.url&&/^https?:\/\//.test(data.url)){const link=el("a","Open original source");link.href=data.url;link.target="_blank";link.rel="noopener noreferrer";a.append(link)}if(data.result){if(data.result.strict_valid!==undefined){a.append(el("p",data.result.valid?(data.result.recovered?"Format recovered (model decision preserved)":"Strict schema passed"):"Parse error: "+data.result.parse_error));a.append(el("p","Output tokens: "+data.result.output_tokens+" / "+data.result.max_new_tokens+(data.result.reached_token_limit?" · Token limit reached":"")));if(data.result.attempt_count===2){a.append(el("p","Second model attempt · first format invalid · "+data.result.total_seconds+" s total"));const retry=el("details");retry.append(el("summary","First attempt (raw output)"),el("pre",data.result.initial_attempt.raw));a.append(retry)}if(data.result.output_format)a.append(el("p","Output format: "+data.result.output_format));if(data.result.unknown_refs?.length)a.append(el("p","Unknown references omitted: "+data.result.unknown_refs.join(", ")))}a.append(el("p",data.result.reason||"No valid decision"),el("p","Next check: "+(data.result.next||"Not available")));if(data.result.raw!==undefined)a.append(el("h3","Actual raw model response"),el("pre",data.result.raw));if(data.result.messages)a.append(el("h3","Exact sent messages"),el("pre",JSON.stringify(data.result.messages,null,2)))}const details=el("details");details.append(el("summary","Source / telemetry"),el("pre",JSON.stringify(data,null,2)));a.append(details);$("worldwrap").classList.remove("closed")}
+function inspect(title,data){const a=$("inspector");a.dataset.view="detail";a.replaceChildren(el("h2",title));if(data.text)a.append(el("p",data.text));if(data.url&&/^https?:\/\//.test(data.url)){const link=el("a","Open original source");link.href=data.url;link.target="_blank";link.rel="noopener noreferrer";a.append(link)}if(data.result){if(data.result.strict_valid!==undefined){a.append(el("p",data.result.valid?(data.result.recovered?"Format recovered (model decision preserved)":"Strict schema passed"):"Parse error: "+data.result.parse_error));a.append(el("p","Output tokens: "+data.result.output_tokens+" / "+data.result.max_new_tokens+(data.result.reached_token_limit?" · Token limit reached":"")));if(data.result.attempt_count===2){a.append(el("p","Second model attempt · first format invalid · "+data.result.total_seconds+" s total"));const retry=el("details");retry.append(el("summary","First attempt (raw output)"),el("pre",data.result.initial_attempt.raw));a.append(retry)}if(data.result.output_format)a.append(el("p","Output format: "+data.result.output_format));if(data.result.unknown_refs?.length)a.append(el("p","Unknown references omitted: "+data.result.unknown_refs.join(", ")))}a.append(el("p",data.result.reason||"No valid decision"),el("p","Next check: "+(data.result.next||"Not available")));if(data.result.raw!==undefined)a.append(el("h3","Actual raw model response"),el("pre",data.result.raw));if(data.result.messages)a.append(el("h3","Exact sent messages"),el("pre",JSON.stringify(data.result.messages,null,2)))}const details=el("details");details.append(el("summary","Source / telemetry"),el("pre",JSON.stringify(data,null,2)));a.append(details);$("worldwrap").classList.remove("closed")}
 function node(zone,title,text,data,cls="",key=""){const b=el("button",undefined,"node "+cls);b.type="button";if(key)b.dataset.key=key;b.append(el("strong",title),el("span",text));b.onclick=()=>{pause();inspect(title,data);queueLinks()};const body=$("z"+zone);body.querySelector(".empty")?.remove();body.append(b);return b}
 function resetWorld(){const z=$("zones");z.replaceChildren();names.forEach((name,i)=>{const s=el("section",undefined,"zone");s.id="zone"+i;const heading=el("h2",name);heading.append(el("small",subtitles[i]));s.append(heading);const body=el("div",undefined,"zonebody");body.id="z"+i;body.append(el("p",emptyHints[i],"empty"));body.addEventListener("scroll",queueLinks,{passive:true});s.append(body);z.append(s)})}
 function apply(e){const d=e.data;switch(e.type){
@@ -171,9 +171,44 @@ function timeline(){
   const current=box.children[index];if(current){const left=current.offsetLeft-box.offsetLeft;if(left<box.scrollLeft||left+current.offsetWidth>box.scrollLeft+box.clientWidth)box.scrollLeft=Math.max(0,left-box.clientWidth/2)}
   $("report").disabled=!events.slice(0,index+1).some(e=>["VERDICT","HISTORY_FINDING","HISTORY_WAIT"].includes(e.type));
 }
-function reportAt(){
-  pause();const a=$("inspector"),visible=events.slice(0,index+1),r=visible.at(-1)?.round;
-  a.replaceChildren(el("h2","Your investigation report"),el("p",caseTopic||$("question").value,"muted"));
+// Resolve only from the currently revealed round, never a future or earlier C7.
+function clueLookup(visible,round){
+  const rows=visible.filter(e=>e.round===round),out=new Map();
+  for(const e of rows){const d=e.data||{};
+    if(e.type==="POST"||e.type==="REFERENCE")out.set(d.id,{...d,kind:e.type==="POST"?"Public or supplied excerpt":"Reference"});
+    if(e.type==="NOTES")out.set("E1",{...d,id:"E1",kind:"User-supplied notes",provider:"Unverified notes"});
+  }
+  for(const e of rows.filter(e=>e.type==="GROUP")){
+    const d=e.data,originals=(d.members||[]).map(id=>out.get(id)).filter(Boolean);
+    out.set(d.id,{...d,kind:"Grouped excerpt",originals,provider:[...new Set(originals.map(p=>p.provider).filter(Boolean))].join(", ")});
+  }
+  return out;
+}
+function readableClue(id,lookup){
+  const d=lookup.get(id);
+  if(!d)return "unresolved clue ("+id+")";
+  if(d.kind==="Grouped excerpt")return "grouped clue "+id.slice(1);
+  if(d.kind==="Public or supplied excerpt")return "post "+id.slice(1);
+  if(d.kind==="User-supplied notes")return "your supplied notes";
+  return d.title||"selected reference";
+}
+function plainClueText(value,lookup){
+  return String(value||"").replace(/\bC-group IDs\b/gi,"collected text groups").replace(/\b(?:C|P|E)\d+\b|\bR[0-9a-fA-F]{20}\b/g,id=>readableClue(id,lookup));
+}
+function referenceCard(parent,id,lookup,relation){
+  const d=lookup.get(id),b=el("div",undefined,"reportBlock");
+  b.append(el("h3",readableClue(id,lookup)),el("p",relation,"minor"));
+  if(!d){b.append(el("p","This reference was not found in the revealed inputs for this round."));parent.append(b);return}
+  b.append(el("p",d.provider||d.kind,"minor"));
+  if(d.title)b.append(el("p",d.title));
+  if(d.text)b.append(el("p","“"+d.text+"”"));
+  if(d.kind==="Grouped excerpt")b.append(el("p",d.count+" matching excerpt"+(d.count===1?"":"s")+" · "+(d.members||[]).join(", "),"minor"));
+  for(const source of d.originals||[d])if(source.url&&/^https?:\/\//.test(source.url)){const a=el("a","Open original "+(source.provider||"source")+(source.id?" · "+source.id:""));a.href=source.url;a.target="_blank";a.rel="noopener noreferrer";b.append(a)}
+  const details=el("details");details.append(el("summary","Technical ID: "+id),el("pre",JSON.stringify(d,null,2)));b.append(details);parent.append(b);
+}
+function reportAt(stop=true){
+  if(stop)pause();const a=$("inspector"),visible=events.slice(0,index+1),r=visible.at(-1)?.round,lookup=clueLookup(visible,r);
+  a.dataset.view="report";a.replaceChildren(el("h2","Your investigation report"),el("p",(caseTopic||$("question").value)+" · Round "+(r||0)+" · Step "+(index+1),"muted"));
   function block(title,text,cls){const b=el("div",undefined,"reportBlock");b.append(el("h3",title),el("p",text,cls));a.append(b);return b}
   if(historicalMode){
     const found=visible.find(e=>e.type==="HISTORY_FINDING");
@@ -182,7 +217,7 @@ function reportAt(){
     if(found){const link=el("a","Read CrowdStrike’s official investigation");link.href=found.data.url;link.target="_blank";link.rel="noopener noreferrer";a.append(link)}
   }else{
     const current=visible.filter(e=>e.round===r&&e.type==="VERDICT"),primary=current.find(e=>e.data.arm==="hybrid")||current.find(e=>e.data.arm==="guided")||current[0];
-    if(primary){const d=primary.data.result;block("Current answer · "+labels[primary.data.arm],d.valid?(d.decision==="HOLD"?"More evidence needed (HOLD)":d.hypotheses[Number(d.decision.slice(1))-1]):"No valid model decision.","warn");if(d.valid){block("Why the model chose it",d.reason);block("What to check next",d.next||"Review primary records.");block("References cited by the model",(d.refs||[]).join(", ")||"None supplied. IDs alone do not verify claims.")}}
+    if(primary){const d=primary.data.result;block("Current answer · "+labels[primary.data.arm],d.valid?(d.decision==="HOLD"?"More evidence needed (HOLD)":d.hypotheses[Number(d.decision.slice(1))-1]):"No valid model decision.","warn");if(d.valid){block("Why the model chose it",plainClueText(d.reason,lookup));block("What to check next",plainClueText(d.next||"Review primary records.",lookup));const cited=new Set(d.refs||[]),mentioned=new Set((String(d.reason)+" "+String(d.next)).match(/\b(?:C|P|E)\d+\b|\bR[0-9a-fA-F]{20}\b/g)||[]);if(cited.size||mentioned.size){a.append(el("h3","The actual clues behind this answer"));for(const id of new Set([...cited,...mentioned]))referenceCard(a,id,lookup,cited.has(id)?"Cited by the model; relevance and truth not independently verified.":"Mentioned in the model explanation or next check; not necessarily cited as supporting evidence.")}else block("Clues behind this answer","The model did not name a specific input. Check the full evidence board before relying on its conclusion.");const raw=el("details");raw.append(el("summary","Original model wording and IDs"),el("pre",JSON.stringify({reason:d.reason,next:d.next,refs:d.refs},null,2)));a.append(raw)}}
     for(const e of current){const d=e.data.result;block(labels[e.data.arm],d.valid?(d.decision==="HOLD"?"HOLD":d.hypotheses[Number(d.decision.slice(1))-1]):"Invalid response");}
     if(!primary)block("Waiting","No model decision has been revealed in this round.");
     block("Important limitation",recordedMode?"Recorded research decisions; explanations paraphrased.":"These are model-generated explanations, not independently verified facts. Agreement does not establish correctness.");
@@ -193,7 +228,7 @@ function reportAt(){
   const changes=visible.filter(e=>e.type==="CHANGE");if(changes.length)block("What changed",changes.map(e=>labels[e.data.arm]+": "+e.data.text).join("; "));
   $("worldwrap").classList.remove("closed");queueLinks();
 }
-$("report").onclick=reportAt;
+$("report").onclick=()=>reportAt(true);
 function flyClues(e){
   if(!e||!animateBeat||matchMedia("(prefers-reduced-motion: reduce)").matches||Number($("speed").value)>2)return;
   if(e.type!=="GROUP"||e.data.count<2)return;
@@ -369,7 +404,7 @@ function drawCinema(e,animate){
     case "HISTORY_FINDING":left=[item("Official report",d.text,"blue",d)];right=[item("Documented cause","Faulty content configuration update, not a cyberattack.","mint",d,true)];tone="mint";action="Check report";tokens=["E2"];break;
     case "REPORT":{
       if(historicalMode){const h=visible.find(v=>v.type==="HISTORY_FINDING");left=[item("Historical finding",h?.data.text||"No finding revealed","mint",h?.data)];right=[item("Takeaway","Investigate evidence before accepting a popular claim.","mint")]}
-      else{const v=current.filter(v=>v.type==="VERDICT");left=v.map(p=>item(labels[p.data.arm],resultText(p.data.result),p.data.result.decision==="HOLD"?"gold":p.data.result.valid?"mint":"red",p.data));const p=v.find(p=>p.data.arm==="hybrid")||v.find(p=>p.data.arm==="guided")||v[0];right=[item("Next step",p?.data.result.next||"Open Final report for details.","mint",p?.data)]}
+      else{const v=current.filter(v=>v.type==="VERDICT");left=v.map(p=>item(labels[p.data.arm],resultText(p.data.result),p.data.result.decision==="HOLD"?"gold":p.data.result.valid?"mint":"red",p.data));const p=v.find(p=>p.data.arm==="hybrid")||v.find(p=>p.data.arm==="guided")||v[0];right=[item("Next step",plainClueText(p?.data.result.next||"Open Final report for details.",clueLookup(visible,e.round)),"mint",p?.data)]}
       tone="mint";action="Final takeaway";break}
     case "METHOD":left=[item("Selected texts",d.text,"blue",d)];right=[item("Text analysis complete","The ledger organizes clues. It does not verify truth.","mint")];action="Finish scan";break;
     case "ERROR":left=[item("Request failed",d.text,"red",d)];right=[item("Try again","Check the error before continuing.","red")];tone="red";action="Stop";break;
@@ -395,14 +430,14 @@ function seek(i,animate=true){
   for(const n of $("zones").querySelectorAll(".focus")){n.classList.remove("focus");n.classList.add("pastFocus")}
   if(e&&animate&&e.type!=="ROUND"){const n=$("z"+z).lastElementChild;if(n?.classList.contains("node")){n.classList.add("focus");const p=n.parentElement;const nr=n.getBoundingClientRect(),pr=p.getBoundingClientRect();if(nr.bottom>pr.bottom)p.scrollTop+=nr.bottom-pr.bottom+4}}
   const [title,caption,speech]=explain(e);$("eventName").textContent=title;$("eventCaption").textContent=caption;$("speech").textContent=speech;$("narrator").dataset.side=z<2?"right":z>2?"left":"right";
-  renderConcepts(e);update();timeline();drawCinema(e,animateBeat);queueLinks();if(!$("world").classList.contains("sceneMode"))flyClues(e);if(animateBeat&&e){const bubble=$("narrator");bubble.classList.remove("talking");void bubble.offsetWidth;bubble.classList.add("talking")}if(e?.type==="REPORT"&&animateBeat){reportShown=true;$("report").disabled=false}
+  renderConcepts(e);update();timeline();drawCinema(e,animateBeat);queueLinks();if(!$("world").classList.contains("sceneMode"))flyClues(e);if(animateBeat&&e){const bubble=$("narrator");bubble.classList.remove("talking");void bubble.offsetWidth;bubble.classList.add("talking")}if(e?.type==="REPORT"&&animateBeat){reportShown=true;$("report").disabled=false}if($("inspector").dataset.view==="report"&&!$("worldwrap").classList.contains("closed"))reportAt(false)
 }
 function pause(){playing=false;clearTimeout(timer);for(const a of sceneAnimations)if(a.playState==="running")a.pause();$("play").textContent="Play";$("app").classList.add("paused")}
 function tick(){if(!playing)return;if(index>=events.length-1){if(busy){timer=setTimeout(tick,250);return}pause();return}seek(index+1);if($("stepMode").checked){timer=setTimeout(pause,2200/Math.min(Number($("speed").value),2));return}if($("app").classList.contains("presentation")&&(marks(events[index]).length>0&&["GROUP","FLAG","CASE_LURE","CASE_DECISIVE","VERDICT","CHANGE"].includes(events[index].type))){pause();return}const e=events[index];const delay=["VERDICT","CHANGE","CASE_DECISIVE","HISTORY_FINDING","HISTORY_WAIT","REPORT"].includes(e.type)?3500:e.type==="GROUP"&&e.data.count>1?2800:e.type==="HYPOTHESIS"||e.type==="FLAG"?2500:1900;timer=setTimeout(tick,delay/Number($("speed").value))}
 function play(){if(playing){pause();return}if(index===events.length-1&&!busy)seek(-1,false);for(const a of sceneAnimations)if(a.playState==="paused")a.play();playing=true;$("app").classList.remove("paused");$("play").textContent="Pause";tick()}
 $("play").onclick=play;$("replay").onclick=()=>{pause();seek(-1,false);play()};$("back").onclick=()=>{pause();seek(index-1,false)};$("forward").onclick=()=>{pause();$("app").classList.remove("paused");seek(index+1,true);};$("seek").oninput=()=>{pause();seek(Number($("seek").value))};$("present").onclick=()=>{$("app").classList.toggle("presentation");queueLinks()};$("drawer").onclick=()=>{$("worldwrap").classList.toggle("closed");queueLinks()};
 function lock(v){busy=v;for(const id of ["search","sample","recorded","historyCase","setup","run","add","done","append","refs"])$(id).disabled=v}
-function fresh(){pause();events=[];index=-1;round=0;previous={};recordedMode=false;historicalMode=false;reportShown=false;sceneLast=-2;cancelSceneAnimations();linkKeys.clear();posts=[];chosen.clear();references=[];selectedRefs.clear();caseTopic="";$("referencePicks").replaceChildren();$("notes").value="";seek(-1)}
+function fresh(){pause();$("inspector").dataset.view="";$("inspector").replaceChildren(el("h2","Inspector"),el("p","Click a research idea or clue for details. Open Final report after a decision."));$("worldwrap").classList.add("closed");events=[];index=-1;round=0;previous={};recordedMode=false;historicalMode=false;reportShown=false;sceneLast=-2;cancelSceneAnimations();linkKeys.clear();posts=[];chosen.clear();references=[];selectedRefs.clear();caseTopic="";$("referencePicks").replaceChildren();$("notes").value="";seek(-1)}
 function pushPosts(rows){for(const r of rows){if(posts.length>=60)break;if(r.url&&posts.some(x=>x.url===r.url))continue;posts.push(r);if(chosen.size<8)chosen.add(posts.length-1)}}
 function picks(){const p=$("picks");p.replaceChildren(el("p",chosen.size+"/8 selected · "+posts.length+" collected"));posts.forEach((r,i)=>{const l=el("label",undefined,"sourcepick"),c=el("input");c.type="checkbox";c.checked=chosen.has(i);c.onchange=()=>{if(c.checked&&chosen.size<8)chosen.add(i);else chosen.delete(i);picks()};l.append(c,document.createTextNode(" "+r.provider+" · "+r.text.slice(0,240)));p.append(l)})}
 function showSetup(){if(busy)return;picks();$("overlay").classList.add("open")}

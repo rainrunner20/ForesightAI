@@ -20,3 +20,14 @@ assert(has("NOTES",{text:"unverified"},8,"hint"));
 assert(has("CHANGE",{},9,"hint"));
 assert(has("CHANGE",{correction:true},9,"observed"));
 console.log("Expedition concept event checks passed");
+
+// Reference IDs belong to a round; resolve actual text and original posts.
+const lookupStart=js.indexOf("function clueLookup("),lookupEnd=js.indexOf("function referenceCard(",lookupStart);
+assert(lookupStart>=0&&lookupEnd>lookupStart);
+const helpers=vm.runInNewContext(js.slice(lookupStart,lookupEnd)+"; ({clueLookup,plainClueText})");
+const events=[{round:1,type:"POST",data:{id:"P1",text:"older clue"}},{round:1,type:"GROUP",data:{id:"C7",members:["P1"],text:"older clue"}},{round:2,type:"POST",data:{id:"P1",text:"new clue",url:"https://example.com"}},{round:2,type:"GROUP",data:{id:"C7",members:["P1"],text:"new clue"}}];
+const lookup=helpers.clueLookup(events,2);
+assert.equal(lookup.get("C7").text,"new clue");
+assert.equal(lookup.get("C7").originals[0].url,"https://example.com");
+assert.equal(helpers.plainClueText("Check C7's experience",lookup),"Check grouped clue 7's experience");
+assert.match(helpers.plainClueText("Check C9",lookup),/unresolved/);
