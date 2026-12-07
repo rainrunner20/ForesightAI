@@ -4,7 +4,7 @@
 
 ## Product experience
 
-Start with **Live social & news** (search or paste, then investigate), or **Play a mystery** for offline audience participation. The original Investigation Studio, research metrics and model tools remain accessible. These product extensions are separate from the frozen research. [Setup and limits](demo_lab/README.md).
+Start with **Journey → Classroom challenge** for the recorded reservation experiment and live CPU information scanner. The Research tab in Studio provides the three-act scorecard. Live search and neural/model-training extensions are optional and unevaluated. [Setup and limits](demo_lab/README.md).
 
 ## Start here
 
@@ -26,7 +26,7 @@ Start with **Live social & news** (search or paste, then investigate), or **Play
 | Live demonstration | [Investigation Studio](demo_lab/README.md) |
 | Full folder guide | [Repository map](docs/REPOSITORY_MAP.md) |
 
-The saved course syllabus allocates 12% of the course grade to the final report and code together. Check Brightspace for the current formatting and deadline. The links above are supporting materials, not a claim that the final report is complete.
+Confirm the current rubric, presentation date, report format and deadline with the instructor or Brightspace. The links above are supporting materials, not a claim that the final report is complete.
 
 ## Run the classroom demo
 
@@ -36,7 +36,7 @@ From the repository root on Windows:
 .\Run-Demo.cmd
 ```
 
-The recorded replay works with Python and no model weights. Open `demo_lab/studio.html` directly for replay-only use without Python. The previous local interface remains at `/legacy`. The retired static dashboard is on the backup branch. The manual GitHub Pages workflow now publishes Studio as replay-only. Live mode uses the already installed local CUDA/Qwen environment; close other inference jobs first. No paid API key or Docker is required for replay; Docker is now an optional launch method. Live GPU execution must be tested on the target computer.
+The recorded replay works with Python and no model weights. Open `demo_lab/journey.html` directly for replay-only use without Python. The real CPU scanner requires the local server. The previous local interface remains at `/legacy`. The retired static dashboard is on the backup branch. The manual GitHub Pages workflow now publishes Studio as replay-only. Live mode uses the already installed local CUDA/Qwen environment; close other inference jobs first. No paid API key or Docker is required for replay; Docker is now an optional launch method. Live GPU execution must be tested on the target computer.
 
 ### Optional Docker launch (Windows)
 
@@ -48,7 +48,7 @@ For live Qwen with Docker Desktop's WSL2 NVIDIA GPU support: ` .\Run-Docker.ps1 
 
 ### Presentation controls
 
-Click **Play full replay** for the recorded case, **Presentation mode** for larger results, or **Animations off** for reduced motion. The floating ghost is a decorative status guide; animated paths reflect the actual UI request sequence. Live mode requires the local server. Session JSON export is manual and local only; review it for private inputs before sharing.
+Open http://127.0.0.1:8765/journey and click **Classroom challenge**, then **Presentation**. Use **Next step** to let the audience vote before the recorded decisions. The floating ghost is a decorative status guide; animated paths reflect the actual UI request sequence. Live mode requires the local server. Session JSON export is manual and local only; review it for private inputs before sharing.
 
 ## Research status
 

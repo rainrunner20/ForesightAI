@@ -1,29 +1,44 @@
-# Team handoff — ForesightAI
+# ForesightAI — Team start here
 
-## What to study first
+**Read this before opening the research code.** Current review branch: `review/final-scorecard-dec06`. This is a research prototype for CSC 733, not a fact checker or a validated commercial product. Main is unchanged.
 
-Read the team's new visual study guide (PDF), seven-slide eight-minute deck with speaker notes, and research paper draft in the authorized Drive handoff folder. Ask the coordinator for access. This public page links research summaries rather than private worksheets.
+## Our project in one sentence
+We test whether Qwen follows misleading opinions when the actual evidence stays fixed, whether it can compare alternatives and wait, and whether guidance can help it revise. We demonstrate real duplicate grouping as a proposed improvement, not a proven safeguard.
 
-The research question: when popular opinions compete with incomplete evidence, will Qwen follow the crowd? Can an evidence-aware instruction reduce premature commitment without hurting later correctness?
+## Your 30-minute preparation
+1. [Notebook 00](../notebooks/00_Start_Here_Study_Guide.ipynb) — five minutes: research map and related work.
+2. [Notebook 11](../notebooks/11_Final_Held_Out_Evaluation.ipynb) — ten minutes: static scorecard and CPU audit; no GPU run needed.
+3. [Notebook 04](../notebooks/04_Development_Results_Analysis.ipynb) — ten minutes: why we control prompt length.
+4. [Notebook 10](../notebooks/10_Hold_Lure_and_Evidence_Revision.ipynb) — five minutes: HOLD and revision, and the difference from MINT.
 
-**Results to remember:** 584 development calls; 603/1,000 final calls; 288 development human review records. A2→A5 neutral vs misleading consensus: 15/17→8/17 correct (equal rendered length); ART ranking 4/7→0/7, authored ranking 7/7→1/7; C2→C4 appropriate middle HOLD 0/10→5/10; final strict correctness 9/10→7/10, but narrow extra-brace sensitivity 9/10→9/10. The apparent accuracy penalty is a formatting artifact in this subset. See FINAL11_PARTIAL_RESULTS.md. Exact reviewer agreement 289/319 (90.6%); 30 disputed fields. No general mitigation claim.
+## What to remember
+- Equal-length neutral vs misleading discussion: 15/17 → 8/17 correct. Individual repetition, consensus and authority effects cannot be separated.
+- Authored ranking: 7/7 → 1/7 correct. ART neutral condition: 6/12; under misleading comments, 12/12 rank the lure first (condition totals, not necessarily matched cases).
+- Guided-neutral initial HOLD: 16/16. Standard matched middle HOLD: 8/9 → 0/9 under misleading comments. Guided vs standard misleading: 0/10 → 5/10 HOLD. Final strict correctness: 9/10 → 7/10, but narrow extra-brace sensitivity: 9/10 → 9/10. No established caution–accuracy trade-off.
+- Standard misleading conversations: 16/18 wrong-to-right after decisive evidence.
+- The final archive is partial (603/1,000 calls). Development human review is separate from pending final semantic review. No claims of general effectiveness or production readiness.
 
-## Classroom rehearsal
+## Classroom rehearsal (no GPU/internet needed)
+Stop any running server. Save local notebook edits; do not reset or pop stashes. Fetch the review branch and use a separate worktree:
 
-1. Pull the main branch. Run `Run-Demo.cmd` or open `demo_lab/demo.html` directly for GPU-free replay.
-2. Select Recorded case replay, Slow or Manual, and step through the reservation example. The standard model guessed C prematurely, changed to A after opinions, then returned to C with evidence. Guided held twice then selected C. Explain that the decisions are recorded and explanations are paraphrased.
-3. Test Live Qwen on the desktop before class. Generate and rank alternatives, then start a fresh revision timeline. Enter new evidence in future fields as the timeline progresses. Show exact prompts and raw responses. No accuracy score for custom cases.
-4. If GPU fails, close the live path and use recorded replay. Do not claim replay is live.
-5. Rehearse the seven slides in eight minutes including demo (confirm assigned time). Read the paper and correct the author list, references and instructor-required formatting before submission.
+```powershell
+git fetch origin
+git worktree add --detach "../ForesightAI-classroom-review" origin/review/final-scorecard-dec06
+cd "../ForesightAI-classroom-review"
+.\Run-Demo.cmd
+```
 
-## Research integrity
+Open http://127.0.0.1:8765/journey, select Classroom challenge, then Presentation. Use Next step. In round two, click Scan these comments · live NLP. Return to the vote and reveal both recorded decisions. The scanner requires the local Python server, not Qwen. Offline fallback: open demo_lab/journey.html directly; the recorded replay remains available and the live scanner is explicitly unavailable.
 
-Final evaluation stopped at 603 of 1,000 calls; 397 remain unexecuted. Paired cases are not all the same across contrasts. One model, benchmark adaptations, prompt lengths not fully matched, authored cases not independently validated before inference, final semantic review pending. Manual development reviews are confirmed by reviewers via coordinator; preserve both original ratings and unresolved disagreements. Do not substitute a lexical hit for semantic correctness, claim production readiness, or present optional MINT/AbductionBench as evaluated.
+Follow [Classroom demo](CLASSROOM_DEMO.md) and [eight-minute timing](PRESENTATION_GUIDE.md). Explain LIVE CPU vs RECORDED QWEN vs STATIC aggregate results. The reservation case demonstrates seven ideas, not seven causal effects. The hybrid has no recorded decision in that case.
 
-- [Full results](FINAL11_PARTIAL_RESULTS.md)
-- [Review agreement](DEVELOPMENT_REVIEW_AGREEMENT.md)
-- [Demo instructions](../demo_lab/README.md)
+## Team responsibilities (suggested, not assignments already accepted)
+- Coordinator: confirm presentation date, duration, rubric and author list; run demonstration; integrate paper/deck.
+- Abayomi: independently grade assigned final-stage reviewer package and prepare results explanation.
+- Vitaliy: independently grade assigned final-stage reviewer package and review authored case labels/evidence, including the two cases flagged in Claude's review.
+- Both reviewers: work independently; return completed sheets before discussion; record disagreements rather than editing original scores. Do not substitute AI ratings for human ratings.
 
-## Optional Studio extension
+## Submission gates
+Confirm professor's instructions, complete/label final human review, check all citations against originals, approve the review branch and rehearse the talk. Notebook 12 is optional and unexecuted: dedicated output schema and identical guided-arm instructions are prepared; run only after the 20 cases are reviewed, team agrees to report any outcome, and presentation is at least three days away. Otherwise say proposed.
 
-The new default interface is Investigation Studio. It adds real local document retrieval, optional external public search, and a separate experimental QLoRA workflow. No adapter results are assumed until local training and separate evaluation complete. [Extension instructions](STUDIO_EXTENSION.md). The presentation's frozen research counts remain unchanged.
+[Partial results](FINAL11_PARTIAL_RESULTS.md) · [Development human review](DEVELOPMENT_REVIEW_AGREEMENT.md) · [Research plan](RESEARCH_PLAN.md)
