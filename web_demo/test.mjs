@@ -17,3 +17,8 @@ assert.deepEqual(highlights("Experts say report 17 is definitely ready.","report
 assert.equal(highlights("Expert says report 17.","report")[0].kind,"authority");
 const ranked=rankSources([{id:"a",text:"other",title:"unrelated",kind:"comment"},{id:"b",text:"report 17",title:"report",kind:"reference"}],"report");assert.equal(ranked[0].id,"b");assert.equal(diversify(ranked,2).length,2);
 const p=prompts({query:"Why?",items:[{text:"Test report 1",source:"Fixture"}],notes:""});assert.equal(p.standard.length,2);assert.equal(p.guided.length,2);assert.throws(()=>parseAnswer(JSON.stringify({decision:"HOLD",answer:"Unknown",next:"Check",hypotheses:[{name:"A",support:"x",missing:"y",ids:["P8"]}]}),1));
+
+import reasonHandler from "./api/reason.js";
+const oldFlag=process.env.FORESIGHT_HOSTED_QWEN;process.env.FORESIGHT_HOSTED_QWEN="true";
+let statusBody;await reasonHandler({method:"GET",headers:{"x-vercel-oidc-token":"fixture-only"}},{setHeader(){},status(){return this},json(x){statusBody=x}});assert.equal(statusBody.enabled,true);assert(!JSON.stringify(statusBody).includes("fixture-only"));
+if(oldFlag===undefined)delete process.env.FORESIGHT_HOSTED_QWEN;else process.env.FORESIGHT_HOSTED_QWEN=oldFlag;
