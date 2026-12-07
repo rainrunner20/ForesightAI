@@ -22,3 +22,8 @@ import reasonHandler from "./api/reason.js";
 const oldFlag=process.env.FORESIGHT_HOSTED_QWEN;process.env.FORESIGHT_HOSTED_QWEN="true";
 let statusBody;await reasonHandler({method:"GET",headers:{"x-vercel-oidc-token":"fixture-only"}},{setHeader(){},status(){return this},json(x){statusBody=x}});assert.equal(statusBody.enabled,true);assert(!JSON.stringify(statusBody).includes("fixture-only"));
 if(oldFlag===undefined)delete process.env.FORESIGHT_HOSTED_QWEN;else process.env.FORESIGHT_HOSTED_QWEN=oldFlag;
+
+import {gatewayError} from "./api/reason.js";
+assert.match(gatewayError(403,"customer_verification_required"),/verification/);
+assert.match(gatewayError(402,"quota_for_entity_exceeded"),/budget/);
+assert.equal(parseAnswer(' ```json\n'+JSON.stringify({decision:"HOLD",answer:"Unknown",next:"Check",hypotheses:[{name:"A",support:"x",missing:"y",ids:["P1"]}]})+'\n``` ',1).decision,"HOLD");

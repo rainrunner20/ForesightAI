@@ -17,5 +17,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/reason.js": {
+      "maxDuration": 60
+    }
+  }
 }

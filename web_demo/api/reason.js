@@ -12,6 +12,38 @@ export function prompts(body){
  const base={question:data.query,unverified_new_observation:data.notes||""};
  return {standard:[{role:"system",content:common},{role:"user",content:JSON.stringify({...base,excerpts:items})}],guided:[{role:"system",content:common+guidance},{role:"user",content:JSON.stringify({...base,groups:ledger.groups,similarity_candidates:ledger.links})}]};
 }
-export function parseAnswer(text,n){const d=JSON.parse(text);if(!["HOLD","PROVISIONAL"].includes(d.decision)||typeof d.answer!=="string"||!d.answer.trim()||typeof d.next!=="string"||!Array.isArray(d.hypotheses)||d.hypotheses.length<1||d.hypotheses.length>3)throw Error("Invalid output structure");for(const h of d.hypotheses){if(!h||typeof h.name!=="string"||typeof h.support!=="string"||typeof h.missing!=="string"||!Array.isArray(h.ids)||h.ids.some(id=>typeof id!=="string"||!/^P[1-8]$/.test(id)||Number(id.slice(1))>n))throw Error("Invalid hypothesis or source reference")}return {decision:d.decision,answer:d.answer,hypotheses:d.hypotheses,next:d.next}}
-async function call(messages,n,token){const r=await fetch("https://ai-gateway.vercel.sh/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({model:MODEL,messages,max_tokens:1300,temperature:0,response_format:{type:"json_object"}}),signal:AbortSignal.timeout(35000)});if(!r.ok)throw Error("Hosted model request failed (HTTP "+r.status+")");const d=await r.json();if(d.choices?.[0]?.finish_reason!=="stop")throw Error("Model output incomplete");return parseAnswer(d.choices[0].message.content,n)}
-export default async function handler(req,res){res.setHeader("Cache-Control","no-store");if(req.method==="GET")return res.status(200).json({enabled:enabled(req),model:MODEL,originalResearchModel:"Qwen3-4B"});if(req.method!=="POST")return res.status(405).json({error:"POST only"});if(!enabled(req))return res.status(503).json({error:"Hosted Qwen is disabled. Owner configuration and a spend limit are required."});try{const data=typeof req.body==="string"?JSON.parse(req.body):req.body;validate(data);const p=prompts(data);const [standard,guided]=await Promise.allSettled([call(p.standard,data.items.length,credential(req)),call(p.guided,data.items.length,credential(req))]);if(standard.status!=="fulfilled"&&guided.status!=="fulfilled")return res.status(502).json({error:"Neither model arm produced a valid complete result."});return res.status(200).json({model:MODEL,arms:{standard:standard.status==="fulfilled"?standard.value:null,guided:guided.status==="fulfilled"?guided.value:null},errors:[standard,guided].map((x,i)=>x.status==="rejected"?{arm:i===0?"standard":"guided",error:x.reason.message}:null).filter(Boolean),observedAt:new Date().toISOString(),scope:"Exploratory hosted comparison, not benchmark scores or verified truth."})}catch(e){return res.status(400).json({error:"Invalid request or unavailable model response."})}}
+export function parseAnswer(text,n){if(typeof text!=="string"||!text.trim())throw Error("Model returned no final text");const clean=text.trim().replace(/^```(?:json)?\s*([\s\S]*?)\s*```$/i,"$1");const d=JSON.parse(clean);if(!["HOLD","PROVISIONAL"].includes(d.decision)||typeof d.answer!=="string"||!d.answer.trim()||typeof d.next!=="string"||!Array.isArray(d.hypotheses)||d.hypotheses.length<1||d.hypotheses.length>3)throw Error("Invalid output structure");for(const h of d.hypotheses){if(!h||typeof h.name!=="string"||typeof h.support!=="string"||typeof h.missing!=="string"||!Array.isArray(h.ids)||h.ids.some(id=>typeof id!=="string"||!/^P[1-8]$/.test(id)||Number(id.slice(1))>n))throw Error("Invalid hypothesis or source reference")}return {decision:d.decision,answer:d.answer,hypotheses:d.hypotheses,next:d.next}}
+// Return safe diagnostics without echoing prompts, credentials or raw provider error bodies.
+export function gatewayError(status,type){
+ const code=typeof type==="string"&&/^[a-z0-9_]{1,80}$/i.test(type)?type:"";
+ if(status===401)return "Gateway authentication rejected (HTTP 401).";
+ if(status===402)return code==="quota_for_entity_exceeded"?"The project model budget has been exhausted (HTTP 402).":"Gateway credits or budget unavailable (HTTP 402).";
+ if(status===403)return code==="customer_verification_required"?"Vercel requires account/payment-method verification before model calls (HTTP 403).":"Gateway access denied (HTTP 403).";
+ if(status===429)return "Gateway rate limit reached (HTTP 429).";
+ return "Gateway request failed (HTTP "+status+(code?", "+code:"")+").";
+}
+export async function call(messages,n,token){
+ const r=await fetch("https://ai-gateway.vercel.sh/v1/chat/completions",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({model:MODEL,messages,max_tokens:3000,temperature:0,reasoning:{effort:"none"},response_format:{type:"json_object"}}),signal:AbortSignal.timeout(45000)});
+ if(!r.ok){let type="";try{const d=await r.json();type=d.error?.type||d.error?.code||""}catch{}throw Error(gatewayError(r.status,type))}
+ const d=await r.json(),choice=d.choices?.[0];if(!choice)throw Error("Gateway returned no completion");
+ if(choice.finish_reason==="length")throw Error("Model reached its output limit before finishing");
+ if(choice.finish_reason!=="stop")throw Error("Model stopped without a complete answer");
+ try{return parseAnswer(choice.message?.content,n)}catch(e){throw Error("Model response did not match the required answer schema")}
+}
+export async function compare(data,token){
+ validate(data);const p=prompts(data);
+ const [standard,guided]=await Promise.allSettled([call(p.standard,data.items.length,token),call(p.guided,data.items.length,token)]);
+ const errors=[standard,guided].map((x,i)=>x.status==="rejected"?{arm:i===0?"standard":"guided",error:x.reason?.name==="TimeoutError"?"Model request timed out":String(x.reason?.message||"Model request failed").slice(0,200)}:null).filter(Boolean);
+ if(errors.length)console.warn("ForesightAI model status",JSON.stringify(errors));
+ return {model:MODEL,arms:{standard:standard.status==="fulfilled"?standard.value:null,guided:guided.status==="fulfilled"?guided.value:null},errors,observedAt:new Date().toISOString(),scope:"Exploratory hosted comparison, not benchmark scores or verified truth."};
+}
+export default async function handler(req,res){
+ res.setHeader("Cache-Control","no-store");
+ if(req.method==="GET")return res.status(200).json({enabled:enabled(req),model:MODEL,originalResearchModel:"Qwen3-4B"});
+ if(req.method!=="POST")return res.status(405).json({error:"POST only"});
+ if(!enabled(req))return res.status(503).json({error:"Hosted Qwen is disabled or authentication unavailable."});
+ let data;try{data=typeof req.body==="string"?JSON.parse(req.body):req.body;validate(data)}catch{return res.status(400).json({error:"Invalid investigation input."})}
+ const result=await compare(data,credential(req));
+ if(!result.arms.standard&&!result.arms.guided)return res.status(502).json({error:"Neither model arm produced a valid complete result.",errors:result.errors});
+ return res.status(200).json(result);
+}
