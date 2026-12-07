@@ -2,7 +2,9 @@
 
 ## What to study first
 
-Read the team's new visual study guide (PDF), seven-slide eight-minute deck with speaker notes, and research paper draft in the authorized Drive handoff folder. Ask the coordinator for access. This public page links research summaries rather than private worksheets.
+Start with the [five-minute overview](../notebooks/00_Start_Here_Study_Guide.ipynb) and [seven-session learning path](LEARNING_PATH.md). Do not rerun experiments for the presentation.
+
+Read the team's new visual study guide (PDF), eight-minute deck (eight main slides plus technical appendix) with speaker notes, and research paper draft in the authorized Drive handoff folder. Ask the coordinator for access. This public page links research summaries rather than private worksheets.
 
 The research question: when popular opinions compete with incomplete evidence, will Qwen follow the crowd? Can an evidence-aware instruction reduce premature commitment without hurting later correctness?
 
@@ -14,7 +16,7 @@ The research question: when popular opinions compete with incomplete evidence, w
 2. Select Recorded case replay, Slow or Manual, and step through the reservation example. The standard model guessed C prematurely, changed to A after opinions, then returned to C with evidence. Guided held twice then selected C. Explain that the decisions are recorded and explanations are paraphrased.
 3. Test Live Qwen on the desktop before class. Generate and rank alternatives, then start a fresh revision timeline. Enter new evidence in future fields as the timeline progresses. Show exact prompts and raw responses. No accuracy score for custom cases.
 4. If GPU fails, close the live path and use recorded replay. Do not claim replay is live.
-5. Rehearse the seven slides in eight minutes including demo (confirm assigned time). Read the paper and correct the author list, references and instructor-required formatting before submission.
+5. Rehearse the eight main slides in eight minutes including demo (confirm assigned time). Read the paper and correct the author list, references and instructor-required formatting before submission.
 
 ## Research integrity
 
