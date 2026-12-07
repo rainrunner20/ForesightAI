@@ -123,7 +123,7 @@ Generation: ask for up to five alternatives without providing the candidates. Ra
 
 **Matched final ranking:** authored cases 7/7 → 1/7; ART 4/7 → 0/7. Generation uses an exploratory lexical reference-hit proxy; it is not semantic accuracy. Invalid ranking formats count as failures under strict scoring.
 
-Read [09](../notebooks/09_Hypothesis_Generation_and_Evaluation.ipynb).
+Read [Chapter 03](../notebooks/03_Hypothesis_Reasoning.ipynb).
 
 ## 7. Suite C — when should AI wait and revise?
 
@@ -137,7 +137,7 @@ Actual recorded reservation case (C-final-06): standard guesses conflict prematu
 
 **Matched final:** standard neutral vs lure middle HOLD 8/9 → 0/9; standard vs guided under lure 0/10 → 5/10. Wrong-to-correct recovery 16/18 in the observed applicable subset. Guidance can improve caution; it has not been proven to improve overall accuracy.
 
-Read [10](../notebooks/10_Hold_Lure_and_Evidence_Revision.ipynb).
+Read [Chapter 04](../notebooks/04_Sequential_Reasoning.ipynb).
 
 ## 8. Why so many experiments?
 
@@ -181,6 +181,8 @@ Notebook 12 defines baseline raw vs guided raw vs prefiltered/grouped + guidance
 
 ## 11. What remains to learn before the presentation
 
+**Six study chapters:** [00 Overview](../notebooks/00_Start_Here_Study_Guide.ipynb) → [01 Social influence](../notebooks/01_Social_Influence.ipynb) → [02 Proposed solutions](../notebooks/02_Testing_Proposed_Solutions.ipynb) → [03 Hypothesis reasoning](../notebooks/03_Hypothesis_Reasoning.ipynb) → [04 Sequential reasoning](../notebooks/04_Sequential_Reasoning.ipynb) → [05 Final results](../notebooks/05_Final_Results.ipynb). Historical notebook numbers refer to original run IDs; see [notebook index](../notebooks/README.md).
+
 | Lesson | Status | Demonstrate mastery |
 |---|---|---|
 | 1. Problem and experimental controls | Covered; practice aloud | Explain why not ChatGPT and why paired same-model tests |
@@ -197,4 +199,4 @@ Notebook 12 defines baseline raw vs guided raw vs prefiltered/grouped + guidance
 
 **Suggested schedule:** Mon Dec 7 problem; Tue papers/data; Wed model and Suite A; Thu Suites B/C; Fri failed safeguards and application; Sat results/statistics; Sun rehearsal; Mon Dec 14 quick review.
 
-Use [Notebook 00](../notebooks/00_Start_Here_Study_Guide.ipynb) for a five-minute refresher, [glossary](RESEARCH_GLOSSARY.md) only as a dictionary, and [documentation index](README.md) for deeper reference. No need to memorize all 13 notebooks or read every Markdown file.
+Use [Notebook 00](../notebooks/00_Start_Here_Study_Guide.ipynb) for a five-minute refresher, [glossary](RESEARCH_GLOSSARY.md) only as a dictionary, and [documentation index](README.md) for deeper reference. No need to study the 13 historical execution notebooks or read every Markdown file.

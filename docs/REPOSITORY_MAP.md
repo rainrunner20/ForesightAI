@@ -8,7 +8,7 @@
 | `demo_lab/server.py` | Local Qwen inference and retrieval API |
 | `demo_lab/retrieval.py` | Private local paper lookup and optional explicit public search |
 | `demo_lab/training.py` | Separate QLoRA experiment (prepare/train/evaluate/status) |
-| `notebooks/` | Numbered 00–12 research and analysis notebooks; historical execution preserved |
+| `notebooks/` | Six read-only study chapters; exact originals in `experiments/` and `optional/` |
 | `research/` | Frozen research modules and case bank |
 | `docs/` | Current handoff, results, research protocol, teaching and presentation |
 | `tests/` | Unit tests for both current and retained research tools |

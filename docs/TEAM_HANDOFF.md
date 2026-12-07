@@ -2,7 +2,7 @@
 
 ## What to study first
 
-Start with the [five-minute overview](../notebooks/00_Start_Here_Study_Guide.ipynb) and [seven-session learning path](LEARNING_PATH.md). Do not rerun experiments for the presentation.
+Start with the [five-minute overview](../notebooks/00_Start_Here_Study_Guide.ipynb) and [master learning guide](LEARNING_PATH.md). Use the [six study chapters](../notebooks/README.md); do not rerun experiments for the presentation.
 
 Read the team's new visual study guide (PDF), eight-minute deck (eight main slides plus technical appendix) with speaker notes, and research paper draft in the authorized Drive handoff folder. Ask the coordinator for access. This public page links research summaries rather than private worksheets.
 

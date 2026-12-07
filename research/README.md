@@ -1,6 +1,6 @@
 # Current research implementation
 
-These Python modules support the numbered notebooks. Read the matching notebook first; the module is the implementation, not a separate lesson.
+These modules support the original experiment IDs listed below (not the new six study-chapter numbers). See [six chapters and original experiments](../notebooks/README.md). Module paths and frozen research code are unchanged.
 
 | Module | Notebook | Role |
 | --- | --- | --- |

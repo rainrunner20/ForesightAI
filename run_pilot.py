@@ -13,7 +13,7 @@ import sys
 import time
 
 REPO = Path(__file__).resolve().parent
-NOTEBOOK = REPO / "notebooks" / "01_Preliminary_Pilot.ipynb"
+NOTEBOOK = REPO / "notebooks" / "experiments" / "01_Preliminary_Pilot.ipynb"
 RESULTS_NAME = "ForesightAI_Pilot01_4bit_results"
 TOTAL = 56
 STAGES = {
@@ -36,7 +36,7 @@ def run_notebook(path: Path) -> dict:
     old_env = {k: os.environ.get(k) for k in ("MPLBACKEND", "FORESIGHT_TERMINAL")}
     try:
         # Match nbconvert's notebook-directory working directory for resume.
-        os.chdir(path.parent)
+        os.chdir(REPO / "notebooks" if path == NOTEBOOK.resolve() else path.parent)
         os.environ["MPLBACKEND"] = "Agg"
         os.environ["FORESIGHT_TERMINAL"] = "1"
         for i, cell in enumerate(notebook["cells"], 1):
@@ -63,7 +63,7 @@ def run_notebook(path: Path) -> dict:
 def checkpoints():
     """Find saved run manifests/checkpoints in both supported working directories."""
     found = []
-    for root in (REPO / RESULTS_NAME, NOTEBOOK.parent / RESULTS_NAME):
+    for root in (REPO / RESULTS_NAME, REPO / "notebooks" / RESULTS_NAME):
         for folder in root.glob("*/"):
             if not (folder / "manifest.json").is_file():
                 continue

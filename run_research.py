@@ -13,7 +13,7 @@ import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-NOTEBOOK = ROOT / "notebooks" / "10_Hold_Lure_and_Evidence_Revision.ipynb"
+NOTEBOOK = ROOT / "notebooks" / "experiments" / "10_Hold_Lure_and_Evidence_Revision.ipynb"
 RESULTS = ROOT / "notebooks" / "ForesightAI_Development10_results"
 EXPECTED = 96
 REQUIRED = {
@@ -88,7 +88,7 @@ def run(args):
             if input("Confirm no other experiment is running (type RUN): ") != "RUN":
                 print("Canceled.")
                 return 0
-            os.chdir(NOTEBOOK.parent)
+            os.chdir(ROOT / "notebooks")
             os.environ["MPLBACKEND"] = "Agg"
             ns = {"__name__": "__main__"}
             notebook = read_json(NOTEBOOK)
