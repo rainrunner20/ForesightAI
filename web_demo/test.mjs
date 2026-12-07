@@ -16,7 +16,7 @@ import {prompts,parseAnswer} from "./api/reason.js";
 assert.deepEqual(highlights("Experts say report 17 is definitely ready.","report").map(x=>x.kind),["detail","detail","certainty"]);
 assert.equal(highlights("Expert says report 17.","report")[0].kind,"authority");
 const ranked=rankSources([{id:"a",text:"other",title:"unrelated",kind:"comment"},{id:"b",text:"report 17",title:"report",kind:"reference"}],"report");assert.equal(ranked[0].id,"b");assert.equal(diversify(ranked,2).length,2);
-const p=prompts({query:"Why?",items:[{text:"Test report 1",source:"Fixture"}],notes:""});assert.equal(p.standard.length,2);assert.equal(p.guided.length,2);assert.throws(()=>parseAnswer(JSON.stringify({decision:"HOLD",answer:"Unknown",next:"Check",hypotheses:[{name:"A",support:"x",missing:"y",ids:["P8"]}]}),1));
+const p=prompts({query:"Why?",items:[{text:"Test report 1",source:"Fixture"}],notes:""});assert.equal(p.standard.length,2);assert.equal(p.guided.length,2);const invalidRef=parseAnswer(JSON.stringify({decision:"HOLD",answer:"Unknown",next:"Check",hypotheses:[{name:"A",support:"x",missing:"y",ids:["P8","C1","Source 1"]}]}),1);assert.deepEqual(invalidRef.hypotheses[0].ids,["P1"]);assert.equal(invalidRef.hypotheses[0].unresolved_references,2);assert.deepEqual(JSON.parse(p.guided[1].content).groups[0].source_ids,["P1"]);assert(!JSON.parse(p.guided[1].content).groups[0].id);
 
 import reasonHandler from "./api/reason.js";
 const oldFlag=process.env.FORESIGHT_HOSTED_QWEN;process.env.FORESIGHT_HOSTED_QWEN="true";
