@@ -1,6 +1,7 @@
 // Independent public browser ledger: Unicode NFKC + lowercase (not full Python casefold).
+export const MAX_EXCERPTS=50;
 export function scan(items){
- if(!Array.isArray(items)||items.length<1||items.length>8)throw Error("Select 1–8 excerpts.");
+ if(!Array.isArray(items)||items.length<1||items.length>MAX_EXCERPTS)throw Error("Select 1–50 excerpts.");
  const normalize=s=>s.normalize("NFKC").toLowerCase().trim().replace(/\s+/gu," ");
  const groups=[],map=new Map();
  items.forEach((item,i)=>{if(typeof item.text!=="string"||!item.text.trim()||item.text.length>1600)throw Error("Invalid excerpt");const key=normalize(item.text);

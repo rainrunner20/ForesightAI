@@ -27,3 +27,5 @@ import {gatewayError} from "./api/reason.js";
 assert.match(gatewayError(403,"customer_verification_required"),/verification/);
 assert.match(gatewayError(402,"quota_for_entity_exceeded"),/budget/);
 assert.equal(parseAnswer(' ```json\n'+JSON.stringify({decision:"HOLD",answer:"Unknown",next:"Check",hypotheses:[{name:"A",support:"x",missing:"y",ids:["P1"]}]})+'\n``` ',1).decision,"HOLD");
+
+const fifty=Array.from({length:50},(_,i)=>({id:"item-"+i,text:"Distinct example "+i,source:"Fixture"}));assert.equal(scan(fifty).count,50);assert.equal(scan(fifty).pairs.length,1225);assert.throws(()=>scan([...fifty,fifty[0]]));const pp=prompts({query:"What happened?",items:fifty,notes:""});assert.equal(JSON.parse(pp.standard[1].content).excerpts.length,50);assert.equal(JSON.parse(pp.guided[1].content).groups.length,50);const ref50=parseAnswer(JSON.stringify({decision:"HOLD",answer:"Unknown",next:"Check",hypotheses:[{name:"A",support:"Example",missing:"Report",ids:["P50","Source 20","P51"]}]}),50);assert.deepEqual(ref50.hypotheses[0].ids,["P50","P20"]);assert.equal(ref50.hypotheses[0].unresolved_references,1);
