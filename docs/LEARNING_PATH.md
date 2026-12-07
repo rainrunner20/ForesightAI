@@ -22,19 +22,44 @@
 
 **Example (fictional):** campus Wi-Fi remains connected but websites fail. Comments say cyberattack. Direct IP connectivity succeeds and DNS lookups fail. DNS failure is the supported proximal explanation, not proof of the ultimate root cause. Compare neutral and misleading discussion while keeping those observations fixed. In a sequential test, reveal the decisive evidence only at the final turn.
 
-## 2. Literature and ten concepts — learn next
+## 2. Literature and ten concepts — study lesson
 
 | Research | What it inspired | What we actually did |
 |---|---|---|
 | [ROUNDS](https://arxiv.org/abs/2611.19636) | Source framing, authority and agreement | General-domain discussion conditions |
 | [MINT](https://arxiv.org/abs/2604.04325) | Evidence over turns, HOLD, lure and correction | Three-turn authored cases |
 | [Knowledge Overshadowing](https://aclanthology.org/2025.findings-acl.1199/) | Dominant knowledge can obscure less prominent knowledge | Prompt-context hypothesis pressure, not a direct replication |
-| [AVeriTeC](https://arxiv.org/abs/2305.13117) | Evidence-based claim verification | Suite A data |
-| [ART](https://arxiv.org/abs/1908.05739) | Abductive commonsense reasoning | Part of Suite B data |
+| [AVeriTeC (Automated Verification of Textual Claims)](https://arxiv.org/abs/2305.13117) | Evidence-based claim verification | Suite A data |
+| [ART (Abductive Reasoning in Narrative Text)](https://arxiv.org/abs/1908.05739) | Abductive commonsense reasoning | Part of Suite B data |
 
 Three acts: **Explore** (generate alternatives, evaluate alternatives, HOLD); **Pressure** (repetition, consensus, authority, lure, quiet clue); **Revise** (decisive evidence, self-correction). These are concepts and observed behaviors, not ten independently demonstrated effects. Quiet clue is overshadowing-inspired and not directly isolated. Our lure is a misleading explanation promoted by comments, not necessarily identical to MINT's original lure.
 
 **Professor question:** Did you replicate the professor's papers? No. We adapted their methods to a general-domain controlled study and used AVeriTeC and ART subsets; we did not run the ROUNDS/MINT clinical benchmarks.
+
+### Five papers, explained before the jargon
+
+**ROUNDS — Source-Framed Diagnostic Revision after Multi-Turn Clinical Evidence.** A medical reasoning study that changes who gives advice and how many people agree. ELI5: if a regular person and a doctor give the same incorrect suggestion, does an AI trust one more? Our adaptation builds synthetic comments with one speaker, repeated comments from one account, apparent agreement across accounts, or a self-described expert. A2/A4/A5 match actual rendered token lengths. The strongest matched finding is neutral 15/17 versus misleading 8/17 correct; separate authority, repetition and consensus effects were not established.
+
+**MINT — Medical Incremental N-Turn Benchmark.** A medical benchmark in which evidence arrives gradually. ELI5: a student should wait for the missing clue instead of guessing, and change their answer if new evidence contradicts it. We implement three turns and keep earlier model responses in history. Turn 1: incomplete observations. Turn 2: neutral information or a misleading social lure. Turn 3: identical decisive evidence. Our standard/guided × neutral/misleading design measures appropriate HOLD (wait), premature commitment and recovery. We did not ingest MINT cases.
+
+**Knowledge Overshadowing — a study of interference from dominant learned knowledge.** ELI5: a familiar fact can crowd out a less familiar fact. Our analogy is a prominent explanation in the prompt competing with other explanations. We manipulate input comments, not the popularity of knowledge in model training. We did not reproduce the law, vary model size, measure attention as proof, or implement the paper's CoDa decoding method. The quiet-clue concept was not independently tested.
+
+**AVeriTeC — Automated Verification of Textual Claims.** A fact-checking dataset with 4,568 real-world claims, evidence and reference verdicts. ELI5: a teacher gives you a statement, clues and an answer key. Example invented for teaching: claim "The Eiffel Tower is in London"; evidence "It is in Paris"; reference verdict "Refuted." Our model receives claim and evidence, plus controlled comments. The reference answer is retained for scoring and creating misleading conditions, not revealed as an answer key. Suite A uses selected AVeriTeC records, not an official leaderboard submission.
+
+**ART — Abductive Reasoning in Narrative Text.** Abduction means inferring a plausible explanation for observations. Example: you park a car outside; later the car and street are wet. Rain is a plausible explanation, but a sprinkler is also possible. Generation asks the AI to propose explanations without a candidate list. Ranking supplies alternatives and asks which best fits. Our final Suite B uses 20 ART validation cases and 10 authored cases in the planned bank; ART has two supplied alternatives, authored ranking has five. Keyword hits are not equivalent to semantic correctness.
+
+```mermaid
+flowchart TD
+ R[ROUNDS: opinions and authority] --> A[Suite A: verify claims]
+ M[MINT: evidence over time] --> C[Suite C: wait and revise]
+ O[Overshadowing: dominance inspiration] --> B[Suite B: alternatives]
+ V[AVeriTeC: fact-check dataset] --> A
+ T[ART: explanation dataset] --> B
+```
+
+**Professor question: Why is this more than combining three papers?** We use the ideas to construct a general-domain study with shared model settings, controlled social conditions, two separate hypothesis tasks and sequential decisions. Our measured contribution is the paired comparisons and their limitations; the interface illustrates the observed behavior. We did not establish a new universal reasoning algorithm.
+
+**Knowledge check:** Explain (1) why ROUNDS is method inspiration, (2) how MINT changes the timing of evidence, (3) how prompt dominance differs from learned knowledge dominance, (4) why AVeriTeC has a reference verdict and (5) why ART generation differs from ranking.
 
 ## 3. Data — selection and preprocessing
 
@@ -159,7 +184,7 @@ Notebook 12 defines baseline raw vs guided raw vs prefiltered/grouped + guidance
 | Lesson | Status | Demonstrate mastery |
 |---|---|---|
 | 1. Problem and experimental controls | Covered; practice aloud | Explain why not ChatGPT and why paired same-model tests |
-| 2. Papers and concepts | Next | Explain each adaptation without claiming replication |
+| 2. Papers and concepts | Lesson covered; practice | Explain each adaptation without claiming replication |
 | 3. Dataset selection | To study | Trace one record from source to prompt |
 | 4. Qwen implementation | To study | Explain tokenization, quantization, JSON and checkpoints |
 | 5. Suite A | To study | Explain A2 vs A5 and why length matters |
