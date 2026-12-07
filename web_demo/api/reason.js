@@ -12,8 +12,8 @@ export function prompts(body){
  const base={question:data.query,unverified_new_observation:data.notes||""};
  const groups=ledger.groups.map(g=>({text:g.text,source_ids:g.members.map(m=>m.id),count:g.count,authority_word_hint:g.authority,specific_detail_hint:g.detail}));
  const groupIds=id=>ledger.groups.find(g=>g.id===id).members.map(m=>m.id);
- const similar=ledger.links.map(l=>({first_sources:groupIds(l.a),second_sources:groupIds(l.b),lexical_similarity:l.score}));
- return {standard:[{role:"system",content:common},{role:"user",content:JSON.stringify({...base,excerpts:items})}],guided:[{role:"system",content:common+guidance},{role:"user",content:JSON.stringify({...base,groups,similarity_candidates:similar})}]};
+ const similar=[...ledger.links].sort((a,b)=>b.score-a.score).slice(0,100).map(l=>({first_sources:groupIds(l.a),second_sources:groupIds(l.b),lexical_similarity:l.score}));
+ return {standard:[{role:"system",content:common},{role:"user",content:JSON.stringify({...base,excerpts:items})}],guided:[{role:"system",content:common+guidance},{role:"user",content:JSON.stringify({...base,groups,similarity_candidates:similar,similarity_candidates_total:ledger.links.length,similarity_candidates_limit:100})}]};
 }
 export function parseAnswer(text,n){
  if(typeof text!=="string"||!text.trim())throw Error("Model returned no final text");
