@@ -35,7 +35,12 @@ const assert=require("node:assert/strict"),{chromium}=require("playwright"),path
   for(const [width,height] of [[1366,768],[1920,1080]]){
     await page.setViewportSize({width,height});
     const stage=await page.locator("#recordedStage").boundingBox();
-    assert(stage&&stage.height>height*.48,"Presentation stage must remain large");
+    assert(stage&&stage.height>height*.36,"Presentation stage must remain visible with the two-row concept strip");
+    assert.equal(await page.locator("#concepts .concept").count(),10);
+    assert.equal(await page.locator("#concepts .concept").first().getAttribute("data-concept-index"),"5");
+    assert(await page.locator("#concepts .tile-state").first().isVisible());
+    assert(!(await page.locator("#concepts .research-term").first().isVisible()));
+    assert.equal(await page.locator("#concepts").evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(" ").length),5);
   }
   await page.locator("#forward").click();
   assert.equal(await page.locator("#recordedStage .caseAnswer").count(),2);

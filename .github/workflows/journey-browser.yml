@@ -1,7 +1,7 @@
 name: Journey browser checks
 on:
   push:
-    branches: [main]
+    branches: [main, 'review/final-scorecard-dec06']
     paths:
       - 'demo_lab/journey.html'
       - 'demo_lab/server.py'

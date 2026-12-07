@@ -39,3 +39,8 @@ assert.equal(queries(q)[0],q);
 assert(queries(q).includes("remote work improve"));
 assert(queries(q).includes("remote work"));
 assert(queries(q).length<=4);
+
+assert(has('CHANGE',{crowdShift:true},1,'observed'));
+assert(!marks({type:'CHANGE',data:{crowdShift:true}}).some(m=>m.i===9));
+const order=JSON.parse(js.match(/const conceptDisplayOrder=(\[[^\]]+\])/)[1]);
+assert.deepEqual(order,[5,6,7,0,1,3,4,2,8,9]);
