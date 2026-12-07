@@ -6,7 +6,7 @@ Read the team's new visual study guide (PDF), seven-slide eight-minute deck with
 
 The research question: when popular opinions compete with incomplete evidence, will Qwen follow the crowd? Can an evidence-aware instruction reduce premature commitment without hurting later correctness?
 
-**Results to remember:** 584 development calls; 603/1,000 final calls; 288 development human review records. A2→A5 neutral vs misleading consensus: 15/17→8/17 correct (equal rendered length); ART ranking 4/7→0/7, authored ranking 7/7→1/7; C2→C4 appropriate middle HOLD 0/10→5/10 but final correctness 9/10→7/10 on the same matched cases. Exact reviewer agreement 289/319 (90.6%); 30 disputed fields. No general mitigation claim.
+**Results to remember:** 584 development calls; 603/1,000 final calls; 288 development human review records. A2→A5 neutral vs misleading consensus: 15/17→8/17 correct (equal rendered length); ART ranking 4/7→0/7, authored ranking 7/7→1/7; C2→C4 appropriate middle HOLD 0/10→5/10; final strict correctness 9/10→7/10, but narrow extra-brace sensitivity 9/10→9/10. The apparent accuracy penalty is a formatting artifact in this subset. See FINAL11_PARTIAL_RESULTS.md. Exact reviewer agreement 289/319 (90.6%); 30 disputed fields. No general mitigation claim.
 
 ## Classroom rehearsal
 
