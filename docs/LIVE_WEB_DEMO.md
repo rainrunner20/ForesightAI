@@ -11,3 +11,6 @@ The motion theater now uses a dedicated three-beat animation for each step. Play
 
 ## Expanded source selection
 The live UI now defaults to Hacker News comments and stories (up to 25 each), with Quick (8), Standard (20), and Select all (up to 50) controls. All selected excerpts are analyzed locally; the network shows up to 16 groups, and the full group list remains available. The guided model receives all grouped excerpts and their source IDs, plus at most the 100 strongest similarity hints and the total hint count. Oversized requests (over 100,000 serialized UTF-8 bytes per arm) are rejected before paid inference, never silently shortened. Larger samples may use more tokens. The $1 project budget is unchanged. These are product settings, not frozen research experiments.
+
+## Inspectable research signals
+Each concept tile opens a trace showing its actual activation rule, matching source excerpt(s) or returned guided model output, and limitations. New observed/hint states pulse gently for five seconds, unless reduced motion is selected. The exported JSON includes concept events with source numbers. Quiet clue remains a specific-detail wording hint, not an assessment of actual overlooked evidence. Crowd following, wrong lure and decisive evidence remain unassessed in live mode unless a controlled/validated case supports them.
