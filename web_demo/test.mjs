@@ -10,3 +10,10 @@ const r=await searchSource("discussion","AI & testing",async url=>{called=url;re
 assert.equal(new URL(called).searchParams.get("query"),"AI & testing");assert.equal(r[0].text,"Hello & world");assert.equal(r[0].url,"https://news.ycombinator.com/item?id=123");
 const w=await searchSource("reference","AI",async()=>({query:{search:[{pageid:12,title:"AI",snippet:"<span>Background</span>"}]}}));assert.equal(w[0].url,"https://en.wikipedia.org/?curid=12");
 console.log("Live search mapping and browser scan checks passed");
+
+import {rankSources,diversify,highlights} from "./cinema.js";
+import {prompts,parseAnswer} from "./api/reason.js";
+assert.deepEqual(highlights("Experts say report 17 is definitely ready.","report").map(x=>x.kind),["detail","detail","certainty"]);
+assert.equal(highlights("Expert says report 17.","report")[0].kind,"authority");
+const ranked=rankSources([{id:"a",text:"other",title:"unrelated",kind:"comment"},{id:"b",text:"report 17",title:"report",kind:"reference"}],"report");assert.equal(ranked[0].id,"b");assert.equal(diversify(ranked,2).length,2);
+const p=prompts({query:"Why?",items:[{text:"Test report 1",source:"Fixture"}],notes:""});assert.equal(p.standard.length,2);assert.equal(p.guided.length,2);assert.throws(()=>parseAnswer(JSON.stringify({decision:"HOLD",answer:"Unknown",next:"Check",hypotheses:[{name:"A",support:"x",missing:"y",ids:["P8"]}]}),1));
