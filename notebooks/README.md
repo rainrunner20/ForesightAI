@@ -102,13 +102,13 @@ From the repository root, double-click `Run-Research.cmd` or use the following P
 .\.venv\Scripts\python.exe -u run_research.py run --shutdown
 ```
 
-The launcher is deliberately restricted to Notebook 09, the approved current experiment. It executes the notebook code in order with the repository's Python and a noninteractive plotting backend. The notebook's manifest and checkpoint rules decide whether existing responses can be resumed. A local lock prevents concurrent copies of the launcher, but cannot detect all external Jupyter processes; close them first. Existing ZIPs cause the launcher to stop rather than overwrite a completed run or review worksheet. No automatic shutdown on failure or interruption; optional shutdown occurs only after verifying all 96 unique planned IDs, required ZIP members, CRC and matching responses. It does not verify cloud sync or save executed notebook cell outputs. No automatic git pull, scheduling, cross-machine merging or new research decisions. Do not update research code mid-run.
+The launcher is deliberately restricted to Notebook 09, the original approved experiment. It executes the notebook code in order with the repository's Python and a noninteractive plotting backend. The notebook's manifest and checkpoint rules decide whether existing responses can be resumed. A local lock prevents concurrent copies of the launcher, but cannot detect all external Jupyter processes; close them first. Existing ZIPs cause the launcher to stop rather than overwrite a completed run or review worksheet. No automatic shutdown on failure or interruption; optional shutdown occurs only after verifying all 96 unique planned IDs, required ZIP members, CRC and matching responses. It does not verify cloud sync or save executed notebook cell outputs. No automatic git pull, scheduling, cross-machine merging or new research decisions. Do not update research code mid-run.
 
-## Current experiment: Notebook 09
+## Historical completed experiment: Notebook 09
 
 [08 — Structured verification results](08_Structured_Verification_Results.ipynb) is CPU-only. [09 — Hypothesis generation and evaluation](09_Hypothesis_Generation_and_Evaluation.ipynb) runs 96 Qwen calls; the Windows launcher now targets 09. Existing Notebook07 results remain untouched. If the desktop sync installer was installed earlier, refresh its installed Python script from `tools/sync_research_results.py` before running (or rerun the installer with the same authorized destination). Do not push research archives.
 
-## Current stage: Notebook 10
+## Historical completed experiment: Notebook 10
 
 [10 — HOLD, lure and evidence revision](10_Hold_Lure_and_Evidence_Revision.ipynb) is the last bounded development experiment: 96 calls in 32 conversations. The Windows launcher targets Notebook10. Refresh the installed sync script from the repository and preserve all earlier ZIPs. Suite B results are summarized in the research plan.
 

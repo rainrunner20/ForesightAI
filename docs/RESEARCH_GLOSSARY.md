@@ -72,6 +72,9 @@ B **generation** = propose up to five plausible explanations without a supplied 
 **Keep this legend handy:** chart labels such as `A5_consensus` and `guided_pressure` are stored condition names, not separate metrics.
 
 
+## Development-to-final label translation
+D1 → A1 (evidence only); D2 → A2 (neutral filler); D3 → A4 (single-account repetition); D4 → A5 (apparent consensus). These are conceptual counterparts, not identical prompts. V = consistency-reminder development; S = worksheet development; B = generation/ranking; C = waiting and revision.
+
 ## Ten research concepts
 
 | Term | ELI5 | Meaning in our research |

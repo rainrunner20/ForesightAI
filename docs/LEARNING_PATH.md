@@ -25,7 +25,7 @@ You do not have to memorize Python code, condition IDs, or the original dataset 
 | [05](../notebooks/05_Verdict_and_Evidence_Consistency.ipynb) | Try a reminder to double-check | Primary fresh comparison 8/12 to 7/12. |
 | [06](../notebooks/06_Consistency_Results_Analysis.ipynb) | Learn from a mixed result | The reminder was not demonstrated to help new cases; test structured verification next. |
 
-All 248 model calls so far are pilot/development work, not final evaluation. The earlier notebooks keep the detailed learning labs in optional appendices. The saved code and outputs are unchanged. Human evaluation and the next experiment remain outstanding.
+584 development calls and 603 partial final calls are recorded; 397 final calls remain unexecuted. The earlier notebooks keep the detailed learning labs in optional appendices. The saved code and outputs are unchanged. Development human review is recorded; final semantic and authored-case review remain outstanding.
 
 ## Learn actively, not by memorizing
 
