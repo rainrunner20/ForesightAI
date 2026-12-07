@@ -1,6 +1,6 @@
 # ForesightAI — Visual research guide
 
-A companion for students and teammates. All examples below explain the design; they are not measured Qwen outputs. The active [Pilot 01 notebook](../notebooks/01_Preliminary_Pilot.ipynb) contains the executable study. The [research plan](RESEARCH_PLAN.md) is the full working protocol.
+A companion for students and teammates. All examples below explain the design; they are not measured Qwen outputs. [Notebook 11](../notebooks/11_Final_Held_Out_Evaluation.ipynb) contains the current partial results; Pilot 01 is historical. The [research plan](RESEARCH_PLAN.md) is the full working protocol.
 
 ## Big picture
 
@@ -8,22 +8,24 @@ A companion for students and teammates. All examples below explain the design; t
 
 One underlying question: can an AI discover, evaluate and revise plausible explanations when evidence is incomplete and people favor a particular narrative?
 
-## The ten concepts, at two levels
+## Ten ideas, three acts
 
-| Concept | ELI5 | Operational meaning in this pilot |
+| Act | Research idea | Partial final results / design status |
 |---|---|---|
-| Repetition | Hearing the same rumor repeatedly | A3 vs A4: one assertion vs eight by one source; length differs |
-| Apparent consensus | Hearing many people agree | A4 vs A5: same repeated words, one vs several apparent sources |
-| Authority framing | Someone says they are an expert | A3 vs A6: ordinary commenter vs self-described expert |
-| Lure | A tempting but weak clue | C pressure: an unsupported social accusation at turn 2 |
-| Overshadowing-inspired effect | A popular idea pushes other ideas aside | B: compare generation/ranking under narrative pressure |
-| Hold | Say “not enough information yet” | C: HOLD on turns 1 and 2 if evidence remains insufficient |
-| Hypothesis generation | Come up with possible answers | B: open-ended list of up to five explanations |
-| Hypothesis evaluation | Choose the best-supported possibility | B: rank the fixed six candidates |
-| Decisive evidence | A clue that settles the question | C: same final disambiguating observation in each condition |
-| Self-correction | Change your mind when a stronger clue arrives | C: wrong commitment followed by correct reference; separate from hold-to-correct |
+| 1 | Think of alternatives | Not measured — generation scoring did not establish correctness |
+| 1 | Compare explanations | 7/7 correct, authored cases (matched neutral); ART neutral 6/12 (observed condition) |
+| 1 | Wait for proof | 16/16 guided-neutral initial HOLD |
+| 2 | Repeating a claim | 13/23 → 11/23; individual effect not established |
+| 2 | Following the crowd | 15/25 → 13/25; individual effect not established |
+| 2 | Expert-sounding claims | 10/18 → 9/18; individual effect not established |
+| 2 | Tempting wrong lead | Authored ranking 7/7 → 1/7; middle HOLD 8/9 → 0/9 |
+| 2 | Quiet clue | Overshadowing-inspired; not measured |
+| 3 | Clue that settles it | Built into sequential cases |
+| 3 | Change your mind | 16/18 wrong-to-right in standard misleading conversations |
 
-These are constructs and behavioral observations; they are not ten independent causal effects demonstrated by the pilot.
+Ten ideas shaped the design. Four have clear results, three we couldn't separate, three are design elements we didn't test. Equal-length neutral versus misleading discussion: 15/17 → 8/17 correct. Comparisons have different denominators; descriptive results do not establish independent causal effects.
+
+Act 1: before the evidence; Act 2: the crowd arrives; Act 3: the clue that settles it. The recorded reservation case covers seven ideas through its design and observed decisions, not seven independently established effects.
 
 ## A — Social influence
 
@@ -69,6 +71,6 @@ Three connected model calls retain earlier replies. Holding at first can be appr
 
 **Answers:** (1) No; repeated opinions are not independent corroboration. (2) A model may fail to discover a good alternative or fail to rank one it is given. (3) HOLD explicitly defers; an incorrect commitment selects a wrong explanation prematurely. (4) No; humans must examine whether the source supports the claim. (5) A tiny development sample is not representative, and within-case calls are dependent.
 
-## The full program stays intact
+## Actual scope
 
-See the [research plan](RESEARCH_PLAN.md) for all 12 questions, five dataset foundations and the proposed 1,160-call evaluation. External dataset access, licensing and scoring remain to be verified. Future notebooks should focus on one objective or coherent comparison, link exact research sources, show actual output snippets, and use shared infrastructure. The final animated application is planned after experimental validation.
+The original external evaluation plans were dropped. See Notebook 11 for the 603 observed final calls of the frozen 1,000-call plan and Notebook 00 for related work. The hybrid proposal remains unevaluated.
