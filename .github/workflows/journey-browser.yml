@@ -9,6 +9,7 @@ on:
       - 'tests/journey_browser.cjs'
       - 'tests/classroom_preview.cjs'
       - 'scripts/build_classroom_preview.cjs'
+      - 'web_demo/**'
       - '.github/workflows/journey-browser.yml'
   workflow_dispatch:
 jobs:
@@ -35,6 +36,8 @@ jobs:
           curl -fsS http://127.0.0.1:8765/health
           node scripts/build_classroom_preview.cjs
           node tests/classroom_preview.cjs
+          node web_demo/test.mjs
+          NODE_PATH=/tmp/journey-browser/node_modules node web_demo/browser_test.cjs
           TEST_PUBLIC_PREVIEW=1 TEST_LIVE_LEDGER=1 NODE_PATH=/tmp/journey-browser/node_modules node tests/journey_browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
