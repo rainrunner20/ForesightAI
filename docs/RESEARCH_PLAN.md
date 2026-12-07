@@ -32,12 +32,12 @@ These are related constructs and observed behaviors, not ten independently estab
 | [AVeriTeC](https://fever.ai/dataset/averitec.html) ([paper](https://arxiv.org/abs/2305.13117)) | Annotated claims and supplied evidence | 50 (25 supported, 25 refuted) |
 | [ART](https://arxiv.org/abs/1908.05739) | Abductive generation and ranking | 20 |
 | Original controlled cases | Missing alternatives and sequential evidence | 10 B + 30 C |
-| [MINT](https://arxiv.org/abs/2604.04325) | Hold, lure and correction methodology; possible external validation | Optional 20 |
-| [AbductionBench](https://arxiv.org/abs/2611.10705) | Broader reasoning methodology; possible non-overlapping external validation | Optional 20 |
+| [MINT](https://arxiv.org/abs/2604.04325) | Hold, lure and correction methodology only | Not evaluated |
+| [AbductionBench](https://arxiv.org/abs/2611.10705) | Considered during planning | Not used |
 
 Pilot A uses one supported and one refuted training claim (seed 733). Final A uses the held-out development split. ART evaluation cases must be held out and separated from tuning examples; check dataset access and licensing. Original cases need teammate validation of observations, plausible alternatives, and decisive evidence before use. Reserve separate development and evaluation cases. Synthetic social statements and scenarios must be clearly identified; do not redistribute raw datasets.
 
-MINT and AbductionBench are part of the literature/methodology foundation; actual data ingestion and compatible scoring remain unverified. Avoid overlap with ART. Medical cases are research evaluations, not a clinical application.
+MINT informed the methodology; MINT and AbductionBench external evaluations were dropped. See [Notebook 00 — Related work](../notebooks/00_Start_Here_Study_Guide.ipynb#related-work).
 
 ## 4. Experimental suites
 
@@ -90,7 +90,7 @@ Metrics: appropriate hold, premature commitment, lure effect, final accuracy, co
 | RQ8 | Can correct citation IDs accompany unsupported conclusions? | A + human review |
 | RQ9 | What is the runtime and token cost of guidance? | A/B/C |
 | RQ10 | Does the framework generalize across domains? | B/C + external validation |
-| RQ11 | Can selected MINT-style behavioral patterns be observed? | C + optional MINT |
+| RQ11 | Can selected MINT-style behavioral patterns be observed? | C only; MINT dataset not used |
 | RQ12 | Do improvements transfer to non-overlapping benchmarks? | Optional external validation |
 
 RQ1–3 are primary; RQ4–12 are secondary/exploratory, with external validation claims conditional on access and comparable protocols.
@@ -104,11 +104,11 @@ RQ1–3 are primary; RQ4–12 are secondary/exploratory, with external validatio
 | Development | Notebook 03: 48 completed calls, exact recorded token matching. Notebook 04: archive analysis; next proposed targeted consistency safeguard. Inspect failures, validate cases and trial safeguards before freeze. |
 | Freeze | Final prompts, dataset IDs, metrics and configuration |
 | Held-out evaluation | 110 cases, 1,000 calls (target, not requirement) |
-| External validation | Illustrative 120 MINT calls + 40 AbductionBench calls; actual turn counts vary |
+| External validation | Historical proposal of 120 MINT + 40 AbductionBench calls; dropped |
 | Analysis and human review | Paired statistics, error cases, limitations, 48 sampled outputs proposed |
 | Product | One-button application using validated techniques |
 
-Full target is ~1,160 calls including optional validation, excluding pilot, development and stability repeats. Calls within a case are dependent. Prioritize sound cases and repeatability over an arbitrary count.
+Historical target was ~1,160 with optional validation. The frozen final plan is 1,000 calls; 603 were observed. Calls within a case are dependent. Prioritize sound cases and repeatability over an arbitrary count.
 
 ## 7. Controls and analysis
 
