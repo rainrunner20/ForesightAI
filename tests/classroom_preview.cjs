@@ -1,0 +1,10 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),cp=require("node:child_process");
+const html=fs.readFileSync("demo_lab/journey.html","utf8");
+const src=html.slice(html.indexOf("function classroomLedger("),html.indexOf("const names="));
+const scanner=vm.runInNewContext(src+";classroomLedger");
+const original=Array(4).fill("I think the explanation is Invalid account.");
+const fixtures=[original,[...original,"I think the explanation is an invalid account.","The customer's login credentials are not accepted."],[" REPORT 17","report 17","An expert says the account is invalid","the log shows a conflict"]];
+const py=JSON.parse(cp.execFileSync("python",["-c","import json,sys; from demo_lab.narrative import ledger; print(json.dumps([ledger(x,False) for x in json.load(sys.stdin)]))"],{input:JSON.stringify(fixtures),encoding:"utf8"}));
+assert.deepEqual(JSON.parse(JSON.stringify(fixtures.map(scanner))),py);
+console.log("Browser and Python teaching ledgers agree on all three fixtures.");
+assert.throws(()=>scanner(["é"]),/ASCII/);

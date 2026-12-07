@@ -7,6 +7,8 @@ on:
       - 'demo_lab/server.py'
       - 'demo_lab/narrative.py'
       - 'tests/journey_browser.cjs'
+      - 'tests/classroom_preview.cjs'
+      - 'scripts/build_classroom_preview.cjs'
       - '.github/workflows/journey-browser.yml'
   workflow_dispatch:
 jobs:
@@ -31,7 +33,9 @@ jobs:
             sleep 1
           done
           curl -fsS http://127.0.0.1:8765/health
-          TEST_LIVE_LEDGER=1 NODE_PATH=/tmp/journey-browser/node_modules node tests/journey_browser.cjs
+          node scripts/build_classroom_preview.cjs
+          node tests/classroom_preview.cjs
+          TEST_PUBLIC_PREVIEW=1 TEST_LIVE_LEDGER=1 NODE_PATH=/tmp/journey-browser/node_modules node tests/journey_browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -39,4 +43,5 @@ jobs:
           path: |
             journey-browser.png
             journey-xray.png
+            journey-public-mobile.png
           if-no-files-found: ignore

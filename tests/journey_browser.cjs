@@ -60,6 +60,33 @@ const assert=require("node:assert/strict"),{chromium}=require("playwright"),path
   assert.equal(await page.locator("#summaryBody .armGuide").count(),0);
   assert.deepEqual(errors,[]);
   await page.screenshot({path:"journey-browser.png"});
+  if(process.env.TEST_PUBLIC_PREVIEW==="1"){
+    await page.setViewportSize({width:1366,height:768});
+    const requests=[];page.on("request",r=>requests.push(r.url()));
+    await page.goto(pathToFileURL(path.resolve("_site/index.html")).href);
+    assert.match(await page.locator("#recordedStage").innerText(),/Class vote/);
+    assert(!(await page.locator("#run").isVisible()));
+    assert(!(await page.locator("#search").isVisible()));
+    assert.match(await page.locator("header").innerText(),/Classroom preview/);
+    await page.locator("#forward").click();
+    await page.locator("#forward").click();
+    await page.getByRole("button",{name:"Scan these comments · live NLP"}).click();
+    await page.waitForFunction(()=>document.querySelector(".xrayMetrics")?.textContent.includes("1 distinct wordings"));
+    assert.match(await page.locator(".xrayMetrics").innerText(),/3 exact copies grouped/);
+    await page.getByRole("button",{name:"Try two wording variants"}).click();
+    await page.waitForFunction(()=>document.querySelector(".xrayMetrics")?.textContent.includes("3 distinct wordings"));
+    assert.match(await page.locator(".xrayExplain").innerText(),/Similar wording/);
+    assert.equal(requests.filter(x=>x.startsWith("http:")||x.startsWith("https:")).length,0,"Public scanner must make no network requests");
+    await page.setViewportSize({width:390,height:844});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Mobile preview must not overflow horizontally");
+    await page.screenshot({path:"journey-public-mobile.png",fullPage:true});
+    await page.getByRole("button",{name:"Back to the class vote"}).click();
+    for(let i=0;i<4;i++)await page.locator("#forward").click();
+    assert.match(await page.locator("#recordedStage").innerText(),/Counterexample/);
+    await page.locator("#report").click();
+    assert.match(await page.locator("#summaryBody").innerText(),/hybrid not run/);
+    assert.deepEqual(errors,[]);
+  }
   if(process.env.TEST_LIVE_LEDGER==="1"){
     await page.goto("http://127.0.0.1:8765/journey");
     await page.locator("#recorded").click();

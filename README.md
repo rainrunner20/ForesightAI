@@ -28,6 +28,10 @@ Start with **Journey → Classroom challenge** for the recorded reservation expe
 
 Confirm the current rubric, presentation date, report format and deadline with the instructor or Brightspace. The links above are supporting materials, not a claim that the final report is complete.
 
+## Share a browser classroom preview
+
+[Build and deployment instructions](docs/CLASSROOM_PREVIEW.md): a single static HTML teaching preview with browser-computed NLP and recorded Qwen decisions. No model server, private archives or API keys are deployed.
+
 ## Run the classroom demo
 
 From the repository root on Windows:
