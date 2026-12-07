@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'demo_lab/journey.html'
+      - 'demo_lab/server.py'
+      - 'demo_lab/narrative.py'
       - 'tests/journey_browser.cjs'
       - '.github/workflows/journey-browser.yml'
   workflow_dispatch:
@@ -20,10 +22,21 @@ jobs:
           npm install --prefix /tmp/journey-browser playwright
           /tmp/journey-browser/node_modules/.bin/playwright install --with-deps chromium
       - name: Verify persistent scene and animated motion
-        run: NODE_PATH=/tmp/journey-browser/node_modules node tests/journey_browser.cjs
+        run: |
+          python -c 'from demo_lab.server import Handler,ThreadingHTTPServer; ThreadingHTTPServer(("127.0.0.1",8765),Handler).serve_forever()' > /tmp/foresight-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; cat /tmp/foresight-server.log' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8765/health; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8765/health
+          TEST_LIVE_LEDGER=1 NODE_PATH=/tmp/journey-browser/node_modules node tests/journey_browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: journey-browser
-          path: journey-browser.png
+          path: |
+            journey-browser.png
+            journey-xray.png
           if-no-files-found: ignore

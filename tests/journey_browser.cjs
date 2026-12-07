@@ -55,5 +55,21 @@ const assert=require("node:assert/strict"),{chromium}=require("playwright"),path
   assert.equal(await page.locator("#summaryBody .armGuide").count(),0);
   assert.deepEqual(errors,[]);
   await page.screenshot({path:"journey-browser.png"});
+  if(process.env.TEST_LIVE_LEDGER==="1"){
+    await page.goto("http://127.0.0.1:8765/journey");
+    await page.locator("#recorded").click();
+    await page.locator("#forward").click();
+    await page.locator("#forward").click();
+    await page.getByRole("button",{name:"Scan these comments · live NLP"}).click();
+    await page.waitForFunction(()=>document.querySelector(".xrayMetrics")?.textContent.includes("1 distinct wordings"));
+    assert.match(await page.locator(".xrayMetrics").innerText(),/3 exact copies grouped/);
+    await page.getByRole("button",{name:"Try two wording variants"}).click();
+    await page.waitForFunction(()=>document.querySelector(".xrayMetrics")?.textContent.includes("3 distinct wordings"));
+    assert.match(await page.locator(".xrayExplain").innerText(),/Similar wording/);
+    const health=await (await page.request.get("http://127.0.0.1:8765/health")).json();
+    assert.equal(health.model_loaded,false,"CPU scan must not load Qwen");
+    assert.deepEqual(errors,[]);
+    await page.screenshot({path:"journey-xray.png"});
+  }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
