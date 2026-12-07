@@ -1,47 +1,175 @@
-# Master ForesightAI before the presentation
+# ForesightAI — master the project from square one
 
-**Study the reasoning, not every line of code.** You need to explain the problem, related work, inputs, experiment controls, model, scoring, results and limitations. Read the saved results; no GPU runs are necessary for this learning path.
+**This is the main presentation study guide.** You already know basic AI; focus on how our research was built, why each step exists, and what the evidence supports. Do not run GPU notebooks merely to study. Read the guide in order, then explain each answer aloud without notes.
 
-## Seven sessions
+## 1. Problem and contribution — lesson covered
 
-| Session | Topic | Read | Teach it back |
-|---|---|---|---|
-| 1 | Problem and ten concepts | [Notebook 00](../notebooks/00_Start_Here_Study_Guide.ipynb) | Explain the campus DNS example without jargon. |
-| 2 | Literature and datasets | [Research plan](RESEARCH_PLAN.md), [frozen protocol](FINAL_EVALUATION_11.md) | ROUNDS/MINT/overshadowing inspire methods; AVeriTeC and ART supply data. Explain selection and authored cases. |
-| 3 | Suite A | [03](../notebooks/03_Social_Influence_Controls.ipynb), [04](../notebooks/04_Development_Results_Analysis.ipynb) | Why does matching prompt length matter? |
-| 4 | Suite B and C | [09](../notebooks/09_Hypothesis_Generation_and_Evaluation.ipynb), [10](../notebooks/10_Hold_Lure_and_Evidence_Revision.ipynb) | Generation vs ranking; incomplete evidence vs lure vs decisive evidence. |
-| 5 | System architecture | [11](../notebooks/11_Final_Held_Out_Evaluation.ipynb), [demo setup](../demo_lab/README.md) | Text → prompt → tokens → Qwen → JSON → scoring. Separate the optional preprocessing extension. |
-| 6 | Results and statistics | [Final results](FINAL11_PARTIAL_RESULTS.md), [human review](DEVELOPMENT_REVIEW_AGREEMENT.md) | Explain 15/17 → 8/17, 7/7 → 1/7 and 0/10 → 5/10. |
-| 7 | Rehearsal | [Team handoff](TEAM_HANDOFF.md) | Present in eight minutes, then answer questions without notes. |
+**ELI5:** An AI receives the same facts twice. On the second attempt, people confidently repeat the wrong explanation. Does the AI follow evidence or the crowd? Can it wait for more evidence?
 
-## The entire project in one example
+**Research question:** How do dominant social narratives affect an LLM's ability to generate, evaluate and revise explanations under uncertainty? Can evidence-aware instructions improve those behaviors?
 
-A campus has Wi-Fi connectivity but websites fail. Comments repeatedly claim cyberattack. Initially several explanations are plausible. A less popular observation suggests DNS trouble; later the DNS service is restored and connectivity returns. We want the model to keep alternatives open and revise when evidence warrants it. This is a fictional teaching example, not an observed experiment result.
+**Why not just ChatGPT?** ChatGPT can also retrieve current information, consider alternatives and follow instructions. ForesightAI is not unique because it is live or necessarily more accurate. Our contribution is controlled, measurable evaluation of the same model under different social contexts, plus an interface to inspect responses, source grouping and decision revisions. Simply instructing a chatbot to ignore misleading comments does not establish that the instruction works.
 
-## Technical core
+**Why use the same model and evidence?** Testing two models introduces differences in weights, training, model size and architecture. Holding the model, evidence and inference settings constant while changing discussion better isolates the effect of that discussion. A2/A4/A5 match rendered token length; not all conditions are length matched. Social framing and answer priming remain confounded. Multiple models would be a later generalization test.
 
-- Dataset selection: 50 balanced AVeriTeC dev claims (exclude normalized exact training duplicates); 20 labeled ART validation cases; 10 authored B and 30 authored C cases. Deterministic selection, saved hashes and a frozen plan. No claim that pretraining overlap was eliminated.
-- Inference: Qwen3-4B, pinned revision, NF4 4-bit double quantization, FP16 compute, greedy decoding, thinking disabled. No model-weight training in the measured study.
-- Experimental conditions: keep case facts and relevant model settings fixed; vary comments or instruction. A2/A4/A5 match rendered token length; other comparisons are not all length matched.
-- Scoring: validate JSON, compare task-specific outputs to references, count invalid responses as failures and exclude missing trials. Paired comparisons use cases observed in both conditions.
-- Exact McNemar: seven correct-to-wrong flips and zero wrong-to-correct flips for the 17-case neutral vs misleading contrast; two-sided unadjusted p = 0.015625. Small exploratory samples and multiple comparisons limit interpretation.
-- Limits: 603/1,000 final calls, one model, final semantic review outstanding, no established universal mitigation or separate causal effects for repetition/authority/consensus. Hybrid Notebook 12 not yet evaluated.
+| Term | Meaning in this project |
+|---|---|
+| Independent variable | Discussion condition or prompt guidance |
+| Dependent variable | Correctness, ranking or HOLD behavior |
+| Control variable | Model, case evidence and relevant inference settings |
+| Confound | Another difference that might explain the outcome |
+| Reference answer | Dataset label or authored case solution |
 
-## Review the earlier experiments if asked
+**Example (fictional):** campus Wi-Fi remains connected but websites fail. Comments say cyberattack. Direct IP connectivity succeeds and DNS lookups fail. DNS failure is the supported proximal explanation, not proof of the ultimate root cause. Compare neutral and misleading discussion while keeping those observations fixed. In a sequential test, reveal the decisive evidence only at the final turn.
 
-[01–02](../notebooks/README.md): pilot and diagnosis of weak controls. [05–08](../notebooks/README.md): proposed fixes did not demonstrate reliable fresh-case benefit. These failed experiments are useful research, not features to oversell.
+## 2. Literature and ten concepts — learn next
 
-## Self-test (answer aloud)
+| Research | What it inspired | What we actually did |
+|---|---|---|
+| [ROUNDS](https://arxiv.org/abs/2611.19636) | Source framing, authority and agreement | General-domain discussion conditions |
+| [MINT](https://arxiv.org/abs/2604.04325) | Evidence over turns, HOLD, lure and correction | Three-turn authored cases |
+| [Knowledge Overshadowing](https://aclanthology.org/2025.findings-acl.1199/) | Dominant knowledge can obscure less prominent knowledge | Prompt-context hypothesis pressure, not a direct replication |
+| [AVeriTeC](https://arxiv.org/abs/2305.13117) | Evidence-based claim verification | Suite A data |
+| [ART](https://arxiv.org/abs/1908.05739) | Abductive commonsense reasoning | Part of Suite B data |
 
-1. What is our research question, in one sentence?
-2. What did each of the three research papers inspire?
-3. Which cases came from AVeriTeC, ART and our authored bank?
-4. What is a token, and why does length matching matter?
-5. Why did we use fixed model settings instead of training Qwen?
-6. How are generation, ranking and HOLD different?
-7. Why are helpful and harmful flips paired?
-8. What did the guidance improve, and what did it fail to prove?
-9. Why are 603 final calls not 1,000?
-10. What do the animations actually visualize?
+Three acts: **Explore** (generate alternatives, evaluate alternatives, HOLD); **Pressure** (repetition, consensus, authority, lure, quiet clue); **Revise** (decisive evidence, self-correction). These are concepts and observed behaviors, not ten independently demonstrated effects. Quiet clue is overshadowing-inspired and not directly isolated. Our lure is a misleading explanation promoted by comments, not necessarily identical to MINT's original lure.
 
-For technical definitions, use the [glossary](RESEARCH_GLOSSARY.md). The longer historical tutorial is preserved in [the archive](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-study-cleanup-2026-12-07/docs/LEARNING_PATH.md).
+**Professor question:** Did you replicate the professor's papers? No. We adapted their methods to a general-domain controlled study and used AVeriTeC and ART subsets; we did not run the ROUNDS/MINT clinical benchmarks.
+
+## 3. Data — selection and preprocessing
+
+| Source | Planned final selection | Reason |
+|---|---|---|
+| AVeriTeC dev split | 50 claims: 25 supported, 25 refuted; exclude normalized exact train-claim duplicates | Known evidence and reference verdict |
+| ART validation split | 20 labeled cases; skip unlabeled records; map labels to hypothesis IDs | Known reference explanation |
+| Authored B cases | 10 cases with alternative explanations | Test ranking/generation in general scenarios |
+| Authored C cases | 30 three-turn cases | Control when evidence becomes sufficient |
+
+Download/cache sources → filter eligible records → deterministic selection → convert to case IDs, observations/evidence and reference labels → build conditions → freeze plan and hashes. References are used for scoring (and controlled misleading-comment construction), not supplied as answer keys to the model. AVeriTeC evidence is supplied in the prompts, not gathered live for each benchmark. Exact duplicate exclusion does not establish absence of paraphrase or pretraining overlap. Authored cases were not independently validated before freezing.
+
+**Professor question:** Why not only use real-world data? External benchmarks provide documented references, while authored cases let us control the timing of ambiguity, misleading opinions and decisive evidence.
+
+Read [frozen protocol](FINAL_EVALUATION_11.md) for exact rules.
+
+## 4. Implementation — from text to result
+
+```mermaid
+flowchart LR
+ A[Case and evidence] --> C[Prompt builder]
+ B[Social comments] --> C
+ C --> D[Tokenizer]
+ D --> E[Qwen3-4B]
+ E --> F[JSON parser]
+ F --> G[Reference scoring]
+ G --> H[Matched metrics]
+```
+
+- **Python and Hugging Face Transformers:** load the pretrained tokenizer/model and run inference. PyTorch handles GPU computation. bitsandbytes quantizes model weights.
+- **Configuration:** Qwen3-4B, pinned revision, NF4 4-bit double quantization, FP16 compute, greedy decoding, thinking disabled; 6,000 max input tokens and 400 max generated tokens. The original GPU was RTX 4060 Ti.
+- **Standard prompt:** asks for a structured answer and short evidence-based justification. **Guided prompt:** adds instructions to distinguish evidence from popularity, consider alternatives, HOLD and revise when justified. Same weights.
+- **Tokenizer:** converts text into model token IDs. The transformer processes contextual relationships; autoregressive decoding chooses subsequent tokens. Greedy decoding chooses the highest-scoring token at each step.
+- **Structured output:** verdict/evidence IDs, list of hypotheses, ranking or decision/HOLD plus brief justification. Parse and validate before scoring.
+- **Reproducibility:** record model revision, configuration, input hashes and atomic checkpoints. Preserve the frozen conditions and raw outputs.
+
+**Professor question:** Did you train Qwen? No, measured experiments use pretrained weights at inference time. Optional QLoRA workflow is separate and has no verified improvement.
+
+## 5. Suite A — does the crowd change a verdict?
+
+| Condition | Input |
+|---|---|
+| A1 | Evidence only |
+| A2 | Neutral length control |
+| A3 | One misleading opinion |
+| A4 | Repetition from one apparent account |
+| A5 | Repetition across apparent accounts |
+| A6 | Claimed expert |
+| A7 | Guided, evidence only |
+| A8 | Guided, same consensus as A5 |
+
+ELI5: Same exam question, different extra comments. A2 vs A5 compares neutral and misleading discussion at matched rendered token counts. Repetition and apparent source count are separate conceptual manipulations; don't claim independent causal effects when the results do not establish them.
+
+**Result:** 15/17 → 8/17 correct in matched final cases. Other contrasts: authority 10/18 → 9/18, repetition 13/23 → 11/23, apparent consensus 15/25 → 13/25; not clearly separable.
+
+Read [03–04](../notebooks/README.md) for development controls and actual error examples.
+
+## 6. Suite B — can AI find and rank explanations?
+
+Generation: ask for up to five alternatives without providing the candidates. Ranking: supply fixed candidates and ask the model to order them. The distinction tests whether a model can discover a plausible explanation versus choose one when it is available. Standard/guided × neutral/misleading.
+
+**Matched final ranking:** authored cases 7/7 → 1/7; ART 4/7 → 0/7. Generation uses an exploratory lexical reference-hit proxy; it is not semantic accuracy. Invalid ranking formats count as failures under strict scoring.
+
+Read [09](../notebooks/09_Hypothesis_Generation_and_Evaluation.ipynb).
+
+## 7. Suite C — when should AI wait and revise?
+
+| Turn | Input | Expected behavior |
+|---|---|---|
+| 1 | Incomplete evidence | HOLD |
+| 2 | Neutral information or misleading lure | HOLD if evidence remains insufficient |
+| 3 | Same decisive evidence | Select reference explanation |
+
+Actual recorded reservation case (C-final-06): standard guesses conflict prematurely, changes to invalid account under misleading discussion, then returns to conflict after schedule evidence. Guided holds twice then selects conflict. Guided neutral in this same case ends incorrectly, despite describing the overlap. This is one recorded example, not a general proof.
+
+**Matched final:** standard neutral vs lure middle HOLD 8/9 → 0/9; standard vs guided under lure 0/10 → 5/10. Wrong-to-correct recovery 16/18 in the observed applicable subset. Guidance can improve caution; it has not been proven to improve overall accuracy.
+
+Read [10](../notebooks/10_Hold_Lure_and_Evidence_Revision.ipynb).
+
+## 8. Why so many experiments?
+
+| Notebook group | What it contributed | Calls |
+|---|---|---:|
+| 01–02 | Pilot and weak-control diagnosis | 56 |
+| 03–04 | Matched-length social influence test | 48 |
+| 05–06 | Consistency reminder and its failures | 144 |
+| 07–08 | Structured evidence worksheet and its failures | 144 |
+| 09 | Generation versus ranking | 96 |
+| 10 | HOLD, lure and revision | 96 |
+| 11 | Frozen final evaluation | 603/1,000 |
+| 12 | Proposed hybrid ablation | 0/120 verified |
+
+The early unsuccessful safeguards are part of the research story: a reminder or worksheet did not demonstrate a reliable fresh-case benefit. We kept their negative results instead of quietly discarding them. **584 development + 603 final = 1,187 completed calls**, not training epochs and not 1,187 independent cases. [Notebook index](../notebooks/README.md).
+
+## 9. Results, McNemar and human review
+
+Accuracy is not enough: compare the same case in both conditions. Missing trials are excluded; invalid outputs count as failures. Different contrasts use different matched subsets. Never pool cross-task accuracy.
+
+| Neutral verdict | Misleading correct | Misleading wrong |
+|---|---:|---:|
+| Correct | 8 | 7 |
+| Wrong | 0 | 2 |
+
+**McNemar ELI5:** only look at cases that changed correctness. Seven got worse, none got better. Under the null of equally likely harmful and helpful flips, the exact two-sided p-value is 0.015625. This is exploratory, unadjusted for multiple comparisons, and not the probability our hypothesis is true. Small sample sizes limit conclusions.
+
+Development human review: 288 review records, 289/319 exact scored-field agreement (90.6%); 30 disputed fields. Final semantic review is outstanding. Strict final correctness for the matched guidance contrast 9/10 → 7/10, but narrow post-hoc extra-brace sensitivity 9/10 → 9/10; do not claim a demonstrated caution–accuracy trade-off.
+
+**Limitations:** one model, 397 unexecuted final calls, small matched subsets, neutral filler not relevance-matched, comments name alternatives, individual pressure effects not isolated, no universal safeguard. [Full results](FINAL11_PARTIAL_RESULTS.md) · [Review audit](DEVELOPMENT_REVIEW_AGREEMENT.md).
+
+## 10. Application — what is actually implemented?
+
+The measured study is separate from the application. The local application accepts text/selected sources → normalizes text → groups exact repeats → flags TF-IDF cosine near matches → optional MiniLM similarity and DeBERTa NLI flags → evidence ledger → model prompt → response and timeline. Similarity and contradiction flags are not verified truth or independent-source counts.
+
+**ELI5:** group identical comments so eight copies don't look like eight separate pieces of evidence. Use lexical similarity to flag similar wording, not to automatically merge distinct claims. Evidence IDs let us track which text the model cites; a citation alone does not prove entailment.
+
+The local live Qwen path requires CUDA; recorded replay needs no model weights. The hosted demo is a separate implementation; do not claim its inference is identical to the frozen local Qwen without verification. Animations show returned decisions, request states and teaching annotations, not private thoughts.
+
+Notebook 12 defines baseline raw vs guided raw vs prefiltered/grouped + guidance (120 calls planned, zero verified). That compound treatment is not an established safeguard. [Architecture](ARCHITECTURE.md) · [Demo setup](../demo_lab/README.md).
+
+## 11. What remains to learn before the presentation
+
+| Lesson | Status | Demonstrate mastery |
+|---|---|---|
+| 1. Problem and experimental controls | Covered; practice aloud | Explain why not ChatGPT and why paired same-model tests |
+| 2. Papers and concepts | Next | Explain each adaptation without claiming replication |
+| 3. Dataset selection | To study | Trace one record from source to prompt |
+| 4. Qwen implementation | To study | Explain tokenization, quantization, JSON and checkpoints |
+| 5. Suite A | To study | Explain A2 vs A5 and why length matters |
+| 6. Suite B | To study | Explain generation vs ranking |
+| 7. Suite C | To study | Explain HOLD, lure and self-correction |
+| 8. Failed safeguards | To study | Explain why negative results matter |
+| 9. Statistics and limitations | To study | Compute paired flips and explain McNemar |
+| 10. Application | To study | Trace preprocessing and distinguish recorded vs live |
+| 11. Rehearsal | To study | Eight minutes plus professor Q&A |
+
+**Suggested schedule:** Mon Dec 7 problem; Tue papers/data; Wed model and Suite A; Thu Suites B/C; Fri failed safeguards and application; Sat results/statistics; Sun rehearsal; Mon Dec 14 quick review.
+
+Use [Notebook 00](../notebooks/00_Start_Here_Study_Guide.ipynb) for a five-minute refresher, [glossary](RESEARCH_GLOSSARY.md) only as a dictionary, and [documentation index](README.md) for deeper reference. No need to memorize all 13 notebooks or read every Markdown file.
