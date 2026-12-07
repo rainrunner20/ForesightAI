@@ -62,7 +62,7 @@ C-final-06 illustrative recorded example: a fictional room reservation is refuse
 
 ## December 6 read-only reanalysis and sensitivity
 
-Independent review by Claude, followed by a separate CPU rerun of all 603 responses with the frozen scorers. The exact private ZIP checksum, plan/approval hashes, shuffled prefix, prompt hashes, C histories and all saved scores matched. Reproduce from repository root:
+A preliminary AI-assisted review (Claude) was followed by a separate CPU rerun of all 603 responses with the frozen scorers. This reanalysis is distinct from the two team reviewers' independently completed manual development evaluations (288 review records; 289/319 exact field agreements). The exact private ZIP checksum, plan/approval hashes, shuffled prefix, prompt hashes, C histories and all saved scores matched. Reproduce from repository root:
 
 ```powershell
 python -m research.final11_partial_analysis "C:\path\to\Final11_Partial_20261203_230502.zip"
