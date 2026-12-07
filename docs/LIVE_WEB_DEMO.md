@@ -1,0 +1,5 @@
+# Live public investigation dashboard
+
+The hosted homepage now searches Hacker News comments/stories through Algolia and Wikipedia background snippets through MediaWiki. Serverless GET requests are bounded to predefined sources, with timeouts and explicit per-source errors. Results are live retrieved samples; no fabricated fallback, source credibility judgment, or automatic fact verification. Select up to eight excerpts or paste observations locally, then compute browser NFKC/lowercase grouping and TF-IDF cosine links. Unlike the Python ledger, this browser implementation uses lowercase rather than full Unicode casefold. The teaching experiment remains accessible separately at `/classroom.html`. No API keys, private data, live model inference, or model charges are introduced. No frozen research files changed.
+
+Run `node web_demo/test.mjs` for source mapping and scanner checks. The deployed snapshot includes `web_demo/index.html`, `scanner.js`, `api/leads.js`, `package.json`, `vercel.json`, and the generated classroom HTML. The complete local Qwen application remains separate.

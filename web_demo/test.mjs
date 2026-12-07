@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {scan} from "./scanner.js";
+import {searchSource} from "./api/leads.js";
+const sample=[{id:"a",text:"Expert says report 17."},{id:"b",text:" expert says REPORT 17. "},{id:"c",text:"Expert says report 18."},{id:"d",text:"Another explanation"}];
+const result=scan(sample);
+assert.equal(result.count,4);assert.equal(result.duplicates,1);assert.equal(result.groups.length,3);assert.equal(result.groups[0].authority,true);assert.equal(result.groups[0].detail,true);assert.equal(result.pairs.length,3);
+assert.throws(()=>scan([]));assert.throws(()=>scan([{text:"x".repeat(1601)}]));
+let called="";
+const r=await searchSource("discussion","AI & testing",async url=>{called=url;return {hits:[{objectID:"123",story_title:"Example",comment_text:"<p>Hello &amp; world</p>",created_at:"2026-12-01T00:00:00Z"}]}});
+assert.equal(new URL(called).searchParams.get("query"),"AI & testing");assert.equal(r[0].text,"Hello & world");assert.equal(r[0].url,"https://news.ycombinator.com/item?id=123");
+const w=await searchSource("reference","AI",async()=>({query:{search:[{pageid:12,title:"AI",snippet:"<span>Background</span>"}]}}));assert.equal(w[0].url,"https://en.wikipedia.org/?curid=12");
+console.log("Live search mapping and browser scan checks passed");
