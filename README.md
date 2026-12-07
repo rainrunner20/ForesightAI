@@ -1,34 +1,46 @@
-# ForesightAI — CSC 733 NLP
+# ForesightAI — CSC 733 Natural Language Processing
 
-**Can dominant social narratives cause a language model to commit to the wrong explanation when evidence is incomplete?**
+**Research question:** Can misleading social narratives change an LLM's explanations when evidence is incomplete?
 
-## Product experience
-
-Start with **Live social & news** (search or paste, then investigate), or **Play a mystery** for offline audience participation. The original Investigation Studio, research metrics and model tools remain accessible. These product extensions are separate from the frozen research. [Setup and limits](demo_lab/README.md).
+We test Qwen3-4B using controlled prompts, then visualize how its returned decisions change as evidence arrives. The main study investigates inference, not model training.
 
 ## Start here
 
-- [Team start guide](docs/TEAM_HANDOFF.md) — study, present, and launch.
-- [Investigation Studio](demo_lab/README.md) — animated investigation, live Qwen, optional document and internet retrieval.
-- [Docker quick start](docs/DOCKER.md) — optional reproducible replay and NVIDIA GPU runtime.
-- [Experimental QLoRA and RAG extension](docs/STUDIO_EXTENSION.md) — local training workflow, actual source excerpts, separate evaluation.
-- [Verified partial final results](docs/FINAL11_PARTIAL_RESULTS.md) — 603/1,000 calls; matched comparisons.
-- [Development human review](docs/DEVELOPMENT_REVIEW_AGREEMENT.md) — 288 review records, 90.6% pooled exact agreement.
-- [Research plan](docs/RESEARCH_PLAN.md), [notebook index](notebooks/README.md), [final protocol](docs/FINAL_EVALUATION_11.md).
-
-## Final project submission
-
-| Deliverable | Where to find it |
+| I want to... | Open |
 |---|---|
-| Written report (required) | [Research plan](docs/RESEARCH_PLAN.md), [partial final results](docs/FINAL11_PARTIAL_RESULTS.md), [human review](docs/DEVELOPMENT_REVIEW_AGREEMENT.md) |
-| Presentation | [Presentation materials](docs/presentation/README.md) |
-| Code and experiments | [Numbered notebooks](notebooks/README.md), [research modules](research/README.md) |
-| Live demonstration | [Investigation Studio](demo_lab/README.md) |
-| Full folder guide | [Repository map](docs/REPOSITORY_MAP.md) |
+| Understand the entire project | [Notebook 00](notebooks/00_Start_Here_Study_Guide.ipynb) |
+| Study for the presentation | [Learning path](docs/LEARNING_PATH.md) |
+| Find any experiment | [Notebook index](notebooks/README.md) |
+| Verify results | [Final results](docs/FINAL11_PARTIAL_RESULTS.md) |
+| Understand the methodology | [Research plan](docs/RESEARCH_PLAN.md) · [Frozen protocol](docs/FINAL_EVALUATION_11.md) |
+| Run the demo | [Classroom website](https://foresightai-classroom.vercel.app/) · [Local setup](demo_lab/README.md) |
 
-The saved course syllabus allocates 12% of the course grade to the final report and code together. Check Brightspace for the current formatting and deadline. The links above are supporting materials, not a claim that the final report is complete.
+## How it works
 
-## Run the classroom demo
+```mermaid
+flowchart LR
+ A[Claim and evidence] --> C[Controlled prompt]
+ B[Neutral or misleading comments] --> C
+ C --> D[Tokenizer]
+ D --> E[Qwen3-4B]
+ E --> F[Structured output]
+ F --> G[Reference scoring]
+ G --> H[Paired results]
+```
+
+A tests verdicts (AVeriTeC); B tests generation and ranking (ART and authored cases); C tests HOLD and revision (authored sequential cases). ROUNDS, MINT and knowledge overshadowing motivate the design; we do not claim direct replications of their benchmarks.
+
+## Main findings
+
+| Matched comparison | Result |
+|---|---|
+| Neutral vs misleading consensus | 15/17 → 8/17 correct |
+| Authored hypothesis ranking | 7/7 → 1/7 correct |
+| Standard vs guided HOLD under misleading pressure | 0/10 → 5/10 appropriate HOLD |
+
+584 development calls completed; 603 of 1,000 planned final calls observed. These are separate matched subsets, not pooled accuracy. Final semantic review remains incomplete; individual social effects and general mitigation are not established. [Full results and caveats](docs/FINAL11_PARTIAL_RESULTS.md) · [Development review](docs/DEVELOPMENT_REVIEW_AGREEMENT.md).
+
+## Run locally
 
 From the repository root on Windows:
 
@@ -36,41 +48,18 @@ From the repository root on Windows:
 .\Run-Demo.cmd
 ```
 
-The recorded replay works with Python and no model weights. Open `demo_lab/studio.html` directly for replay-only use without Python. The previous local interface remains at `/legacy`. The retired static dashboard is on the backup branch. The manual GitHub Pages workflow now publishes Studio as replay-only. Live mode uses the already installed local CUDA/Qwen environment; close other inference jobs first. No paid API key or Docker is required for replay; Docker is now an optional launch method. Live GPU execution must be tested on the target computer.
+Open http://127.0.0.1:8765. Replay does not require model weights. Live local Qwen requires the existing CUDA environment. Use recorded replay in class if live inference fails. The hosted and local applications are separate implementations; do not claim the hosted demo runs the frozen local model without verification.
 
-### Optional Docker launch (Windows)
+Optional features (RAG, QLoRA, hybrid preprocessing, Docker) are documented in [Studio extension](docs/STUDIO_EXTENSION.md), [demo setup](demo_lab/README.md), and [Docker guide](docs/DOCKER.md). They are not validated safeguards. Notebook 12 is a proposed separate ablation, with no verified calls.
 
-```powershell
-.\Run-Docker.ps1 -Mode Replay
-```
+## Repository map
 
-For live Qwen with Docker Desktop's WSL2 NVIDIA GPU support: ` .\Run-Docker.ps1 -Mode Gpu ` (without the surrounding spaces). Stop the native server and other GPU jobs first. [Docker instructions](docs/DOCKER.md). Docker runtime is separate from frozen research and existing training.
+- `notebooks/`: 00 overview, 01–10 development, 11 final evaluation, 12 proposed extension.
+- `research/`: case bank, protocols and scoring code.
+- `demo_lab/`: local web application.
+- `docs/`: research evidence, study material and setup.
+- `tests/`, `tools/`, `foresight_ai/`: supporting code and reproducibility utilities.
 
-### Presentation controls
+[Detailed folder map](docs/REPOSITORY_MAP.md) · [Team handoff](docs/TEAM_HANDOFF.md) · [Presentation materials](docs/presentation/README.md)
 
-Click **Play full replay** for the recorded case, **Presentation mode** for larger results, or **Animations off** for reduced motion. The floating ghost is a decorative status guide; animated paths reflect the actual UI request sequence. Live mode requires the local server. Session JSON export is manual and local only; review it for private inputs before sharing.
-
-## Research status
-
-584 completed development calls plus **603 of 1,000 planned final-stage calls**. Final-stage experiment stopped after a reported PC interruption. The remaining 397 trials and original checkpoints are preserved. Do not restart, edit the frozen protocol or delete archives just to demonstrate the project. All partial comparisons use cases observed in both conditions; invalid outputs are included as failures, missing trials are not. No pooled accuracy or general safeguard claim.
-
-| Suite | Planned | Observed | Goal |
-| --- | ---: | ---: | --- |
-| A | 400 | 239 | Verdicts under social influence |
-| B | 240 | 151 | Hypothesis generation and ranking |
-| C | 360 | 213 | HOLD, lure and evidence revision |
-
-The human review pertains to development, not the final-stage sample. Final-stage semantic evaluation and independent validation of authored cases remain outstanding. The local app is a research demonstration, not a production decision system or fact checker. The separate Studio extension supports user-selected reference excerpts from local documents, Wikipedia, or optional Brave search. QLoRA training is implemented but unexecuted until the user trains locally; no adapter improvement is established. It shows prompts, outputs and brief justifications, not private model reasoning.
-
-## Repository layout
-
-- `demo_lab/`: current local classroom interface and Python server.
-- `research/`: frozen experiment modules and authored case bank.
-- `notebooks/`: research history and analysis.
-- `docs/`: team handoff, research results, plans and historical notes.
-- `tests/`: CPU checks; live CUDA is separate.
-- `foresight_ai/`: earlier tested Python utilities retained for reproducibility.
-- `docs/legacy/`: retired website and simulation notes; original assets remain on archive branches.
-- [Complete repository map](docs/REPOSITORY_MAP.md).
-
-Private data, raw benchmark archives, review worksheets and keys stay in authorized Drive storage. Older guides describe historical stages; this page supersedes stale progress labels. See the [archive branch](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-pilot-cleanup-2026-12-01) for earlier repository history.
+Keep private archives, data and credentials out of Git. Original checkpoints and frozen research code are not modified by the study cleanup. Historical teaching notes and launch instructions are preserved in the [pre-cleanup archive](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-study-cleanup-2026-12-07). The course requires a written report and code; check Brightspace for exact submission requirements.
