@@ -40,7 +40,13 @@ const assert=require("node:assert/strict"),{chromium}=require("playwright"),path
   await page.locator("#forward").click();
   assert.equal(await page.locator("#recordedStage .caseAnswer").count(),2);
   assert(await page.locator("#report").isDisabled());
-  for(let i=0;i<5;i++)await page.locator("#forward").click();
+  await page.locator("#forward").click();
+  await page.getByRole("button",{name:"Scan these comments · live NLP"}).click();
+  assert.match(await page.locator("#recordedStage").innerText(),/Scanner unavailable/);
+  assert.match(await page.locator("#recordedStage").innerText(),/No live results have been substituted/);
+  await page.getByRole("button",{name:"Back to the class vote"}).click();
+  assert.match(await page.locator("#recordedStage").innerText(),/Class vote/);
+  for(let i=0;i<4;i++)await page.locator("#forward").click();
   assert.match(await page.locator("#recordedStage").innerText(),/Counterexample/);
   assert.equal(await page.locator("#recordedStage .casePath .caseDecision").count(),6);
   assert(await page.locator("#report").isEnabled());

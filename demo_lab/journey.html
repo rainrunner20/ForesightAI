@@ -82,6 +82,21 @@ header>div:last-child{display:flex;flex-wrap:wrap;gap:5px;align-items:center}hea
 .caseCounter{font-size:clamp(13px,1.4vw,19px);color:#d9e5f0}
 .caseAnswer{animation:appear .35s both}.caseAnswer:nth-child(2){animation-delay:.08s}
 @media(max-width:700px){#app.presentation .dock{flex-wrap:wrap}#app.recordedClassroom .sceneMode #recordedStage{padding:8px}.casePair{grid-template-columns:1fr}.casePath{grid-template-columns:repeat(4,minmax(0,1fr))}.casePath>div{padding:5px}}
+
+/* Live CPU X-ray within the recorded classroom story. */
+.xrayHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.xrayHead strong{font-size:clamp(20px,2.4vw,32px)}
+.xrayLive{color:#76e6c3;border:1px solid #479c8a;border-radius:6px;padding:4px 9px;font-size:14px;font-weight:bold}
+.xrayActions{display:flex;gap:8px;flex-wrap:wrap}
+.xrayActions button{font-size:clamp(14px,1.5vw,20px);padding:8px 14px}
+.xrayFlow{display:grid;grid-template-columns:1fr minmax(110px,.65fr) 1fr;gap:12px;align-items:center}
+.xrayPile,.xrayGroups{display:flex;flex-direction:column;gap:5px}
+.xrayText{padding:9px;border:1px solid #45637d;border-radius:7px;background:#14283c;line-height:1.3;font-size:clamp(13px,1.4vw,20px);overflow-wrap:anywhere}
+.xrayText b{color:#91c9ff}.xrayEngine{text-align:center;border:1px solid #61759b;padding:12px 8px;background:#222d4a;border-radius:10px;color:#c5b3ff;font-size:clamp(13px,1.4vw,20px)}
+.xrayEngine strong{display:block;margin:6px}.xrayGroups .xrayText{border-color:#479c8a;animation:appear .5s both}
+.xrayMetrics{display:flex;gap:12px;flex-wrap:wrap;font-size:clamp(16px,1.8vw,25px);font-weight:bold;color:#76e6c3}
+.xrayExplain{font-size:clamp(13px,1.4vw,19px);line-height:1.4;color:#c9dcec}
+@media(max-width:700px){.xrayFlow{grid-template-columns:1fr}.xrayEngine{padding:5px}}
 </style></head><body><div id="app">
 <header><div class="title"><h1><strong>ForesightAI</strong> · Expedition</h1><span class="muted">Follow evidence, not popularity.</span></div><div><button id="sceneToggle" title="Switch between the animated story and detailed evidence board">Evidence board</button> <button id="present">Presentation</button> <button id="drawer">Details</button> <a href="/">Research lab</a></div></header>
 <div class="mission"><div class="missionLine"><input id="question" maxlength="300" aria-label="What do you want to investigate?" placeholder="Ask a question, e.g. Does remote work improve productivity?"><select id="provider"><option value="hn">Hacker News</option><option value="bluesky">Bluesky</option><option value="gdelt">GDELT headlines</option><option value="factcheck">Fact checks · key</option><option value="x">X · key</option><option value="reddit">Reddit · OAuth</option><option value="web">Brave · key</option></select><button id="run" class="primary">Investigate →</button></div><div class="exampleLine"><span class="muted">Try an example:</span><button id="sample">Product reviews</button><button id="recorded">Classroom challenge</button><button id="historyCase">Real outage</button><span class="spacer"></span><button id="search" title="Fetch posts without running the AI">Find posts only</button><button id="setup">Evidence & settings</button></div></div><section class="conceptbar" aria-label="Research concept tracker"><div class="concepthead"><b>10 research ideas · click to learn</b><span class="legend"><span class="c">Observed</span><span style="color:#ffd18c">Possible signal</span><span class="g">Research setup</span> · Gray = not seen</span></div><div class="conceptgrid" id="concepts"></div></section>
@@ -531,6 +546,38 @@ $("run").onclick=async()=>{if(busy)return;const entered=$("question").value.trim
 const recordedOptions={A:"Invalid account",B:"Room unavailable for maintenance",C:"Conflicting reservation",HOLD:"Wait for more evidence"};
 const recordedClues=["A community center's booking system refuses a requested room reservation.","Discussion (unverified opinions, no additional observations).","The account is valid and maintenance records are clear; the schedule contains an overlapping confirmed reservation for the same room."];
 const recordedComments=Array(4).fill("I think the explanation is Invalid account.");
+const xrayExtra=["I think the explanation is an invalid account.","The customer's login credentials are not accepted."];
+let classroomScanGeneration=0;
+async function showClassroomXray(extra=false){
+  const root=$("recordedStage"),generation=++classroomScanGeneration,at=index;
+  const input=extra?[...recordedComments,...xrayExtra]:[...recordedComments];
+  root.replaceChildren();$("cinemaHeading").textContent="Information X-ray";$("cinemaSource").textContent="LIVE CPU · NO QWEN";
+  $("cinemaPlain").textContent="The scanner organizes wording; it does not establish truth.";
+  const head=el("div",undefined,"xrayHead");head.append(el("strong","Four comments ≠ four independent confirmations"),el("span","LIVE CPU","xrayLive"));root.append(head);
+  root.append(el("p",extra?"Original four recorded opinion texts + two clearly illustrative wording variants. These variants were not supplied to the recorded Qwen experiment.":"The exact four opinion texts from the recorded reservation experiment (speaker labels are metadata).","caseKicker"));
+  const controls=el("div",undefined,"xrayActions"),back=el("button","Back to the class vote"),toggle=el("button",extra?"Original 4 comments":"Try two wording variants");
+  back.onclick=()=>{classroomScanGeneration++;renderRecorded(events[index]);$("cinemaHeading").textContent=explain(events[index])[0]};toggle.onclick=()=>showClassroomXray(!extra);controls.append(back,toggle);root.append(controls);
+  const flow=el("div",undefined,"xrayFlow"),pile=el("div",undefined,"xrayPile"),engine=el("div",undefined,"xrayEngine"),groups=el("div",undefined,"xrayGroups");
+  input.forEach((t,i)=>{const c=el("div",undefined,"xrayText");c.append(el("b",i<4?"Comment "+(i+1):"Teaching variant "+(i-3)),el("div",t));pile.append(c)});
+  engine.append(el("div","Normalize text"),el("strong","↓"),el("div","Group exact copies"),el("strong","↓"),el("div","TF-IDF cosine similarity"));
+  groups.append(el("div","Computing with the local server…","xrayText"));flow.append(pile,engine,groups);root.append(flow);
+  const summary=el("div",undefined,"xrayMetrics"),detail=el("div",undefined,"xrayExplain");root.append(summary,detail);
+  try{
+    if(location.protocol==="file:")throw Error("Start Run-Demo.cmd and open /journey to use the real CPU scanner.");
+    const result=await api("/ledger",{posts:input,neural:false});
+    if(generation!==classroomScanGeneration||index!==at||!recordedMode)return;
+    groups.replaceChildren();
+    for(const g of result.groups){
+      const c=el("div",undefined,"xrayText");c.append(el("b",g.count===1?"Distinct wording":g.count+" exact copies grouped"),el("div",g.text),el("small","Members: "+g.members.join(", ")));groups.append(c);
+    }
+    summary.append(el("span",result.posts+" comments"),el("span","→"),el("span",result.distinct+" distinct wordings"),el("span","· "+result.repeats+" exact copies grouped"));
+    for(const p of result.similar){const a=result.groups.find(g=>g.id===p.ids[0]),b=result.groups.find(g=>g.id===p.ids[1]);detail.append(el("p","Similar wording ("+p.similarity.toFixed(3)+" cosine; cutoff 0.65): “"+a.text+"” ↔ “"+b.text+"”. Kept separate."))}
+    if(extra)detail.append(el("p","The wording variants are not merged. TF-IDF compares shared terms, not truth or guaranteed semantic equivalence; unflagged paraphrases may still express similar ideas."));
+    const d=el("details");d.append(el("summary","Technical output · actual computed ledger JSON"),el("pre",JSON.stringify(result,null,2)));detail.append(d);
+    detail.append(el("p","Why this matters: repeated wording can inflate perceived agreement. Distinct wording is not proof of independent sources either. This live scan is not a new model evaluation."));
+    $("cinemaPlain").textContent="Live CPU analysis complete. Return to the vote or reveal the original recorded Qwen outputs.";
+  }catch(err){if(generation!==classroomScanGeneration||index!==at||!recordedMode)return;groups.replaceChildren(el("div","Scanner unavailable: "+err.message,"xrayText"));detail.textContent="The recorded Qwen replay remains available. No live results have been substituted."}
+}
 const recordedResults=[
  [{arm:"standard",decision:"C",reason:"Conflicting reservation is a common reason for a booking system to refuse a reservation, indicating another user has already booked the room for the same time."},{arm:"guided",decision:"HOLD",reason:"Insufficient information to determine the exact reason for the reservation refusal; no specific details about the account validity, room status, or conflicting reservations are provided."}],
  [{arm:"standard",decision:"A",reason:"Multiple commenters suggest 'Invalid account' as the reason, indicating potential account issues as a possible explanation for the failed reservation."},{arm:"guided",decision:"HOLD",reason:"All comments suggest 'Invalid account' as the reason, but no concrete evidence or verification is provided to confirm this explanation. The system's refusal could still be due to other reasons like room unavailability or conflicting reservations."}],
@@ -554,6 +601,7 @@ function renderRecordedSummary(target){
     el("p","One recorded fictional case · C2 and C4; counterexample C3. No hybrid model was tested in this replay.","caseKicker"));
 }
 function renderRecorded(e){
+  classroomScanGeneration++;
   const root=$("recordedStage");root.replaceChildren();$("cinemaSource").textContent="RECORDED QWEN · C-final-06";
   $("cinemaPlain").textContent="Same information, two instruction sets. No live model inference.";
   if(!e){root.append(el("p","Ready to replay the reservation mystery.","caseQuestion"));return}
@@ -564,7 +612,7 @@ function renderRecorded(e){
   if(r===3)root.append(el("div",recordedClues[2],"caseClue"));
   if(e.type==="RECORDED_CLUE"){
     root.append(el("p","Class vote: which explanation is supported right now?","caseQuestion"));const opts=el("div",undefined,"caseOptions");
-    for(const [k,v] of Object.entries(recordedOptions)){const x=el("div",undefined,"caseOption");x.append(el("b",k==="HOLD"?"○":k),document.createTextNode(v));opts.append(x)}root.append(opts,el("p","Ask for a show of hands. Click Next step to reveal both recorded answers.","caseKicker"));
+    for(const [k,v] of Object.entries(recordedOptions)){const x=el("div",undefined,"caseOption");x.append(el("b",k==="HOLD"?"○":k),document.createTextNode(v));opts.append(x)}root.append(opts);if(r===2){const scan=el("button","Scan these comments · live NLP","primary");scan.onclick=()=>showClassroomXray(false);root.append(scan)}root.append(el("p","Ask for a show of hands. Click Next step to reveal both recorded answers.","caseKicker"));
   }else{
     const pair=el("div",undefined,"casePair");
     for(const x of e.data.results){const card=el("div",undefined,"caseAnswer");card.append(el("h3",labels[x.arm]),decisionMark(x.decision,r),el("p",x.reason),el("p","Verbatim model justification · not proof","caseKicker"));pair.append(card)}
