@@ -233,7 +233,7 @@ $("radarSample").onclick=()=>{
 };
 function radarTexts(){return [...radarSelected].sort((a,b)=>a-b).map(i=>radarPosts[i].text.slice(0,500))}
 function renderLedger(r){spectralLedger(r);
- const el=$("radarLedgerResult");el.replaceChildren(make("p",r.posts+" selected excerpts → "+r.distinct+" distinct texts · "+r.repeats+" exact repeats removed in hybrid arm"),make("small",r.method));
+ const el=$("radarLedgerResult");el.replaceChildren(make("p",r.posts+" selected excerpts → "+r.distinct+" distinct texts · "+r.repeats+" exact copies grouped"),make("small",r.method));
  for(const [i,g] of r.groups.entries()){
   const card=make("div","","source");card.style.setProperty("--entry",i);const bar=make("div","","ledgerBar"),fill=document.createElement("span");fill.style.width=(g.count/r.posts*100)+"%";bar.append(fill);card.append(make("strong",g.id+" · "+g.count+" excerpt(s)"),make("p",g.text),make("small","Members "+g.members.join(", ")+(g.authority_hint?" · Authority word":"")+(g.detail_hint?" · Detail/link hint":"")));
   if(r.dominant.includes(g.id))card.append(make("p","Most repeated text in selected sample"));

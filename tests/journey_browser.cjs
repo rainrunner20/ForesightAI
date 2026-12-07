@@ -27,6 +27,26 @@ const assert=require("node:assert/strict"),{chromium}=require("playwright"),path
   assert.match(await page.locator("#cinemaHeading").innerText(),/takeaway/i);
   await page.locator("#report").click();
   assert.match(await page.locator("#inspector").innerText(),/documented|faulty/i);
+  await page.locator("#summaryClose").click();
+  await page.locator("#recorded").click();
+  assert.match(await page.locator("#recordedStage").innerText(),/Class vote/);
+  assert(await page.locator("#report").isDisabled());
+  await page.locator("#present").click();
+  for(const [width,height] of [[1366,768],[1920,1080]]){
+    await page.setViewportSize({width,height});
+    const stage=await page.locator("#recordedStage").boundingBox();
+    assert(stage&&stage.height>height*.48,"Presentation stage must remain large");
+  }
+  await page.locator("#forward").click();
+  assert.equal(await page.locator("#recordedStage .caseAnswer").count(),2);
+  assert(await page.locator("#report").isDisabled());
+  for(let i=0;i<5;i++)await page.locator("#forward").click();
+  assert.match(await page.locator("#recordedStage").innerText(),/Counterexample/);
+  assert.equal(await page.locator("#recordedStage .casePath .caseDecision").count(),6);
+  assert(await page.locator("#report").isEnabled());
+  await page.locator("#report").click();
+  assert.match(await page.locator("#summaryBody").innerText(),/hybrid not run/);
+  assert.equal(await page.locator("#summaryBody .armGuide").count(),0);
   assert.deepEqual(errors,[]);
   await page.screenshot({path:"journey-browser.png"});
  }finally{await browser.close()}
