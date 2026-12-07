@@ -1,6 +1,6 @@
 # ForesightAI — Visual research guide
 
-A companion for students and teammates. All examples below explain the design; they are not measured Qwen outputs. The active [Pilot 01 notebook](../notebooks/01_Preliminary_Pilot.ipynb) contains the executable study. The [research plan](RESEARCH_PLAN.md) is the full working protocol.
+A companion for students and teammates. All examples below explain the design; they are not measured Qwen outputs. The [original Pilot 01 notebook](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-six-notebooks-2026-12-07/notebooks/01_Preliminary_Pilot.ipynb) contains the executable study; [Chapter 01](../notebooks/01_Social_Influence.ipynb) is the read-only study summary. The [research plan](RESEARCH_PLAN.md) is the full working protocol.
 
 ## Big picture
 

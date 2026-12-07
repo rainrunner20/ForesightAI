@@ -5,7 +5,7 @@
 | Need | File |
 |---|---|
 | Five-minute overview | [Notebook 00](../notebooks/00_Start_Here_Study_Guide.ipynb) |
-| All experiments | [Notebook index](../notebooks/README.md) |
+| Six study chapters and original experiments | [Notebook index](../notebooks/README.md) |
 | Actual results | [Partial final evaluation](FINAL11_PARTIAL_RESULTS.md) |
 | Exact research methodology | [Research plan](RESEARCH_PLAN.md) · [Frozen final protocol](FINAL_EVALUATION_11.md) |
 | Architecture and demo | [Architecture](ARCHITECTURE.md) · [Demo setup](../demo_lab/README.md) |

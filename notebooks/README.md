@@ -1,40 +1,26 @@
-# Notebooks — one research story, not thirteen separate assignments
+# Six research chapters — study these, not thirteen execution notebooks
 
-**Read the saved results first. Do not Run All merely to study.** GPU runs use private archives and frozen checkpoints. Full historical setup and teaching notes are on the [archive branch](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-study-cleanup-2026-12-07/notebooks).
+Read-only chapters with plain-English definitions, visual explanations, code examples, actual results and professor questions. No GPU or notebook execution needed.
 
-## Four essential readings
+| Chapter | Research story | Original experiment IDs |
+|---|---|---|
+| [Chapter 00](00_Start_Here_Study_Guide.ipynb) — Start here | Problem, papers, data and architecture | 00 |
+| [Chapter 01](01_Social_Influence.ipynb) — Social influence | Pilot and fairer controls | 01–04 |
+| [Chapter 02](02_Testing_Proposed_Solutions.ipynb) — Proposed solutions | Consistency reminder and evidence worksheet | 05–08 |
+| [Chapter 03](03_Hypothesis_Reasoning.ipynb) — Hypothesis reasoning | Generate versus rank explanations | 09 |
+| [Chapter 04](04_Sequential_Reasoning.ipynb) — Sequential reasoning | HOLD, lure, decisive evidence, correction | 10 |
+| [Chapter 05](05_Final_Results.ipynb) — Final results | Held-out evaluation, statistics and limits | 11 |
 
-[00 — Overview](00_Start_Here_Study_Guide.ipynb) → [09 — Hypotheses](09_Hypothesis_Generation_and_Evaluation.ipynb) → [10 — HOLD and revision](10_Hold_Lure_and_Evidence_Revision.ipynb) → [11 — Final results](11_Final_Held_Out_Evaluation.ipynb)
+**584 development + 603 final = 1,187 completed calls.** The final evaluation is partial. [Master guide](../docs/LEARNING_PATH.md).
 
-## All notebooks
+## Historical executable experiments — for reproducibility only
 
-| Notebook | Question | Completed calls |
-|---|---|---:|
-| [00](00_Start_Here_Study_Guide.ipynb) | What did we build and why? | — |
-| [01](01_Preliminary_Pilot.ipynb) | Can the pipeline run a small A/B/C experiment? | 56 |
-| [02](02_Pilot_Results_Analysis.ipynb) | What failed in the pilot? | Analysis only |
-| [03](03_Social_Influence_Controls.ipynb) | Does misleading text hurt when input length is controlled? | 48 |
-| [04](04_Development_Results_Analysis.ipynb) | Which cases changed, and why? | Analysis only |
-| [05](05_Verdict_and_Evidence_Consistency.ipynb) | Does a consistency reminder help? | 144 |
-| [06](06_Consistency_Results_Analysis.ipynb) | Did that proposed fix actually work? | Analysis only |
-| [07](07_Structured_Evidence_Verification.ipynb) | Does an evidence worksheet help? | 144 |
-| [08](08_Structured_Verification_Results.ipynb) | What did the worksheet accomplish? | Analysis only |
-| [09](09_Hypothesis_Generation_and_Evaluation.ipynb) | Can Qwen discover and rank alternatives? | 96 |
-| [10](10_Hold_Lure_and_Evidence_Revision.ipynb) | Does Qwen wait, follow a lure and revise? | 96 |
-| [11](11_Final_Held_Out_Evaluation.ipynb) | What happened on the frozen final cases? | 603/1,000 |
-| [12](12_Hybrid_Pipeline_Ablation.ipynb) | Does preprocessing add value beyond guidance? | 0/120 verified |
+All 13 original notebook files were preserved byte-for-byte, including code cells, outputs and metadata: original 00–11 under `experiments/`, original 12 under `optional/`. Original experiment IDs remain the identifiers used in research reports and archive manifests. The six study chapter numbers are not replacements for those historical run IDs.
 
-**Total:** 584 development + 603 final = 1,187 calls. The final run is partial, not a completed benchmark. Analysis notebooks do not add new inference calls. Notebook 12 is separate.
+For full original relative links and original notebook working-directory behavior, view the [pre-consolidation archive branch](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-six-notebooks-2026-12-07/notebooks). It preserves the whole repo at the original paths. Do not use it to rerun experiments just to learn them. The archived originals in the current folder are preserved as-is; some relative teaching links assume the old path layout.
 
-## What to learn from every notebook
+The two legacy terminal launchers use `notebooks/experiments/` for the source notebook but retain `notebooks/` as the working directory and checkpoint location. For manual reproduction, use the archive branch in a separate worktree, the original environment and the original private data/checkpoint paths; never mix checkpoints from different configurations. See [frozen protocol](../docs/FINAL_EVALUATION_11.md).
 
-Question → inputs and controls → output and scoring → observed result → limitation. The first six notebooks have shorter explanations; original code cells and saved outputs are unchanged. Use [learning path](../docs/LEARNING_PATH.md) and [glossary](../docs/RESEARCH_GLOSSARY.md) for shared terms.
+[Optional 12 — hybrid ablation](optional/12_Hybrid_Pipeline_Ablation.ipynb) defines 120 planned calls, zero verified. Run its commands from the repo root only after review. It is not part of the measured study.
 
-## Reproduce only when needed
-
-- Use the existing Python 3.12 / CUDA environment and original private run archives. Close other GPU jobs before inference.
-- Notebook 11 has a CPU-only partial-results audit; follow the [frozen final protocol](../docs/FINAL_EVALUATION_11.md) before any resume.
-- Do not change frozen inputs, dependencies or checkpoints mid-run; do not mix results from different configurations.
-- [Historical launcher/setup instructions](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-study-cleanup-2026-12-07/notebooks/README.md) remain available. Private archives and benchmark text must not be pushed to GitHub.
-
-[Final results](../docs/FINAL11_PARTIAL_RESULTS.md) · [Research plan](../docs/RESEARCH_PLAN.md) · [Human review](../docs/DEVELOPMENT_REVIEW_AGREEMENT.md)
+Original notebooks: [00](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-six-notebooks-2026-12-07/notebooks/00_Start_Here_Study_Guide.ipynb) · [01](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-six-notebooks-2026-12-07/notebooks/01_Preliminary_Pilot.ipynb) · [02](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-six-notebooks-2026-12-07/notebooks/02_Pilot_Results_Analysis.ipynb) · [03](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-six-notebooks-2026-12-07/notebooks/03_Social_Influence_Controls.ipynb) · [04](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-six-notebooks-2026-12-07/notebooks/04_Development_Results_Analysis.ipynb) · [05](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-six-notebooks-2026-12-07/notebooks/05_Verdict_and_Evidence_Consistency.ipynb) · [06](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-six-notebooks-2026-12-07/notebooks/06_Consistency_Results_Analysis.ipynb) · [07](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-six-notebooks-2026-12-07/notebooks/07_Structured_Evidence_Verification.ipynb) · [08](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-six-notebooks-2026-12-07/notebooks/08_Structured_Verification_Results.ipynb) · [09](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-six-notebooks-2026-12-07/notebooks/09_Hypothesis_Generation_and_Evaluation.ipynb) · [10](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-six-notebooks-2026-12-07/notebooks/10_Hold_Lure_and_Evidence_Revision.ipynb) · [11](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-six-notebooks-2026-12-07/notebooks/11_Final_Held_Out_Evaluation.ipynb) · [12](https://github.com/rainrunner20/ForesightAI/blob/archive/pre-six-notebooks-2026-12-07/notebooks/12_Hybrid_Pipeline_Ablation.ipynb).

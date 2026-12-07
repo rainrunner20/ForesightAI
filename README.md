@@ -54,7 +54,7 @@ Optional features (RAG, QLoRA, hybrid preprocessing, Docker) are documented in [
 
 ## Repository map
 
-- `notebooks/`: 00 overview, 01–10 development, 11 final evaluation, 12 proposed extension.
+- `notebooks/`: six read-only study chapters; original executable experiments under `experiments/`, optional hybrid under `optional/`.
 - `research/`: case bank, protocols and scoring code.
 - `demo_lab/`: local web application.
 - `docs/`: research evidence, study material and setup.
