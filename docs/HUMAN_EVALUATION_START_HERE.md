@@ -1,7 +1,7 @@
 # ForesightAI — Human evaluation: start here
 
 ## Status
-All three development suites are complete (584 model calls, not 584 independent cases). Notebook 10 is archived. Do not rerun Notebooks 01–10 merely to review their results. Final held-out testing and independent human evaluation remain outstanding.
+All three development suites are complete (584 model calls, not 584 independent cases). Notebook 10 is archived. Two team reviewers independently completed 144 development-response reviews each (288 review records total); they confirmed manual grading to the project coordinator. Their original ratings yielded 289/319 exact field agreements (90.6%). See [development review agreement](DEVELOPMENT_REVIEW_AGREEMENT.md). The separate preliminary assessment is not part of those human-review scores. Final held-out testing is partial, and final-sample human semantic evaluation remains outstanding. Do not rerun Notebooks 01–10 merely to review their results.
 
 ## Review packages
 The project owner has two separate blank reviewer ZIPs and a separate AI-assisted preliminary assessment in authorized private research storage (Google Drive / ForesightAI Research Sync / Human Evaluation). Raw benchmark material and review worksheets do not belong in this public repository. Ask the project owner for the appropriate blank package; do not open the preliminary assessment or private answer key before independently grading.
@@ -31,7 +31,7 @@ git pull --ff-only origin main; if ($LASTEXITCODE -eq 0) { code docs/HUMAN_EVALU
 ```
 
 ## Next priorities
-1. Finish independent human review.
+1. Preserve the completed independent development reviews and adjudicate disagreements; complete final-sample human review.
 2. Freeze the final held-out dataset selections, prompts, metrics, and evaluation protocol.
 3. Execute and analyze held-out benchmark testing.
 4. Integrate live Qwen inference and a labeled recorded replay in the dashboard.
