@@ -53,6 +53,22 @@ def analyze(rows):
     return results
 
 
+def select_family(rows, include_art_generation=False):
+    """Match the 22-row report; retain all 25 as an explicit sensitivity."""
+    excluded = [r for r in rows if r["source"] == "ART-validation"
+                and r["task"] == "generation"]
+    if len(rows) != 25 or len(excluded) != 3:
+        raise ValueError("Expected 25 audit comparisons, including three ART generation proxies")
+    expected = {("B1", "B2"), ("B2", "B4"), ("B1", "B3")}
+    if {(r["reference"], r["comparison"]) for r in excluded} != expected:
+        raise ValueError("Unexpected ART generation contrasts")
+    if any(r["reference_hits"] or r["comparison_hits"] for r in excluded):
+        raise ValueError("ART generation proxy is no longer uniformly zero")
+    return rows if include_art_generation else [
+        r for r in rows if not (r["source"] == "ART-validation" and r["task"] == "generation")
+    ]
+
+
 def self_test():
     row = dict(n=17, reference_hits=15, comparison_hits=8, helpful=0, harmful=7)
     r = statistics(row)
@@ -69,11 +85,26 @@ def self_test():
     else:
         raise AssertionError("Invalid counts accepted")
 
+    proxy = [dict(zero, source="ART-validation", task="generation",
+                  reference=a, comparison=b, reference_hits=0, comparison_hits=0)
+             for a, b in [("B1", "B2"), ("B2", "B4"), ("B1", "B3")]]
+    family = [dict(row, source="AVeriTeC-dev", task="verdict")] * 22 + proxy
+    assert len(select_family(family)) == 22
+    assert len(select_family(family, True)) == 25
+    try:
+        select_family(family[:-1])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Incomplete family accepted")
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("audit_json", type=Path, nargs="?")
     p.add_argument("--self-test", action="store_true")
+    p.add_argument("--include-art-generation", action="store_true",
+                   help="Sensitivity: adjust all 25 rows, including three zero-hit lexical proxies")
     args = p.parse_args()
     if args.self_test:
         self_test()
@@ -82,9 +113,8 @@ def main():
         source = json.loads(args.audit_json.read_text(encoding="utf-8-sig"))
         if source["n"] != 603 or source["verified_saved_scores"] != 603:
             raise ValueError("Expected audited partial final archive")
-        if len(source["matched"]) != 22:
-            raise ValueError("Expected all 22 documented comparisons")
-        print(json.dumps(analyze(source["matched"]), indent=2))
+        rows = select_family(source["matched"], args.include_art_generation)
+        print(json.dumps(analyze(rows), indent=2))
     else:
         p.error("Provide audit_json or --self-test")
 
