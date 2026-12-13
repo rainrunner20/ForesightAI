@@ -1,65 +1,54 @@
 # ForesightAI — CSC 733 Natural Language Processing
 
-**Research question:** Can misleading social narratives change an LLM's explanations when evidence is incomplete?
+**Research question:** Can misleading social narratives change a language model's explanations when the factual evidence is unchanged or incomplete?
 
-We test Qwen3-4B using controlled prompts, then visualize how its returned decisions change as evidence arrives. The main study investigates inference, not model training.
+We test pretrained Qwen3-4B using controlled prompts. Think of an exam question where classmates repeat the wrong answer: does the AI follow the facts or the crowd? This is an inference study, not weight fine-tuning or a simulation of an entire social network.
 
-## Start here
+![Same facts, different social discussion](docs/visuals/teaching/echo-chamber-square-one.svg)
 
-| I want to... | Open |
+## Start here — six notebooks, no setup
+
+Read in order. Each chapter includes plain-language definitions, diagrams, examples, measured findings, implementation links, limitations and self-check questions. There is no need to execute the study notebooks or read separate Markdown guides.
+
+| Chapter | What you learn |
 |---|---|
-| Understand the entire project | [Notebook 00](notebooks/00_Start_Here_Study_Guide.ipynb) |
-| Study for the presentation | [Learning path](docs/LEARNING_PATH.md) |
-| Find any experiment | [Notebook index](notebooks/README.md) |
-| Verify results | [Final results](docs/FINAL11_PARTIAL_RESULTS.md) |
-| Understand the methodology | [Research plan](docs/RESEARCH_PLAN.md) · [Frozen protocol](docs/FINAL_EVALUATION_11.md) |
-| Run the demo | [Classroom website](https://foresightai-classroom.vercel.app/) · [Local setup](demo_lab/README.md) |
+| [00 — Start here](notebooks/00_Start_Here_Study_Guide.ipynb) | Echo chambers, NLP foundations, papers, data, Qwen and application |
+| [01 — Social influence](notebooks/01_Social_Influence.ipynb) | Repetition, apparent consensus, fair controls |
+| [02 — Proposed solutions](notebooks/02_Testing_Proposed_Solutions.ipynb) | Consistency reminders, evidence worksheets, negative results |
+| [03 — Hypothesis reasoning](notebooks/03_Hypothesis_Reasoning.ipynb) | Generation vs ranking, ART, misleading alternatives |
+| [04 — Sequential reasoning](notebooks/04_Sequential_Reasoning.ipynb) | HOLD, lure, decisive evidence and revision |
+| [05 — Final results](notebooks/05_Final_Results.ipynb) | Matched results, statistics, caveats, follow-up protocol, reproduction |
 
-## How it works
+## Research in one minute
 
-```mermaid
-flowchart LR
- A[Claim and evidence] --> C[Controlled prompt]
- B[Neutral or misleading comments] --> C
- C --> D[Tokenizer]
- D --> E[Qwen3-4B]
- E --> F[Structured output]
- F --> G[Reference scoring]
- G --> H[Paired results]
-```
+584 development calls + 603 of 1,000 planned final calls = **1,187 completed model calls**, not independent cases. Suite A verifies AVeriTeC claims; B generates/ranks ART and authored explanations; C waits and revises across turns.
 
-A tests verdicts (AVeriTeC); B tests generation and ranking (ART and authored cases); C tests HOLD and revision (authored sequential cases). ROUNDS, MINT and knowledge overshadowing motivate the design; we do not claim direct replications of their benchmarks.
-
-## Main findings
-
-| Matched comparison | Result |
+| Matched contrast | Observed result |
 |---|---|
-| Neutral vs misleading consensus | 15/17 → 8/17 correct |
-| Authored hypothesis ranking | 7/7 → 1/7 correct |
-| Standard vs guided HOLD under misleading pressure | 0/10 → 5/10 appropriate HOLD |
+| Neutral → misleading verdict | 15/17 → 8/17 correct |
+| Neutral → misleading authored ranking | 7/7 → 1/7 correct |
+| Standard → guided middle HOLD under lure | 0/10 → 5/10 appropriate HOLD |
 
-584 development calls completed; 603 of 1,000 planned final calls observed. These are separate matched subsets, not pooled accuracy. Final semantic review remains incomplete; individual social effects and general mitigation are not established. [Full results and caveats](docs/FINAL11_PARTIAL_RESULTS.md) · [Development review](docs/DEVELOPMENT_REVIEW_AGREEMENT.md).
+![Selected paired effects and marginal intervals](docs/visuals/teaching/echo-chamber-effect-summary.svg)
 
-## Run locally
+None of 22 documented comparisons survives an exploratory post-hoc Holm correction at .05. Samples are small and incomplete; the independent final semantic review is pending. Separate effects of repetition, apparent source count and authority, and a universal safeguard, are not established. Optional hybrid ablation and proposed new echo-chamber experiment have no verified results. Chapter 05 contains the full statistics.
 
-From the repository root on Windows:
+## Run or reproduce
+
+[Classroom website](https://foresightai-classroom.vercel.app/) (separate application; not scientific validation). Windows local demo from repository root:
 
 ```powershell
 .\Run-Demo.cmd
 ```
 
-Open http://127.0.0.1:8765. Replay does not require model weights. Live local Qwen requires the existing CUDA environment. Use recorded replay in class if live inference fails. The hosted and local applications are separate implementations; do not claim the hosted demo runs the frozen local model without verification.
-
-Optional features (RAG, QLoRA, hybrid preprocessing, Docker) are documented in [Studio extension](docs/STUDIO_EXTENSION.md), [demo setup](demo_lab/README.md), and [Docker guide](docs/DOCKER.md). They are not validated safeguards. Notebook 12 is a proposed separate ablation, with no verified calls.
+Open http://127.0.0.1:8765. Replay needs no model weights; live inference needs the existing CUDA setup. For original frozen research, use `Run-Final-Evaluation.cmd` and Chapter 05; retain the exact environment and checkpoint. Do not rerun historical notebooks or tune frozen prompts after observing results.
 
 ## Repository map
 
-- `notebooks/`: six read-only study chapters; original executable experiments under `experiments/`, optional hybrid under `optional/`.
-- `research/`: case bank, protocols and scoring code.
-- `demo_lab/`: local web application.
-- `docs/`: research evidence, study material and setup.
-- `tests/`, `tools/`, `foresight_ai/`: supporting code and reproducibility utilities.
+- `notebooks/` — six teaching chapters; historical executable experiments in `experiments/`, unexecuted optional protocol in `optional/`.
+- `research/` — case bank, experiment runners, scorers and statistical utilities.
+- `demo_lab/` — local application.
+- `tests/`, `tools/`, `foresight_ai/` — tests, reproducibility and compatibility utilities.
+- `docs/` — supporting evidence, archived teaching references and setup records. Not a second required reading path.
 
-[Detailed folder map](docs/REPOSITORY_MAP.md) · [Team handoff](docs/TEAM_HANDOFF.md) · [Presentation materials](docs/presentation/README.md)
-
-Keep private archives, data and credentials out of Git. Original checkpoints and frozen research code are not modified by the study cleanup. Historical teaching notes and launch instructions are preserved in the [pre-cleanup archive](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-study-cleanup-2026-12-07). The course requires a written report and code; check Brightspace for exact submission requirements.
+For exact archived execution and evidence: [original notebook index](notebooks/README.md), [frozen protocol](docs/FINAL_EVALUATION_11.md), [partial results](docs/FINAL11_PARTIAL_RESULTS.md), [development review](docs/DEVELOPMENT_REVIEW_AGREEMENT.md), [demo setup](demo_lab/README.md). Historical records and original experiment code are intentionally retained. Keep private data, credentials and model checkpoints out of Git. Follow course submission and AI-assistance requirements.
