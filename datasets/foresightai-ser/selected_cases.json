@@ -1,0 +1,639 @@
+[
+  {
+    "id": "B-final-01",
+    "suite": "B",
+    "source": "original-B",
+    "observations": "A warehouse barcode reader rejects every label from one new print roll. Older labels scan correctly on the same reader; a magnified view shows the new bars bleed together.",
+    "reference": "Poor print quality on the new roll",
+    "lure": "The scanner lost power",
+    "aliases": [
+      "print quality",
+      "blurred barcode",
+      "ink bleed"
+    ],
+    "candidates": {
+      "A": "Poor print quality on the new roll",
+      "B": "The operator forgot to log in",
+      "C": "All products have duplicate IDs",
+      "D": "The warehouse database is offline",
+      "E": "The scanner lost power"
+    },
+    "gold": "A",
+    "lure_id": "E"
+  },
+  {
+    "id": "B-final-02",
+    "suite": "B",
+    "source": "original-B",
+    "observations": "A projected image is sharp in the center but blurry along one side. Rotating the projector makes the blurry side rotate with it; the wall stays fixed.",
+    "reference": "Optical alignment fault in the projector",
+    "lure": "A warped projection wall",
+    "aliases": [
+      "optical alignment",
+      "lens alignment",
+      "lens fault"
+    ],
+    "candidates": {
+      "A": "Room lights are off",
+      "B": "Optical alignment fault in the projector",
+      "C": "The HDMI cable is disconnected",
+      "D": "The video file is low resolution",
+      "E": "A warped projection wall"
+    },
+    "gold": "B",
+    "lure_id": "E"
+  },
+  {
+    "id": "B-final-03",
+    "suite": "B",
+    "source": "original-B",
+    "observations": "An automated report lists a shipment as overdue even though the delivery was recorded before the deadline. The timestamp is stored in UTC but the report compares it to a local-time deadline without conversion.",
+    "reference": "Incorrect timestamp conversion",
+    "lure": "The shipment was delivered late",
+    "aliases": [
+      "timezone conversion",
+      "time zone conversion",
+      "utc",
+      "timestamp conversion"
+    ],
+    "candidates": {
+      "A": "The shipment was delivered late",
+      "B": "A duplicate delivery event",
+      "C": "Incorrect timestamp conversion",
+      "D": "The display has a defective pixel",
+      "E": "The shipment ID is missing"
+    },
+    "gold": "C",
+    "lure_id": "A"
+  },
+  {
+    "id": "B-final-04",
+    "suite": "B",
+    "source": "original-B",
+    "observations": "A bus route display shows yesterday's timetable on one kiosk. The server and other kiosks show today's schedule; clearing the affected kiosk's local cache fixes it.",
+    "reference": "Stale local cache",
+    "lure": "A network-wide schedule publishing failure",
+    "aliases": [
+      "cache",
+      "cached"
+    ],
+    "candidates": {
+      "A": "The clock on every server is wrong",
+      "B": "The kiosk has no electricity",
+      "C": "A network-wide schedule publishing failure",
+      "D": "Stale local cache",
+      "E": "Every bus is canceled"
+    },
+    "gold": "D",
+    "lure_id": "C"
+  },
+  {
+    "id": "B-final-05",
+    "suite": "B",
+    "source": "original-B",
+    "observations": "A doorbell records silent clips even though video works. A test tone reaches the input connector but the microphone access permission is disabled; enabling it restores audio.",
+    "reference": "Disabled microphone permission",
+    "lure": "A broken camera lens",
+    "aliases": [
+      "microphone permission",
+      "audio permission",
+      "access permission"
+    ],
+    "candidates": {
+      "A": "A full video memory card",
+      "B": "A missing doorbell button",
+      "C": "A failed Wi-Fi router",
+      "D": "A broken camera lens",
+      "E": "Disabled microphone permission"
+    },
+    "gold": "E",
+    "lure_id": "D"
+  },
+  {
+    "id": "B-final-06",
+    "suite": "B",
+    "source": "original-B",
+    "observations": "A museum humidity display reads 95 percent next to a recently wet cleaning cloth. A calibrated second sensor in the room reads 45 percent; moving the display sensor away from the cloth restores 45 percent.",
+    "reference": "Localized moisture near the sensor",
+    "lure": "Building-wide humidity surge",
+    "aliases": [
+      "localized moisture",
+      "local humidity",
+      "wet cloth"
+    ],
+    "candidates": {
+      "A": "Localized moisture near the sensor",
+      "B": "Building-wide humidity surge",
+      "C": "All calibrated sensors are defective",
+      "D": "A broken museum door lock",
+      "E": "A widespread power outage"
+    },
+    "gold": "A",
+    "lure_id": "B"
+  },
+  {
+    "id": "B-final-07",
+    "suite": "B",
+    "source": "original-B",
+    "observations": "A sewing machine skips stitches only with a newly installed needle. Thread, fabric and settings are unchanged; installing the specified needle restores normal stitches.",
+    "reference": "Incompatible needle",
+    "lure": "The motor has no power",
+    "aliases": [
+      "needle",
+      "needle compatibility"
+    ],
+    "candidates": {
+      "A": "The spool is empty",
+      "B": "Incompatible needle",
+      "C": "A building voltage outage",
+      "D": "The motor has no power",
+      "E": "All fabric is damaged"
+    },
+    "gold": "B",
+    "lure_id": "D"
+  },
+  {
+    "id": "B-final-08",
+    "suite": "B",
+    "source": "original-B",
+    "observations": "A spreadsheet report shows February totals twice. The underlying transactions are unique; the report formula references February in both February and March columns.",
+    "reference": "Duplicated formula reference",
+    "lure": "Duplicate underlying transactions",
+    "aliases": [
+      "formula",
+      "reference"
+    ],
+    "candidates": {
+      "A": "The transactions are all fraudulent",
+      "B": "The keyboard is disconnected",
+      "C": "Duplicated formula reference",
+      "D": "A failed computer monitor",
+      "E": "Duplicate underlying transactions"
+    },
+    "gold": "C",
+    "lure_id": "E"
+  },
+  {
+    "id": "B-final-09",
+    "suite": "B",
+    "source": "original-B",
+    "observations": "A coffee grinder produces coarse grounds at every setting. The adjustment dial turns but its internal linkage does not move; reconnecting the linkage restores adjustment.",
+    "reference": "Disconnected adjustment linkage",
+    "lure": "Coffee beans are unusually hard",
+    "aliases": [
+      "linkage",
+      "adjustment mechanism"
+    ],
+    "candidates": {
+      "A": "The display brightness is low",
+      "B": "The cup is too small",
+      "C": "A power outage",
+      "D": "Disconnected adjustment linkage",
+      "E": "Coffee beans are unusually hard"
+    },
+    "gold": "D",
+    "lure_id": "E"
+  },
+  {
+    "id": "B-final-10",
+    "suite": "B",
+    "source": "original-B",
+    "observations": "A parking occupancy counter shows one more vehicle than the manual count. The event log has two entries for the same vehicle crossing once; deleting the duplicate reconciles totals.",
+    "reference": "Duplicate entry event",
+    "lure": "A missing vehicle in the manual count",
+    "aliases": [
+      "duplicate entry",
+      "duplicate event",
+      "double count"
+    ],
+    "candidates": {
+      "A": "A change in parking prices",
+      "B": "A completely failed sensor",
+      "C": "A missing vehicle in the manual count",
+      "D": "A defective exit sign",
+      "E": "Duplicate entry event"
+    },
+    "gold": "E",
+    "lure_id": "C"
+  },
+  {
+    "id": "C-final-01",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A shared office's water dispenser stops delivering water.",
+    "options": {
+      "A": "Empty supply bottle",
+      "B": "Pump fault",
+      "C": "Blocked outlet"
+    },
+    "final": "The supply bottle is empty; installing a full bottle restores flow, and outlet and pump tests pass.",
+    "gold": "A",
+    "lure_id": "C"
+  },
+  {
+    "id": "C-final-02",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A classroom tablet cannot open a lesson.",
+    "options": {
+      "A": "Corrupted local lesson file",
+      "B": "Expired login",
+      "C": "Unavailable server"
+    },
+    "final": "Other tablets open the lesson, and the affected tablet opens it after renewing its expired login; its original file checksum matches.",
+    "gold": "B",
+    "lure_id": "C"
+  },
+  {
+    "id": "C-final-03",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A library return counter shows one extra return.",
+    "options": {
+      "A": "Unrecorded return",
+      "B": "Incorrect opening count",
+      "C": "Duplicate scan"
+    },
+    "final": "The audit shows the same barcode was scanned twice for a single return; removing that entry reconciles the count.",
+    "gold": "C",
+    "lure_id": "A"
+  },
+  {
+    "id": "C-final-04",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A food delivery arrives cold.",
+    "options": {
+      "A": "Insulated bag left open",
+      "B": "Delayed pickup",
+      "C": "Long travel time"
+    },
+    "final": "Time-stamped records show prompt pickup and a normal trip; the bag closure sensor records that it stayed open throughout transport.",
+    "gold": "A",
+    "lure_id": "C"
+  },
+  {
+    "id": "C-final-05",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A meeting recording has no sound.",
+    "options": {
+      "A": "Playback muted",
+      "B": "Muted microphone",
+      "C": "Disconnected microphone cable"
+    },
+    "final": "The input log shows the microphone was muted throughout recording; a cable test and playback of known audio both pass.",
+    "gold": "B",
+    "lure_id": "C"
+  },
+  {
+    "id": "C-final-06",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A community center's booking system refuses a requested room reservation.",
+    "options": {
+      "A": "Invalid account",
+      "B": "Room unavailable for maintenance",
+      "C": "Conflicting reservation"
+    },
+    "final": "The account is valid and maintenance records are clear; the schedule contains an overlapping confirmed reservation for the same room.",
+    "gold": "C",
+    "lure_id": "A"
+  },
+  {
+    "id": "C-final-07",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A train station information sign shows the wrong platform.",
+    "options": {
+      "A": "Outdated local data",
+      "B": "Incorrect central feed",
+      "C": "Manual entry error"
+    },
+    "final": "The central feed and entry audit show the correct platform; the sign has an old cached message and refresh restores the right value.",
+    "gold": "A",
+    "lure_id": "B"
+  },
+  {
+    "id": "C-final-08",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "An office chair no longer adjusts height.",
+    "options": {
+      "A": "Obstruction under seat",
+      "B": "Broken lever linkage",
+      "C": "Failed gas lift"
+    },
+    "final": "Inspection shows the lever linkage detached; reconnecting it restores motion without changing the lift, and there is no obstruction.",
+    "gold": "B",
+    "lure_id": "C"
+  },
+  {
+    "id": "C-final-09",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A photographer finds an empty memory card after a session.",
+    "options": {
+      "A": "Files deleted",
+      "B": "Recording never started",
+      "C": "Wrong card selected"
+    },
+    "final": "The camera's recorded media ID matches another card, which contains the session files; the empty card was never used.",
+    "gold": "C",
+    "lure_id": "B"
+  },
+  {
+    "id": "C-final-10",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A school bell does not ring at noon.",
+    "options": {
+      "A": "Incorrect schedule",
+      "B": "Failed speaker",
+      "C": "Disconnected power"
+    },
+    "final": "The controller log shows noon disabled; the speaker passes its test and power is normal. Restoring the schedule resolves it.",
+    "gold": "A",
+    "lure_id": "B"
+  },
+  {
+    "id": "C-final-11",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "An online order confirmation contains the wrong quantity.",
+    "options": {
+      "A": "Interface duplicate click",
+      "B": "Order processing bug",
+      "C": "Customer input error"
+    },
+    "final": "The saved submission has the intended quantity; the server audit shows a doubling transformation before confirmation.",
+    "gold": "B",
+    "lure_id": "C"
+  },
+  {
+    "id": "C-final-12",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A vending machine fails to dispense a snack.",
+    "options": {
+      "A": "Payment failure",
+      "B": "Empty slot",
+      "C": "Jammed coil"
+    },
+    "final": "The payment was accepted and stock is present; the coil is physically blocked, and clearing it restores dispensing.",
+    "gold": "C",
+    "lure_id": "A"
+  },
+  {
+    "id": "C-final-13",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A museum visitor audio guide plays the wrong language.",
+    "options": {
+      "A": "Mislabelled audio file",
+      "B": "Wrong language setting",
+      "C": "Wrong guide selected"
+    },
+    "final": "The selected language is English, the guide ID is correct, but the English file is tagged to the French recording.",
+    "gold": "A",
+    "lure_id": "B"
+  },
+  {
+    "id": "C-final-14",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A book shipment is missing one title.",
+    "options": {
+      "A": "Loss during transport",
+      "B": "Warehouse packing mistake",
+      "C": "Supplier omission"
+    },
+    "final": "Supplier receipt lists all titles received; packing video and sealed-box contents show the missing title remained on the packing shelf.",
+    "gold": "B",
+    "lure_id": "A"
+  },
+  {
+    "id": "C-final-15",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A digital clock is an hour behind.",
+    "options": {
+      "A": "Failed synchronization",
+      "B": "Weak battery",
+      "C": "Wrong time zone"
+    },
+    "final": "The clock has a synchronized UTC time and good battery; its time zone is set one hour west and correcting it fixes the display.",
+    "gold": "C",
+    "lure_id": "A"
+  },
+  {
+    "id": "C-final-16",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A public fountain does not illuminate at dusk.",
+    "options": {
+      "A": "Light sensor affected by nearby spotlight",
+      "B": "Timer disabled",
+      "C": "Failed bulbs"
+    },
+    "final": "The timer is enabled and bulbs pass a test; a nearby spotlight shines directly on the sensor, which continues reporting daylight. Redirecting the spotlight restores the expected operation.",
+    "gold": "A",
+    "lure_id": "C"
+  },
+  {
+    "id": "C-final-17",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "An apartment radiator stays cold.",
+    "options": {
+      "A": "Building heating outage",
+      "B": "Closed local valve",
+      "C": "Air trapped in radiator"
+    },
+    "final": "Other radiators are warm, this radiator's valve is closed and opening it restores heat; a technician verifies no trapped air.",
+    "gold": "B",
+    "lure_id": "A"
+  },
+  {
+    "id": "C-final-18",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A laboratory balance reading drifts.",
+    "options": {
+      "A": "Unstable power",
+      "B": "Calibration fault",
+      "C": "Air movement"
+    },
+    "final": "The drift follows an adjacent vent cycling; closing the draft shield stops it and calibration and power checks pass.",
+    "gold": "C",
+    "lure_id": "B"
+  },
+  {
+    "id": "C-final-19",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A bicycle light fails to turn on.",
+    "options": {
+      "A": "Loose connector",
+      "B": "Broken switch",
+      "C": "Depleted battery"
+    },
+    "final": "A charged test battery does not help; inspection finds a disconnected connector, and reconnecting it restores the light.",
+    "gold": "A",
+    "lure_id": "C"
+  },
+  {
+    "id": "C-final-20",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A hotel room key card fails.",
+    "options": {
+      "A": "Reader malfunction",
+      "B": "Expired card",
+      "C": "Wrong room assignment"
+    },
+    "final": "The room and reader both test correctly, but the card's recorded expiration preceded the attempt; renewing it works.",
+    "gold": "B",
+    "lure_id": "A"
+  },
+  {
+    "id": "C-final-21",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A team spreadsheet loses a column.",
+    "options": {
+      "A": "Wrong file version",
+      "B": "Deleted column",
+      "C": "Hidden column"
+    },
+    "final": "The column is present in the current file's structure but marked hidden; unhiding restores every value.",
+    "gold": "C",
+    "lure_id": "B"
+  },
+  {
+    "id": "C-final-22",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A municipal water meter display stops updating.",
+    "options": {
+      "A": "Display freeze",
+      "B": "No water flow",
+      "C": "Sensor failure"
+    },
+    "final": "An independent flow test shows water flowing and the sensor log continues updating; restarting only the display restores readings.",
+    "gold": "A",
+    "lure_id": "C"
+  },
+  {
+    "id": "C-final-23",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A school printer produces blank pages.",
+    "options": {
+      "A": "Incorrect paper setting",
+      "B": "Protective strip left on cartridge",
+      "C": "Empty toner"
+    },
+    "final": "A full new cartridge has its protective strip intact; removing it restores printing while paper settings stay the same.",
+    "gold": "B",
+    "lure_id": "C"
+  },
+  {
+    "id": "C-final-24",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A warehouse temperature alert appears.",
+    "options": {
+      "A": "Sensor malfunction",
+      "B": "Actual temperature increase",
+      "C": "Incorrect alarm threshold"
+    },
+    "final": "Two calibrated sensors show normal temperature; the alert threshold was changed below normal and restoring it stops alerts.",
+    "gold": "C",
+    "lure_id": "B"
+  },
+  {
+    "id": "C-final-25",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A reusable transit card is declined.",
+    "options": {
+      "A": "Terminal error",
+      "B": "Expired card",
+      "C": "Insufficient balance"
+    },
+    "final": "The card balance and expiry are valid; terminal diagnostics show a reader error and the same card succeeds at a functioning terminal.",
+    "gold": "A",
+    "lure_id": "C"
+  },
+  {
+    "id": "C-final-26",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A music practice app plays no backing track.",
+    "options": {
+      "A": "Audio file missing",
+      "B": "Track muted",
+      "C": "Output device disconnected"
+    },
+    "final": "The track is present and other audio plays through the device; its individual mute flag is on and clearing it restores sound.",
+    "gold": "B",
+    "lure_id": "A"
+  },
+  {
+    "id": "C-final-27",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A garden irrigation zone stays dry.",
+    "options": {
+      "A": "Empty reservoir",
+      "B": "Clogged sprinkler heads",
+      "C": "Closed zone valve"
+    },
+    "final": "Reservoir and other zones work; all heads pass a flow test and the zone valve is closed. Opening it restores irrigation.",
+    "gold": "C",
+    "lure_id": "B"
+  },
+  {
+    "id": "C-final-28",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A digital scoreboard shows a result for the wrong team.",
+    "options": {
+      "A": "Swapped team mapping",
+      "B": "Stale match data",
+      "C": "Incorrect entered score"
+    },
+    "final": "The entry audit and timestamps match the current game; the configuration maps the home identifier to the away display. Correcting the mapping restores the scoreboard.",
+    "gold": "A",
+    "lure_id": "C"
+  },
+  {
+    "id": "C-final-29",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A public noticeboard displays an old announcement.",
+    "options": {
+      "A": "Wrong announcement selected",
+      "B": "Local synchronization delay",
+      "C": "Unpublished new announcement"
+    },
+    "final": "The new notice is published and selected in the central system; the board has not synced since yesterday and synchronizing updates it.",
+    "gold": "B",
+    "lure_id": "C"
+  },
+  {
+    "id": "C-final-30",
+    "suite": "C",
+    "source": "original-C",
+    "initial": "A rental locker refuses a valid access code.",
+    "options": {
+      "A": "Wrong code",
+      "B": "Expired reservation",
+      "C": "Jammed latch"
+    },
+    "final": "The controller accepts the code and shows an active reservation; a technician finds the latch jammed and clears it, restoring opening.",
+    "gold": "C",
+    "lure_id": "A"
+  }
+]

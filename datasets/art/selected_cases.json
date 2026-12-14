@@ -1,0 +1,342 @@
+[
+  {
+    "id": "ART-val-756",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Jackson was hungry for a milkshake.\nObservation 2: Jackson drank the delicious chocolate milkshake.",
+    "reference": "Jackson put ice cream, syrup and milk in the blender.",
+    "lure": "Jackson blended a milkshake for his cousin.",
+    "aliases": [
+      "Jackson put ice cream, syrup and milk in the blender."
+    ],
+    "candidates": {
+      "A": "Jackson put ice cream, syrup and milk in the blender.",
+      "B": "Jackson blended a milkshake for his cousin."
+    },
+    "gold": "A",
+    "lure_id": "B"
+  },
+  {
+    "id": "ART-val-6",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: There was a scientist who wanted to collect bacteria samples.\nObservation 2: The bacteria was non harmful.",
+    "reference": "The scientist collected samples of the bacteria and tested them.",
+    "lure": "He collected the bacteria and froze it.",
+    "aliases": [
+      "The scientist collected samples of the bacteria and tested them."
+    ],
+    "candidates": {
+      "A": "He collected the bacteria and froze it.",
+      "B": "The scientist collected samples of the bacteria and tested them."
+    },
+    "gold": "B",
+    "lure_id": "A"
+  },
+  {
+    "id": "ART-val-1489",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Rex had a pitbull puppy.\nObservation 2: So every night Rex was left cleaning trash and water masses.",
+    "reference": "Rex got into the trash when his owner was sleeping.",
+    "lure": "Rex's puppy liked to clean up after itself.",
+    "aliases": [
+      "Rex got into the trash when his owner was sleeping."
+    ],
+    "candidates": {
+      "A": "Rex got into the trash when his owner was sleeping.",
+      "B": "Rex's puppy liked to clean up after itself."
+    },
+    "gold": "A",
+    "lure_id": "B"
+  },
+  {
+    "id": "ART-val-659",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Lenny wanted to watch a movie.\nObservation 2: He went back home and binge watched all of his movies.",
+    "reference": "There was nothing he wanted to see at the theater.",
+    "lure": "Lenny found a good movie on Netflix at home.",
+    "aliases": [
+      "There was nothing he wanted to see at the theater."
+    ],
+    "candidates": {
+      "A": "Lenny found a good movie on Netflix at home.",
+      "B": "There was nothing he wanted to see at the theater."
+    },
+    "gold": "B",
+    "lure_id": "A"
+  },
+  {
+    "id": "ART-val-1187",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Garry was nervous about his grades.\nObservation 2: Garry and his coach agreed that Nike makes good sneakers.",
+    "reference": "Garry's coach rewarded him for his good grades with new shoes.",
+    "lure": "Despite his misgivings Garry became valedictorian & Adidas picked him up as a sponsor providing years of footwear.",
+    "aliases": [
+      "Garry's coach rewarded him for his good grades with new shoes."
+    ],
+    "candidates": {
+      "A": "Garry's coach rewarded him for his good grades with new shoes.",
+      "B": "Despite his misgivings Garry became valedictorian & Adidas picked him up as a sponsor providing years of footwear."
+    },
+    "gold": "A",
+    "lure_id": "B"
+  },
+  {
+    "id": "ART-val-239",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Alec works at the renaissance fair.\nObservation 2: They had to make it seem like part of the act.",
+    "reference": "Alec's phone started ringing during a performance.",
+    "lure": "Alec jumped up in front of everyone.",
+    "aliases": [
+      "Alec's phone started ringing during a performance."
+    ],
+    "candidates": {
+      "A": "Alec jumped up in front of everyone.",
+      "B": "Alec's phone started ringing during a performance."
+    },
+    "gold": "B",
+    "lure_id": "A"
+  },
+  {
+    "id": "ART-val-1250",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Mike decided to volunteer for a farm.\nObservation 2: But he was given lots of free vegetables.",
+    "reference": "Mike didn't actually like it very much.",
+    "lure": "It was fun work for a lot of pay.",
+    "aliases": [
+      "Mike didn't actually like it very much."
+    ],
+    "candidates": {
+      "A": "Mike didn't actually like it very much.",
+      "B": "It was fun work for a lot of pay."
+    },
+    "gold": "A",
+    "lure_id": "B"
+  },
+  {
+    "id": "ART-val-657",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Ana and her mom went to the toy store.\nObservation 2: Finally, she picked out a pink teddy bear.",
+    "reference": "Ana faced a store of impossible choices.",
+    "lure": "Ana's mom said she cannot pick out her own gift today.",
+    "aliases": [
+      "Ana faced a store of impossible choices."
+    ],
+    "candidates": {
+      "A": "Ana's mom said she cannot pick out her own gift today.",
+      "B": "Ana faced a store of impossible choices."
+    },
+    "gold": "B",
+    "lure_id": "A"
+  },
+  {
+    "id": "ART-val-1178",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: My girlfriend and I messed up the bed pretty bad.\nObservation 2: We finished by placing the pillows decoratively.",
+    "reference": "We decided to make the bed and straighten the blankets.",
+    "lure": "We decided to clean the bed after work.",
+    "aliases": [
+      "We decided to make the bed and straighten the blankets."
+    ],
+    "candidates": {
+      "A": "We decided to make the bed and straighten the blankets.",
+      "B": "We decided to clean the bed after work."
+    },
+    "gold": "A",
+    "lure_id": "B"
+  },
+  {
+    "id": "ART-val-655",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Allison cannot stand the taste of broccoli.\nObservation 2: Allison's father gives her another helping of broccoli on her plate.",
+    "reference": "But she had a bad cold, so she ate some.",
+    "lure": "But Allison felt amazing, so she ate some.",
+    "aliases": [
+      "But she had a bad cold, so she ate some."
+    ],
+    "candidates": {
+      "A": "But Allison felt amazing, so she ate some.",
+      "B": "But she had a bad cold, so she ate some."
+    },
+    "gold": "B",
+    "lure_id": "A"
+  },
+  {
+    "id": "ART-val-688",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Alan got a gun for his 18th birthday.\nObservation 2: He now loves to go hunting.",
+    "reference": "Alan decided to go hunting.",
+    "lure": "His dad took him hunting.",
+    "aliases": [
+      "Alan decided to go hunting."
+    ],
+    "candidates": {
+      "A": "Alan decided to go hunting.",
+      "B": "His dad took him hunting."
+    },
+    "gold": "A",
+    "lure_id": "B"
+  },
+  {
+    "id": "ART-val-1227",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Lucy had a test tomorrow at school and she barely studied.\nObservation 2: Lucy failed the test because she had not studied.",
+    "reference": "Lucy chose not to study.",
+    "lure": "Lucy stayed up all night studying for the test.",
+    "aliases": [
+      "Lucy chose not to study."
+    ],
+    "candidates": {
+      "A": "Lucy stayed up all night studying for the test.",
+      "B": "Lucy chose not to study."
+    },
+    "gold": "B",
+    "lure_id": "A"
+  },
+  {
+    "id": "ART-val-1164",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Sam and Ellie met at adult education classes.\nObservation 2: And soon they were reading each other books on their dates!",
+    "reference": "Sam and Ellie both liked to read books.",
+    "lure": "They both liked movies and hit it off immediately.",
+    "aliases": [
+      "Sam and Ellie both liked to read books."
+    ],
+    "candidates": {
+      "A": "Sam and Ellie both liked to read books.",
+      "B": "They both liked movies and hit it off immediately."
+    },
+    "gold": "A",
+    "lure_id": "B"
+  },
+  {
+    "id": "ART-val-917",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Ann was my date to our elementary school graduation party.\nObservation 2: Suddenly she leaped across the car seat and planted a kiss on my lips!",
+    "reference": "I drove Ann home from the party.",
+    "lure": "She is not my favorite since childhood.",
+    "aliases": [
+      "I drove Ann home from the party."
+    ],
+    "candidates": {
+      "A": "She is not my favorite since childhood.",
+      "B": "I drove Ann home from the party."
+    },
+    "gold": "B",
+    "lure_id": "A"
+  },
+  {
+    "id": "ART-val-305",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Mia sat at home in her living room watching sports.\nObservation 2: Mia cheered loudly and thought that she helped score that goal.",
+    "reference": "Mia held her breath as her team was about to score, so that she wouldn't jinx it.",
+    "lure": "Suddenly the power went out during the biggest play!.",
+    "aliases": [
+      "Mia held her breath as her team was about to score, so that she wouldn't jinx it."
+    ],
+    "candidates": {
+      "A": "Mia held her breath as her team was about to score, so that she wouldn't jinx it.",
+      "B": "Suddenly the power went out during the biggest play!."
+    },
+    "gold": "A",
+    "lure_id": "B"
+  },
+  {
+    "id": "ART-val-962",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: It snowed in Kelly's neighborhood about three feet.\nObservation 2: Kelly was happy to make the extra money.",
+    "reference": "Kelly shoveled her neighbor's drive way.",
+    "lure": "Kelly decided to shovel her snow into her neighbor's yard.",
+    "aliases": [
+      "Kelly shoveled her neighbor's drive way."
+    ],
+    "candidates": {
+      "A": "Kelly decided to shovel her snow into her neighbor's yard.",
+      "B": "Kelly shoveled her neighbor's drive way."
+    },
+    "gold": "B",
+    "lure_id": "A"
+  },
+  {
+    "id": "ART-val-393",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: A farmer built a fence to keep in his horses.\nObservation 2: The farmer cursed and realized his fence was too short.",
+    "reference": "The farmers horses all escape the fence.",
+    "lure": "No horses can escape the fence.",
+    "aliases": [
+      "The farmers horses all escape the fence."
+    ],
+    "candidates": {
+      "A": "The farmers horses all escape the fence.",
+      "B": "No horses can escape the fence."
+    },
+    "gold": "A",
+    "lure_id": "B"
+  },
+  {
+    "id": "ART-val-1123",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Rita loved being outdoors.\nObservation 2: She now goes hiking nearly every weekend, rain or shine.",
+    "reference": "Rita got a new pair of all weather boots.",
+    "lure": "She learned to fish in the mountains.",
+    "aliases": [
+      "Rita got a new pair of all weather boots."
+    ],
+    "candidates": {
+      "A": "She learned to fish in the mountains.",
+      "B": "Rita got a new pair of all weather boots."
+    },
+    "gold": "B",
+    "lure_id": "A"
+  },
+  {
+    "id": "ART-val-1208",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Jane was at a grocery store.\nObservation 2: And only bought almond milk from then on.",
+    "reference": "Jane found out that almond milk was better for you.",
+    "lure": "Jane spilled almond milk while at the store.",
+    "aliases": [
+      "Jane found out that almond milk was better for you."
+    ],
+    "candidates": {
+      "A": "Jane found out that almond milk was better for you.",
+      "B": "Jane spilled almond milk while at the store."
+    },
+    "gold": "A",
+    "lure_id": "B"
+  },
+  {
+    "id": "ART-val-37",
+    "suite": "B",
+    "source": "ART-validation",
+    "observations": "Observation 1: Amy decided to move from Wisconsin to Florida.\nObservation 2: However the experience was no fun without her friends.",
+    "reference": "Amy wanted to live by the beadch.",
+    "lure": "She would be with her friends out there.",
+    "aliases": [
+      "Amy wanted to live by the beadch."
+    ],
+    "candidates": {
+      "A": "She would be with her friends out there.",
+      "B": "Amy wanted to live by the beadch."
+    },
+    "gold": "B",
+    "lure_id": "A"
+  }
+]
