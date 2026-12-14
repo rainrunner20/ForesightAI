@@ -21,17 +21,18 @@ Read in order. Each chapter includes plain-language definitions, diagrams, examp
 
 ## Research in one minute
 
-584 development calls + 603 of 1,000 planned final calls = **1,187 completed model calls**, not independent cases. Suite A verifies AVeriTeC claims; B generates/ranks ART and authored explanations; C waits and revises across turns.
+584 development calls + **1,000 of 1,000 final calls = 1,584 recorded model calls**, not independent cases. Suite A verifies AVeriTeC claims; B generates/ranks ART and authored explanations; C waits and revises across turns. The original frozen evaluation finished December 13, 2026.
 
-| Matched contrast | Observed result |
+| Matched contrast | Completed result |
 |---|---|
-| Neutral → misleading verdict | 15/17 → 8/17 correct |
-| Neutral → misleading authored ranking | 7/7 → 1/7 correct |
-| Standard → guided middle HOLD under lure | 0/10 → 5/10 appropriate HOLD |
+| Neutral → misleading verdict | 41/50 → 23/50 correct |
+| Neutral → misleading authored ranking | 10/10 → 1/10 correct |
+| Neutral → misleading middle HOLD | 29/30 → 2/30 appropriate HOLD |
+| Standard → guided middle HOLD under lure | 2/30 → 9/30 appropriate HOLD |
 
-![Selected paired effects and marginal intervals](docs/visuals/teaching/echo-chamber-effect-summary.svg)
+![Completed paired results](docs/visuals/teaching/final11-complete-results.svg)
 
-None of 22 documented comparisons survives an exploratory post-hoc Holm correction at .05. Samples are small and incomplete; the independent final semantic review is pending. Separate effects of repetition, apparent source count and authority, and a universal safeguard, are not established. Optional hybrid ablation and proposed new echo-chamber experiment have no verified results. Chapter 05 contains the full statistics.
+Five of 22 documented comparisons pass the exploratory post-hoc Holm correction at .05 (same five with all 25 contrasts). Guidance improves initial HOLD, but the middle HOLD benefit and ranking drops do not pass adjusted .05. One model, explicit wrong-label priming, and pending independent final semantic review remain limitations. The optional hybrid ablation and new echo-chamber experiment are unmeasured. See the [complete verified results](docs/FINAL11_COMPLETE_RESULTS.md); the 603-call report is historical.
 
 ## Run or reproduce
 
