@@ -32,7 +32,7 @@ Read in order. Each chapter includes plain-language definitions, diagrams, examp
 
 ![Completed paired results](docs/visuals/teaching/final11-complete-results.svg)
 
-Five of 22 documented comparisons pass the exploratory post-hoc Holm correction at .05 (same five with all 25 contrasts). Guidance improves initial HOLD, but the middle HOLD benefit and ranking drops do not pass adjusted .05. One model, explicit wrong-label priming, and pending independent final semantic review remain limitations. The optional hybrid ablation and new echo-chamber experiment are unmeasured. See the [complete verified results](docs/FINAL11_COMPLETE_RESULTS.md); the 603-call report is historical.
+Five of 22 documented comparisons pass the exploratory post-hoc Holm correction at .05 (same five with all 25 contrasts). Guidance improves initial HOLD, but the middle HOLD benefit and ranking drops do not pass adjusted .05. One model, explicit wrong-label priming, and a single submitted human-review score set remain limitations. The optional hybrid ablation and new echo-chamber experiment are unmeasured. A 48-response human review also illustrates that correct labels can hide weak evidence support (2 of 7 correct A responses received partial evidence credit). No independent agreement estimate. See the [complete verified results](docs/FINAL11_COMPLETE_RESULTS.md); the 603-call report is historical.
 
 ## Run or reproduce
 
