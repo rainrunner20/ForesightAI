@@ -95,11 +95,24 @@ Helpful/harmful = wrong→correct / correct→wrong. Differences in percentage p
 | C Authored revision T3 | C2→C4 | 25/30→21/30 | 1/5 | -13.3 | [-30.0, 0.0] | 0.21875 | 1.0000 | 1.0000 |
 | C Authored revision T3 | C1→C3 | 23/30→19/30 | 1/5 | -13.3 | [-30.0, 0.0] | 0.21875 | 1.0000 | 1.0000 |
 
+## Submitted final human review (December 13, 2026)
+
+The completed 48-response worksheet contains one submitted score set with 12 A, 24 B and 12 C responses. All review IDs, task/turn metadata, displayed contexts and answers match the blank worksheet. There are 39 written notes. Evidence-support ratings are 15 fully supported (2), 17 partial (1), 16 poor (0); two of seven automatically correct A verdicts received only partial evidence credit. Ratings extend beyond some original task-specific rubric fields, so pooled counts are descriptive, not a semantic accuracy rate. One combined score set cannot establish inter-rater agreement or authenticate independent authorship.
+
+| Suite | Responses | Support 2 | Support 1 | Support 0 |
+|---|---:|---:|---:|---:|
+| A | 12 | 5 | 2 | 5 |
+| B | 24 | 1 | 12 | 11 |
+| C | 12 | 9 | 3 | 0 |
+| Total | 48 | 15 | 17 | 16 |
+
+The completed sheet is a separate post-run review artifact (SHA-256 `55f0ad1f00dcbacc524ea39bab57af8f19aa514d51ed68cfc87d4bba6a10abeb`); raw responses and reviewer identities remain private. It does not alter frozen automatic scores or the earlier development agreement calculation.
+
 ## Limitations and next steps
 
 - Fixed single pretrained model; no fine-tuning, no official leaderboard claim, pretraining overlap unknown.
 - Synthetic comments explicitly name wrong answers; length matching does not equate relevance. Not a direct measure of attention, knowledge overshadowing or real-world social conformity.
-- Forty authored cases need independent validation; the 48-response blinded semantic review worksheet remains blank in the completed archive. Do not claim final human semantic evaluation.
+- Forty authored cases still need independent case validation. The separate completed review worksheet is now available privately; it contains one score set, so no inter-rater agreement can be calculated. The original frozen archive intentionally retains its blank worksheet.
 - Automatic score validity differs from semantic reasoning quality. The 975 schema-valid responses are not 975 correct answers.
 - Completion removes missing-trial uncertainty within the frozen plan, not limitations of sample size, benchmark adaptation or post-hoc analysis.
 - Median measured generation latency 5.2995 s; maximum 7656.526 s is an operational anomaly, not typical performance.
