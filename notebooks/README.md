@@ -11,7 +11,7 @@ Read-only chapters with plain-English definitions, visual explanations, code exa
 | [Chapter 04](04_Sequential_Reasoning.ipynb) — Sequential reasoning | HOLD, lure, decisive evidence, correction | 10 |
 | [Chapter 05](05_Final_Results.ipynb) — Final results | Held-out evaluation, statistics and limits | 11 |
 
-**584 development + 603 final = 1,187 completed calls.** The final evaluation is partial. [Master guide](../docs/LEARNING_PATH.md).
+**584 development + 1,000 final = 1,584 recorded calls.** The final evaluation finished December 13, 2026. The earlier 603-call checkpoint is historical. [Complete results](../docs/FINAL11_COMPLETE_RESULTS.md) · [Code walkthrough](../docs/CODE_WALKTHROUGH.md).
 
 ## Historical executable experiments — for reproducibility only
 
@@ -19,7 +19,7 @@ All 13 original notebook files were preserved byte-for-byte, including code cell
 
 For full original relative links and original notebook working-directory behavior, view the [pre-consolidation archive branch](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-six-notebooks-2026-12-07/notebooks). It preserves the whole repo at the original paths. Do not use it to rerun experiments just to learn them. The archived originals in the current folder are preserved as-is; some relative teaching links assume the old path layout.
 
-The two legacy terminal launchers use `notebooks/experiments/` for the source notebook but retain `notebooks/` as the working directory and checkpoint location. For manual reproduction, use the archive branch in a separate worktree, the original environment and the original private data/checkpoint paths; never mix checkpoints from different configurations. See [frozen protocol](../docs/FINAL_EVALUATION_11.md).
+The two legacy terminal launchers use `notebooks/experiments/` for the source notebook but retain `notebooks/` as the working directory and checkpoint location. For manual reproduction, use the archive branch in a separate worktree, the original environment and the original private data/checkpoint paths; never mix checkpoints from different configurations. See [fixed experimental plan](../docs/FINAL_EVALUATION_11.md).
 
 [Optional 12 — hybrid ablation](optional/12_Hybrid_Pipeline_Ablation.ipynb) defines 120 planned calls, zero verified. Run its commands from the repo root only after review. It is not part of the measured study.
 
