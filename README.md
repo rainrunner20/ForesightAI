@@ -1,5 +1,9 @@
 # ForesightAI
 
+[Presentation PDF](docs/presentation/ForesightAI_Visual_Research_and_Presentation_Guide.pdf) · [Final results](docs/FINAL11_COMPLETE_RESULTS.md) · [Research notebooks](notebooks/) · [Recorded demo](demo_lab/)
+
+We tested whether Qwen3-4B would change its answer when the facts stayed the same but the comments changed. Across 50 claims, the model gave 41 correct verdicts with neutral comments and 23 with misleading comments.
+
 ## What changes a model’s response?
 
 A community center turns down a room reservation. Four people blame the account. Does that give Qwen enough evidence to decide what went wrong?
@@ -12,7 +16,7 @@ On the first turn, the model using standard instructions gave the correct answer
 
 Once we introduced the comments, that same model blamed the account. It went back to its original answer only after we supplied the schedule showing the overlap.
 
-[Read the presentation](docs/presentation/ForesightAI_Visual_Research_and_Presentation_Guide.pdf) · [Follow the booking case](docs/CLASSROOM_DEMO.md) · [Open the six notebooks](notebooks/) · [Browse the cases](datasets/)
+[Follow the booking case](docs/CLASSROOM_DEMO.md) · [Browse the cases](datasets/)
 
 ## How consistent was this across cases?
 
