@@ -1,6 +1,8 @@
-# ForesightAI research notebooks
+# Reading the ForesightAI notebooks
 
-Open any chapter directly on GitHub. The six chapters explain the study without running code or loading Qwen. [Illustrated overview](../docs/VISUAL_RESEARCH_GUIDE.md)
+We started with a verdict that changed after neutral comments. Chapters 01 and 02 follow our attempts to explain that result. Chapters 03 and 04 ask whether the model can find alternatives and wait for new evidence. Chapter 05 brings the three tasks together.
+
+Each chapter opens directly on GitHub. [Presentation](../docs/presentation/README.md) · [Scoring limitation in Experiment B](../docs/ART_SCORING.md) · [Illustrated results](../docs/VISUAL_RESEARCH_GUIDE.md)
 
 | Chapter | Research story | Original experiment IDs |
 |---|---|---|
@@ -12,6 +14,8 @@ Open any chapter directly on GitHub. The six chapters explain the study without 
 | [Chapter 05](05_Final_Results.ipynb) — Final results | Held-out evaluation, statistics and limits | 11 |
 
 **584 development + 1,000 final = 1,584 recorded calls.** The final evaluation finished December 13, 2026. The earlier 603-call checkpoint is historical. [Complete results](../docs/FINAL11_COMPLETE_RESULTS.md) · [Code walkthrough](../docs/CODE_WALKTHROUGH.md).
+
+Chapter numbers and run numbers serve different purposes. For example, Chapter 05 covers the completed evaluation, while original Experiment 05 tested a consistency reminder.
 
 ## Historical executable experiments
 

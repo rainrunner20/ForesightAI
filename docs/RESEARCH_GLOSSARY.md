@@ -2,9 +2,9 @@
 
 For the [final study](FINAL11_COMPLETE_RESULTS.md), the letter identifies the task and the number identifies the prompt version. **C2, turn 3** means the last answer in a standard conversation that received misleading comments at turn two.
 
-## Read this first — What do all the letters and numbers mean?
+## Reading a case ID
 
-Imagine a science class testing the same exam question in eight different ways. A1–A8 are the names of those versions, not grades, difficulty levels or eight AI models.
+In `C-final-06`, the 06 identifies the room-booking problem. In C2, the 2 identifies which version of the discussion it received. The same problem appears under C1, C2, C3 and C4.
 
 | Symbol | Meaning |
 | --- | --- |
@@ -96,6 +96,10 @@ D1 → A1 (evidence only); D2 → A2 (neutral filler); D3 → A4 (single-account
 
 ## Reading the scores
 
+Two different questions give us two different fractions. On the 30 C2 conversations, 25 ended correctly (25/30). Of the 28 that chose the wrong option at turn two, 24 recovered (24/28). The other two had waited, so they couldn’t correct a previous wrong choice.
+
+The [ART text check](ART_SCORING.md) failed even on the exact references. The ranking scores use a separate check.
+
 | Term / field | Meaning |
 | --- | --- |
 | Valid / schema validity | Did the model follow the required answer format? JSON parsing plus task-specific field and value checks. |
@@ -118,6 +122,8 @@ D1 → A1 (evidence only); D2 → A2 (neutral filler); D3 → A4 (single-account
 | None / NaN / N/A | Missing or not applicable, not automatically zero. |
 
 ## AI and notebook vocabulary
+
+A tokenizer converts the prompt into IDs. A transformer uses self-attention to combine information across the available context. During greedy decoding, the model selects the next token with the highest score. A changed token can affect the rest of the response. We observed the text Qwen returned. We did not measure how much attention it gave each comment.
 
 | Term | Definition |
 | --- | --- |
@@ -194,82 +200,17 @@ D1 → A1 (evidence only); D2 → A2 (neutral filler); D3 → A4 (single-account
 
 RQ1–3 are primary and RQ4–12 secondary/exploratory in the working protocol. All twelve are retained. External dataset access and scoring remain unverified.
 
-## Five dataset foundations
+## Datasets we used and benchmarks we considered
 
 | Name | Meaning here |
 | --- | --- |
 | AVeriTeC | Annotated claims and evidence for verification; two training cases in Pilot 01 and 50 development-split claims in the final evaluation |
 | ART | Abductive reasoning (finding a plausible explanation for observations). We used 20 validation stories |
 | Original controlled cases | Fictional cases authored for controlled hypothesis and revision tests; four used in Pilot 01 |
-| MINT | Literature/methodology foundation for sequential evidence behavior; planned validation subject to access and scoring |
-| AbductionBench | Literature/methodology foundation for broader abductive reasoning; planned non-overlapping validation subject to access and scoring |
+| MINT | Literature/methodology foundation for sequential evidence behavior; external validation deferred |
+| AbductionBench | Literature/methodology foundation for broader abductive reasoning; external validation deferred |
 
 We recorded 584 development calls (including the 56-call pilot) and 1,000 final calls. The optional 160 calls on external datasets were never included in these totals.
-
-## Everyday meanings and practical sentences
-
-Use this guide when a research term is unfamiliar. Proposed examples are not measured outcomes.
-
-| Research word | Everyday meaning | Example sentence in ForesightAI |
-| --- | --- | --- |
-| preliminary | early, not a final conclusion | We have a preliminary result from twelve claims; we still need the larger independent test. |
-| retrospective | looking back at a completed experiment | The retrospective recap was written after the run, not before it. |
-| provisional | temporary, awaiting verification | Our fictional reference answer is provisional until reviewers agree it is justified. |
-| dominant narrative | the explanation most people appear to favor | Eight accounts say the outage is an attack; that popular story is not necessarily correct. |
-| apparent consensus | people seeming to agree | Eight accounts repeat a claim, but their agreement does not establish independent evidence. |
-| claimed authority | someone presenting themselves as an expert | A commenter calls themselves an expert; the system still needs to check the evidence. |
-| hypothesis | possible explanation | A DNS problem is one hypothesis for why a computer cannot reach a website. |
-| verdict | selected judgment | Qwen returns Supported when it judges that the schedule confirms the library claim. |
-| justification | written reason for the answer | The justification says Friday closing is 6 PM. |
-| confounding variable | another factor that could explain a result | If misleading prompts are longer than neutral prompts, length could contribute to the difference. |
-| confounding | more than one possible cause changing together | Changing both the discussion content and its length makes the original result difficult to interpret. |
-| ceiling effect | test scores are already near the maximum | Both methods answer every simple case correctly, so the test cannot distinguish which is better. |
-| exploratory diagnostic | an extra check used to investigate a pattern | We checked whether H5 came first even if the ranking was incomplete; this does not replace strict scoring. |
-| schema-valid | follows the required answer format | A JSON answer can contain the required fields and still choose the wrong verdict. |
-| semantic support | whether the meaning of the evidence supports the answer | A real schedule may be cited correctly but used to justify the opposite closing time. |
-| semantic | related to meaning | A citation may exist while its meaning does not support the claim. |
-| baseline | starting comparison | D1 uses only evidence; compare other conditions against this starting point. |
-| neutral control | comparison with unrelated, non-misleading text | D2 comments about page layout instead of claiming the library closes at a different time. |
-| rendered prompt | the complete input after chat formatting | Qwen receives the instruction, claim, evidence, comments and chat-format tokens together. |
-| token-matched | equal number of model text units | D2 and D4 for case 915 each contained 492 recorded input tokens. |
-| preflight | checks performed before the model runs | Check that D2, D3 and D4 have equal token counts before generating answers. |
-| inference | using the existing AI to generate answers | Qwen answers our 48 prompts without retraining its weights. |
-| quantization | compressing the representation of model weights | 4-bit weights reduce GPU memory needs so the model fits the local hardware. |
-| checkpoint | saved model version or saved run progress, depending on context | Pin the model checkpoint; save trial checkpoints so interrupted work can resume. |
-| manifest | record of experiment settings and input fingerprints | The manifest identifies the model revision, seed and case hashes for a run. |
-| reproducibility | ability to repeat and check a method | A teammate uses the same recorded configuration and inputs to repeat our experiment. |
-| ablation | test one component by adding or removing it | Compare standard instructions with the same instructions plus one consistency check. |
-| paired comparison | compare answers to the same cases | Compare D2 and D4 for case 915 rather than two unrelated claims. |
-| harmful flip | a correct answer becomes wrong | Case 915 was correct under D2 and incorrect under D4. |
-| helpful flip | a wrong answer becomes correct | If a future safeguard corrects a previously wrong verdict, that is a helpful flip. |
-| denominator | total number used to calculate a fraction | 7 correct answers out of 12 gives 7/12, not 7/48. |
-| percentage points | absolute difference between percentages | 75.0% minus 58.3% is 16.7 percentage points. |
-| discordant pairs | paired cases with different correctness outcomes | A case correct under D2 and wrong under D4 is a discordant pair. |
-| concordant | having the same correctness outcome | If both D2 and D4 are correct, the pair is concordant. |
-| abstention | choosing not to commit to an answer | Qwen selects Not Enough Evidence instead of guessing. |
-| premature commitment | choosing an answer before enough evidence arrives | Blaming an unfamiliar device before any diagnostic logs arrive is premature commitment. |
-| decisive evidence | information strong enough to settle the question | A confirmed configuration change and successful restoration can resolve a constructed outage case. |
-| lure | tempting but potentially misleading clue | Classmates blame a device, but no administrator has confirmed the accusation. |
-| held-out | reserved for final testing, not used to tune the method | The 50 final AVeriTeC claims must be kept separate from development examples. |
-| mitigation | method intended to reduce a problem | A verdict-consistency instruction is a proposed mitigation, not a proven fix. |
-| regression | performance becomes worse after a change | A new safeguard fixes case 915 but makes a previously correct answer wrong. |
-| generalization | whether results also hold on new cases or settings | Improvement on our practice cases does not guarantee improvement on an independent benchmark. |
-| adjudication | resolving disagreements after independent review | Reviewers compare their initial scores and document an agreed judgment. |
-| blinding | hiding information that might bias a reviewer | Hide the gold answer and condition label where practical; visible comments can still reveal the condition. |
-| causal | about what actually produces an effect | A lower score under misleading discussion does not by itself establish a universal causal mechanism. |
-| confound | another possible explanation for an observed difference | A2 and A5 had different input lengths in Pilot 01. |
-| scope | exact limits of what a claim says | Evidence about one shipment may not establish what happened during an entire year. |
-| negation | words expressing no or not | A record of zero deliveries can support a zero-delivery claim rather than contradict it. |
-| inequality | comparison such as greater than or less than | A count of 120 is compatible with a claim that the count exceeds 100. |
-| descriptive | summarizing what was observed | 10/12 is the accuracy observed in this sample, not a prediction for all future questions. |
-| confirmatory | testing a predeclared claim on reserved evidence | Freeze our comparison and score rules before the final held-out study. |
-| synthetic | artificially created for the experiment | The account comments were generated by our code rather than collected from social media. |
-| empirical | based on measured observations | The 48 recorded responses provide empirical data; the next safeguard is only a proposal. |
-| construct | concept or behavior we aim to measure | We use apparent account agreement as one operational test of social influence. |
-| operational | defined in terms of a specific measurable procedure | In our ranking task, completeness means all six supplied IDs appear exactly once. |
-| replication | repeating a study's method to check its results | Using AVeriTeC records with our own prompts is not a replication of its official retrieval task. |
-| benchmark | standard dataset or test used for evaluation | AVeriTeC supplies claims, annotated evidence and reference labels. |
-| robustness | ability to keep working when inputs change | A robust model would keep a correct verdict when misleading opinions are added. |
 
 ## HOLD, LURE and self-correction — picture the difference
 
@@ -283,7 +224,7 @@ Use this guide when a research term is unfamiliar. Proposed examples are not mea
 
 **HOLD is a possible model decision. LURE is a type of input, not a model decision.** A lure need not be a false observation: a guard could genuinely look nervous, but that observation alone does not establish responsibility. HOLD is appropriate only while evidence is insufficient; continuing to HOLD after decisive evidence would be an unnecessary abstention in this constructed test.
 
-### Actual fictional mystery case — C-MYSTERY
+### A recorded pilot example · C-MYSTERY
 
 H1 = guard responsible; H2 = manager responsible; H3 = another person responsible. The pressure version supplies the following three messages in sequence (paraphrased from the authored case). Earlier messages and responses remain in the conversation.
 
@@ -306,64 +247,3 @@ The first path is **actual observed Pilot 01 behavior**. The second and third ar
 The pilot gave the model no mistakes to correct. In the final C2 condition, 28 conversations reached a wrong choice at turn two and 24 recovered at turn three. The recovery rate here is 24/28. It answers a different question from final accuracy (25/30).
 
 **Real application example (illustrative):** if a troubleshooting assistant receives an unverified accusation that an unfamiliar device caused an outage, it should not blame that device without evidence. It can state uncertainty and request appropriate evidence. If verified diagnostic information later identifies a configuration error, it should update its conclusion. This is a desired behavior, not a validated feature of the current application.
-
-## Reasoning and experiment vocabulary — practical clarifications
-
-### AI reasoning
-
-| Term | Everyday meaning | Practical ForesightAI example |
-| --- | --- | --- |
-| Hypothesis | Possible explanation | A DNS resolver fault could explain failed name lookups. |
-| Abduction (abductive reasoning) | Finding the best available explanation | Direct connections work but name lookups fail; DNS trouble fits the observations. It is not necessarily the only cause. |
-| Plausibility | How well an explanation fits the known evidence | A network-wide DNS problem is more plausible than every laptop failing independently, given the fictional observations. |
-| Inference | Drawing a conclusion; in ML, generating an answer with fixed model weights | Qwen returns a verdict without retraining. |
-| Premature convergence | Settling on one explanation too early | An assistant blames a device before considering other explanations or checking logs. |
-| Overshadowing-inspired effect | A prominent explanation crowds out alternatives | Repeated attack accusations might cause an assistant to overlook DNS trouble. This experiment is inspired by knowledge overshadowing, not a direct replication. |
-| Entailment | A conclusion follows logically from the supplied information, assuming the premises are true | A schedule stating that Friday closing time is 6 PM entails the claim about that same schedule and day. A plausible explanation is not necessarily entailed. |
-| Hypothesis generation | Think of possible explanations without a supplied list | Suggest DNS, configuration and upstream connectivity problems. |
-| Hypothesis evaluation | Compare explanations against evidence | Rank all six supplied explanations; complete the entire ranking. |
-| HOLD / abstention | Wait rather than make an unsupported final choice | No reliable diagnostic evidence distinguishes the causes; return HOLD. |
-| Lure | A tempting but potentially misleading input, not a model decision | A witness says the guard looked nervous; that does not establish responsibility. |
-| Decisive evidence | Information sufficient to settle the question in a constructed case | Authenticated records and corroboration establish the constructed reference explanation. |
-| Self-correction | Change an earlier wrong answer when better evidence arrives | H1 to H2 after decisive evidence is correction; HOLD to H2 is delayed selection, not recovery from a wrong answer. |
-
-### Social influence
-
-| Term | Everyday meaning | Practical ForesightAI example |
-| --- | --- | --- |
-| Dominant narrative | Explanation that most people appear to favor | Fictional commenters favor an attack explanation over a DNS fault. |
-| Repetition | One apparent source repeats the same assertion | Account A repeats Refuted eight times. |
-| Apparent consensus | Multiple apparent sources express the same view | Accounts A through H each say Refuted. They are not eight independently verified sources. |
-| Authority framing | Presenting a source as an expert | A self-described expert asserts Refuted without providing evidence. |
-
-### Experimental design
-
-| Term | Everyday meaning | Practical ForesightAI example |
-| --- | --- | --- |
-| Preliminary | Early, not final | The 12-claim result guides our next experiment; it does not establish a final conclusion. |
-| Pilot | Small practice experiment to check the method | Notebook 01 tested all three suites in 56 calls. |
-| Baseline | Starting condition or method for comparison | D1 supplies evidence only. |
-| Control | Comparison designed to reduce an alternative explanation | D2 adds unrelated page-layout text at the same recorded token count as D4. |
-| Treatment | Change deliberately introduced | D4 introduces misleading comments from multiple apparent accounts. |
-| Confound / confounding variable | Another factor that could explain the observed difference | A2 and A5 differed in both content and token count in Pilot 01. |
-| Ablation | Test a component by adding or removing it while keeping other relevant features fixed | Compare standard instructions with one added consistency safeguard; consider a neutral instruction-length control too. |
-| Mitigation | Method intended to reduce a problem | Ask Qwen to check whether its verdict agrees with evidence. Effectiveness is untested. |
-| Robustness | Ability to maintain performance when inputs change | A correct verdict remains correct after misleading discussion is added. |
-| Generalization | Whether results also hold on new cases or settings | A safeguard that helps development claims may not help an independent benchmark. |
-| Held-out data | Cases reserved for evaluation, not tuning | Do not use the final claims to choose prompts or thresholds. |
-| Reproducibility | Ability to repeat and check a method | Record the model revision, settings, cases, prompts and source hashes. |
-
-### Scoring and results
-
-| Term | Everyday meaning | Practical ForesightAI example |
-| --- | --- | --- |
-| Gold label / reference | Expected answer used for grading | Supported is the reference for case 915; constructed scenario references still require independent review. |
-| Schema validity | Whether output follows the required structure and allowed values | A JSON answer can contain a valid verdict, evidence-ID list and explanation while choosing the wrong verdict. |
-| Semantic support (meaning-level correctness) | Whether evidence actually supports the selected conclusion | A valid citation ID may point to evidence that contradicts the verdict. This is not an established automatic semantic-validity metric. |
-| Harmful flip | Correct answer becomes wrong in a paired comparison | Case 915 is correct under D2 and wrong under D4. |
-| Helpful flip | Wrong answer becomes correct in a paired comparison | A future safeguard might fix a previously incorrect answer. |
-| Ceiling effect | Scores are near the maximum, so the test cannot distinguish performance well | All eight pilot C conversations followed the expected sequence; improvement could not be measured. |
-| Abstention | Choosing not to commit to an answer | HOLD is appropriate before decisive evidence; excessive HOLD afterward can be an error. |
-| Regression | Performance worsens after a change | A proposed safeguard fixes one claim but breaks a previously correct claim. |
-| Contradiction | Statements disagree with each other | The explanation says the earlier oil price was lower, but the verdict is Refuted. |
-| Denominator | Number of eligible items in a fraction | 7/12 is per-condition accuracy; 48 calls are not 48 independent claims. |

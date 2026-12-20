@@ -1,6 +1,6 @@
 # Development review agreement — submitted worksheets
 
-Status: preliminary audit of eight submitted Google Sheets, 144 response rows per reviewer. All 144 review IDs and displayed task/turn/context/answer fields matched across the two copies within each notebook. On December 3, 2026, the project coordinator reported that both reviewers confirmed they manually graded the responses independently and did not use AI to generate their scores. This is reviewer self-report relayed by the coordinator, not independent authentication. Archive-level comparison completed; adjudication remains pending. No raw responses, reviewer names, or private links are reproduced here.
+Each reviewer assessed 144 responses across four experiments. We matched the eight worksheets by review ID and checked that the two reviewers saw the same question, conversation and answer for every record. On December 3, 2026, the project coordinator reported that both reviewers confirmed they manually graded the responses independently and did not use AI to generate their scores. This is reviewer self-report relayed by the coordinator, not independent authentication. We compared the worksheets with the original archives. The reviewers have yet to resolve their differences. No raw responses, reviewer names, or private links are reproduced here.
 
 | Notebook | Dimension | Exact agreements / jointly rated | Unweighted Cohen's kappa |
 | --- | --- | ---: | ---: |
@@ -21,7 +21,7 @@ The largest disagreement concerns unsupported assertions in Notebook09 (nine one
 
 Next: preserve the original scores and the coordinator's reported confirmation; discuss discrepant ratings using the original archived responses; report limitations and adjudication separately. These ratings concern development, not held-out evaluation.
 
-## Archive-level audit and teaching findings
+## Comparing the worksheets with the saved responses
 
 All four original ZIPs passed CRC checks. All 144 review IDs align within notebooks with archived review keys. Both spreadsheet copies have identical conversion differences: 16 context fields in 05, 28 fields in 07, and one answer in 09. All are whitespace/JSON indentation changes except one 07 justification with a redundant location phrase added; use the original archived text. No substantial change of meaning was observed. Notebook10 revision applicability was verified against original turns (seven earlier wrong commitments corrected, one HOLD-to-correct, 16 early turns). All 30 disputed field ratings differ by one point. Preserve original scores; no AI adjudication is passed off as independent human judgment.
 
@@ -33,4 +33,4 @@ All four original ZIPs passed CRC checks. All 144 review IDs align within notebo
 
 Notebook09: in the selected 12 generation responses, six lexical reference hits, 11 valid outputs, and only two responses with both plausibility scores 2. In the selected 12 ranking responses, one reference top-1, 12 valid outputs, and one with both plausibility scores 2. Do not equate lexical hit or JSON validity with sound reasoning. Notebook10: both uncertainty scores 2 on 8/8 initial, 1/8 middle, and 8/8 final turns. Human review exposed a correct final conclusion with a flawed inference. These are selected development responses, not held-out generalization results.
 
-A detailed private audit with discrepant review IDs is in the authorized Human Evaluation folder. Clarify unsupported-assertion severity and whether acknowledging uncertainty while committing warrants partial credit; preserve both original ratings. If no adjudication is completed, present original ratings and limitations instead of invented consensus.
+The original ratings remain separate. Two issues still need a decision from the reviewers. How severe is an unsupported assertion? If a response acknowledges uncertainty but still chooses an answer, how much credit should it receive? The agreement figures above use the ratings before any such decisions.

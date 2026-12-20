@@ -6,7 +6,7 @@ If `AutoModelForCausalLM.from_pretrained` fails inside `safe_open` with "The pag
 2. Check available disk space and Task Manager > Performance > Memory > Committed (used / limit).
 3. Win+R > SystemPropertiesAdvanced > Performance Settings > Advanced > Virtual memory Change. Prefer automatically managed paging files with adequate disk space. Apply and reboot if needed.
 4. If system-managed paging is already enabled and the error persists, diagnose actual RAM, commit limit, page file allocation and disk space before setting a custom size.
-5. Open only the current notebook with the original ForesightAI kernel. Run All. Do not change model revision, quantization or decoding to bypass the problem.
+5. Retry the operation that failed using the original environment. Changing the model revision, quantization or decoding would make the new run difficult to compare. The [six reading chapters](../notebooks/) can be opened without loading the model.
 
 Read-only PowerShell diagnostics:
 

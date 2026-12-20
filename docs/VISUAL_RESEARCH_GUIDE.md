@@ -1,6 +1,6 @@
 # ForesightAI in seven figures
 
-[PDF edition](presentation/) · [Data](../datasets/) · [Full results](FINAL11_COMPLETE_RESULTS.md)
+[13-page presentation](presentation/) · [Data](../datasets/) · [Full results](FINAL11_COMPLETE_RESULTS.md)
 
 ## One booking, two responses
 
@@ -22,13 +22,13 @@ A2 and A5 have the same length in model tokens. The text differs in meaning. [Tr
 
 ## B · Choosing an explanation
 
-Ranking gives the model choices. Generation asks it to suggest explanations on its own. Finding a reference phrase in generated text is only a rough check.
+Ranking gives the model choices. Generation asks it to suggest explanations on its own. The chart shows ranking only. We found a [problem with the separate generation scorer](ART_SCORING.md).
 
 ![B · Choosing an explanation](visuals/ranking-counts.svg)
 
 ## C · Waiting for evidence
 
-At the second turn, neutral comments and misleading comments add the same amount of new factual evidence. Neither adds any.
+On turn two the model received four opinions. The available facts were still the same.
 
 ![C · Waiting for evidence](visuals/hold-counts.svg)
 

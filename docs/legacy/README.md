@@ -1,12 +1,13 @@
-# Earlier prototype — reference only
+# Earlier prototype
 
-These documents describe working ideas and tools from the earlier ForesightAI design, not verified results from the active notebook experiments. They are retained for reference rather than deleted.
+The Python utilities in [foresight_ai](../../foresight_ai/README.md) predate the final experiments. These documents explain how the earlier tools handled evidence, input length and stance.
 
 | Document | Purpose |
 | --- | --- |
 | [Evidence audit](EVIDENCE_AUDIT.md) | Earlier source-aware manual grading |
 | [Token controls](TOKEN_CONTROLS.md) | Earlier runner's prompt-length control |
 | [Stance classification](STANCE_CLASSIFICATION.md) | Supporting RumourEval classifier |
-| [Dashboard deployment](DEPLOY.md) | Hosting the earlier static console |
 
-Earlier utilities and historical notes are available in [foresight_ai](../../foresight_ai/README.md), [retired website notes](retired-website.md), and [retired simulation notes](retired-simulation.md). The original project material also remains on the [archive branch](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-pilot-cleanup-2026-12-01). None of these prototype components is a requirement for reading the current notebooks. Do not treat synthetic demo numbers as measured Qwen results.
+The [original dashboard](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-studio-polish-2026-12-05/web) used simulated results. The [NetLogo simulation](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-studio-polish-2026-12-05/simulations) modeled interactions between agents. Neither contributed to the [final Qwen measurements](../FINAL11_COMPLETE_RESULTS.md).
+
+For the current interface, see [Studio and Journey](../../demo_lab/README.md). The [Pages workflow](../../.github/workflows/deploy-pages.yml) publishes the standalone replay only.

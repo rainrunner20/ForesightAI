@@ -3,6 +3,8 @@
 > The run resumed and finished on December 13. These 603 calls are included in the [completed evaluation](FINAL11_COMPLETE_RESULTS.md). The notes below describe December 3 only.
 
 
+The [later ART scoring check](ART_SCORING.md) applies to the same generation rule used at this checkpoint.
+
 ## Status at the checkpoint and provenance
 December 3, 2026: coordinator reported a PC interruption while away and elected to stop at the saved checkpoint rather than complete the remaining 397 calls. No claim of a completed final experiment. The private ZIP has SHA-256 `cda0cf4660a569a23d73900daab68f18b0b2d9dae111021bf4fd6bc872366fe2`; frozen plan SHA-256 `aa09da0c560ef7c4450bc5a9f0d4eaaff185cdf46a4cf5ce4d239678040bce2f`; run ID `b9dadbd23bcfecda`. ZIP CRC passed. All 603 IDs are unique, match the frozen plan and exactly follow the first 603 calls in the preplanned shuffled block sequence. Prompt hashes and actual C conversation histories match; automatic scores independently recomputed from raw responses matched every saved score. This checks internal consistency, not independent authentication or semantic correctness. Original archive remains private and resumable.
 

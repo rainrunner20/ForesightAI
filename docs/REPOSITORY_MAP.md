@@ -13,12 +13,26 @@
 | `research/` | Frozen research modules and case bank |
 | `docs/` | Results, protocol, illustrated examples and setup guides |
 | `tests/` | Unit tests for both current and retained research tools |
-| `tools/` | Existing private Drive research sync |
+| `tools/` | Private research sync and the public ART scoring check |
 | `foresight_ai/` | Earlier tested Python utilities retained for compatibility |
-| `docs/legacy/` | Retired prototype notes, including [website](legacy/retired-website.md) and [simulation](legacy/retired-simulation.md) |
+| `docs/legacy/` | [Methods from the earlier prototype](legacy/README.md) |
 
-## Archive
+## Earlier versions
 
-The earlier standalone dashboard, NetLogo source and old scenario CSV are preserved at [archive/pre-studio-polish-2026-12-05](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-studio-polish-2026-12-05). Removed from main: `web/app.js`, `web/styles.css`, `web/index.html`, `web/visual-lab.html`, `web/assets/icon.svg`, `simulations/echo_chamber.nls`, `notebooks/foresight_v2_cases.csv`. The old local demo HTML remains intentionally because the existing server serves it at /legacy. Older docs with redirect notices remain to preserve links. Original Git history is intact; no force push.
+The [earlier dashboard and simulation](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-studio-polish-2026-12-05) remain in Git history. The local server still serves the older demo at `/legacy`. For the current study, start with the [completed comparisons](FINAL11_COMPLETE_RESULTS.md) and [what can be verified publicly](#public-and-private-files).
 
-Private outputs, checkpoints, model adapters, environment and PDFs are ignored by Git; no deletion or migration. The frozen modules, training module and inference server remain byte-identical so existing resume checks are not invalidated. UI animations represent actual request states and observed outputs, not hidden reasoning. See [what can be verified](TEAM_HANDOFF.md).
+
+## Public and private files
+
+
+| Available here | What it lets you check |
+|---|---|
+| [110 cases](../datasets/) | Inspect the facts, alternatives and answer keys. Compare file hashes with the dataset index. |
+| [Final runner](../research/final_evaluation.py) | Trace prompt construction, saved progress and automatic scoring. |
+| [Published counts](FINAL11_COMPLETE_RESULTS.md) | Recalculate rates and paired changes from the tables. |
+| [ART reference check](ART_SCORING.md) | See why the recorded text search missed the reference itself. |
+| [Software tests](../tests/) | Check how the implementation handles controlled inputs. |
+
+The private archive contains raw responses and the original run records. Recomputing every score from the original text requires that archive. The [partial audit](../research/final11_partial_analysis.py) accepts only the original 603-response ZIP. It will reject the completed ZIP.
+
+The archived notebooks describe the conditions at the time they were written. In particular, executable notebook 11 stops at the checkpoint. [Chapter 05](../notebooks/05_Final_Results.ipynb) covers the completed run.

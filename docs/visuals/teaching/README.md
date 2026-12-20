@@ -1,6 +1,6 @@
-# White-background teaching diagrams
+# Diagrams from the pilot and development runs
 
-These original diagrams are embedded in the numbered notebooks. All diagrams identify whether they show measured development data, an experimental design or an invented example. They do not show hidden model reasoning. [Completed results in seven figures](../../VISUAL_RESEARCH_GUIDE.md). The numbers below refer to the original experiments.
+The numbers below refer to the original experiments. The labels distinguish worked examples from recorded outcomes. [Current figures](../../VISUAL_RESEARCH_GUIDE.md) · [Presentation](../../presentation/README.md)
 
 - [Notebook 01: from record to score](from-record-to-score.svg)
 - [Notebook 01: three suite map](three-suite-map.svg)

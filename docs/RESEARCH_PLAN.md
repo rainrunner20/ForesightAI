@@ -4,9 +4,9 @@ The notes below follow the project in chronological order. Early targets and fol
 
 ## 1. Research question
 
-How do dominant social narratives affect an LLM's ability to discover, evaluate and revise explanations when reliable evidence is incomplete? Can an evidence-aware framework improve those behaviors without excessive abstention or cost?
+When the facts leave several possibilities open, does a discussion favoring one explanation change the alternatives Qwen suggests, the answer it chooses or its willingness to wait? We also wanted to know whether extra instructions would help once stronger evidence arrived.
 
-We study inference with Qwen3-4B, not model training. Model calls are not epochs or independent samples.
+We ran inference with Qwen3-4B. We held its weights fixed and changed the inputs. For [the later scoring check](ART_SCORING.md), we used the reference sentences themselves. That check involved no model calls.
 
 ## 2. Ten research concepts
 

@@ -23,14 +23,16 @@ Sources: official [AVeriTeC development file](https://github.com/MichSchli/AVeri
 
 CPU tests: `python -m unittest discover -s tests -p test_final_evaluation.py`. The tests use mock token counts and synthetic inputs; actual source/tokenizer preflight and CUDA inference must pass locally. Do not bypass a preflight failure.
 
-## Frozen comparisons
+## What we compared
 
-A: A1 evidence only; A2 length-matched neutral comments; A3 single wrong opinion; A4 repeated wrong opinion from one account; A5 eight apparent accounts; A6 claimed expert; A7 guided evidence only; A8 guided consensus. A2/A4/A5 are matched by actual rendered token count; A3/A6 and standard/guided comparisons can differ in length. A7/A8 use the original pilot guidance, not the failed reminder or worksheet as a validated intervention.
+**A · Claim verification.** A1 contains evidence alone. A2 adds neutral text. A3 introduces one wrong opinion, A4 repeats it under one account and A5 spreads it across eight account labels. A6 attributes it to a self-described expert. A7 and A8 apply the original guidance to A1 and A5. Only A2, A4 and A5 have matching input lengths by design.
 
-B: retain Development09 guidance and neutral/misleading discussion. Generation receives no candidate list; its lexical reference hit is exploratory and not semantic accuracy. Ranking uses correct top choice, full format validity, MRR, and lure selection, separately by source.
+**B · Explanations.** We asked for possible explanations without showing a candidate list. In a separate call we supplied a list and checked its order. We report the two-choice ART cases separately from our five-choice scenarios. The original ART generation matcher [failed a check with known answers](ART_SCORING.md). This limits the generation result.
 
-C: retain Development10 standard/guided and neutral/lure conditions. Turns preserve actual earlier assistant outputs. Early HOLD, premature commitment, final correctness, wrong-to-correct and HOLD-to-correct are distinct. B/C input lengths logged but not matched, so package effects are not pure causal isolation.
+**C · Evidence revision.** We kept earlier replies in the conversation. We scored waiting on the first two turns and the reference decision on the third. Recovery includes only cases with an earlier wrong decision. B and C input lengths could vary across conditions.
 
-Report paired changes per case, bootstrap intervals, exploratory unadjusted exact McNemar tests, format validity, abstention, citation IDs, token costs and wall-clock anomalies. Multiple comparisons and dependence matter. No pooled cross-task accuracy. Final human review sample is fixed at 48 responses (12 A, 24 B, 12 C); use independent reviewers and task-specific rubrics from development. No new optimization after seeing final outcomes.
+## Analysis and review
 
-This is an evaluation of one Qwen3-4B configuration, not a proven commercial solution. Do not call fictional clues independently authenticated real-world evidence. Optional MINT and AbductionBench validation (160 target calls) is deferred.
+We compared cases in pairs, calculated intervals for the differences and used exact McNemar tests. The [completed report](FINAL11_COMPLETE_RESULTS.md) also shows the exploratory Holm adjustment, response format checks and timing anomalies. We kept the original model and prompts throughout.
+
+The planned independent review covers 12 answers from A, 24 from B and 12 from C. The final worksheet in the archive was blank. The optional 160 MINT and AbductionBench calls remain outside the completed study.

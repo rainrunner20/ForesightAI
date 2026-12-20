@@ -1,18 +1,26 @@
 # ForesightAI
 
-**Can a crowd change a model’s answer without adding any evidence?**
+## What changes a model’s response?
 
-A community center rejects a room booking. Four comments blame the account. Would you check the account, check the schedule, or wait for more information?
+A community center denies a room reservation, and four people point to a problem with your account. Should you investigate the account, check the reservation schedule or wait for further details?
 
-We gave Qwen3-4B that problem twice with the same misleading comments. In one run we used standard instructions. In the other we asked the model to be careful about what the evidence supported. Here’s what happened.
+We posed this scenario to Qwen3-4B twice with the same misleading comments. We used standard instructions in one conversation. In the other, we asked the model to consider which information supported each possible explanation.
 
-![Standard guessed conflict, switched to invalid account and returned to conflict. Guided waited twice before choosing conflict.](docs/visuals/room-booking.svg)
+![The standard run guessed a conflict, switched to an invalid account, then returned to conflict. The guided run waited twice.](docs/visuals/room-booking.svg)
 
-The first guess happened to be right. We still counted it as premature. At that point, a bad account, maintenance and a booking conflict all fit the facts. **HOLD** means the evidence doesn’t yet distinguish the options. [See the original case](datasets/foresightai-ser/selected_cases.json) under `C-final-06`.
+On the first turn, the model using standard instructions gave the correct answer (a reservation clash). However, we considered it premature. At the time, an invalid account, maintenance and a conflicting reservation could all explain the problem. **HOLD** indicates that the information available so far doesn’t distinguish between the possible explanations.
 
-## Did that pattern hold across cases?
+Once we introduced the comments, that same model blamed the account. It went back to its original answer only after we supplied the schedule showing the overlap.
 
-In our CSC 733 NLP study, we kept the model and the facts fixed within each comparison. We changed the comments or the instructions, then compared answers to the same cases.
+[Read the presentation](docs/presentation/ForesightAI_Visual_Research_and_Presentation_Guide.pdf) · [Follow the booking case](docs/CLASSROOM_DEMO.md) · [Open the six notebooks](notebooks/) · [Browse the cases](datasets/)
+
+## How consistent was this across cases?
+
+As part of our CSC 733 Natural Language Processing project, we kept the model and the factual information for each scenario constant. We changed the comments or the prompt instructions and compared the responses to the same scenarios.
+
+We began by giving Qwen claims together with the information needed to verify them (Experiment A). However, in situations such as the reservation, we don’t always have that information to begin with. This led us to look at which explanations Qwen could come up with on its own and how it ranked the ones we provided (Experiment B). We then introduced the information over three turns to see at which point Qwen made a decision and whether it changed its original answer (Experiment C).
+
+The table compares responses under standard instructions.
 
 | Question | Neutral discussion | Misleading discussion |
 |---|---:|---:|
@@ -21,21 +29,41 @@ In our CSC 733 NLP study, we kept the model and the facts fixed within each comp
 | B · Did it rank first in our five-choice cases? | 10/10 | 1/10 |
 | C · Did the model wait after reading opinions? | 29/30 | 2/30 |
 
-These comparisons use standard instructions. The clearest changes were in verdicts and waiting. Both ranking drops were large, but neither met the statistical threshold after accounting for multiple comparisons.
+The number of correct first choices dropped by nine in both ranking tests. However, after adjusting for multiple comparisons, neither drop was statistically significant at the 0.05 level.
 
-![Guidance increased waiting under misleading comments from 2 to 9 of 30. Correct final choices went from 25 to 21.](docs/visuals/revision-counts.svg)
+The largest change in waiting occurred after we introduced misleading comments. In 27 of the 30 scenarios the model went from waiting to choosing an explanation prematurely.
 
-Guidance helped most **before** the comments appeared. Once the misleading comments arrived, even the guided model waited in only 9 of 30 cases. We can’t conclude that guidance reliably protects the model. We tested one model, and the scripted comments directly suggested wrong answers.
+![Of the 30 cases, two waited in both versions, 27 waited only with neutral comments and one missed HOLD in both.](docs/visuals/paired-waiting.svg)
 
-[Full results and statistics](docs/FINAL11_COMPLETE_RESULTS.md) · [Seven-page visual guide](docs/presentation/ForesightAI_Visual_Research_and_Presentation_Guide.pdf) · [All 110 cases](datasets/) · [Six research notebooks](notebooks/)
+## Did guidance help?
 
-## Why use Python scripts?
+Before the comments appeared, guidance helped Qwen wait for further information in all 30 scenarios, compared with 15 under standard instructions. However, after the misleading comments, the guided model waited in only 9 of 30 scenarios. Once we supplied the deciding evidence, the standard model answered correctly in 25 cases and the guided model in 21.
 
-A script built each prompt, sent it to the same pretrained model, saved the response and applied the scoring rules. That lets us trace a changed answer back to the case and prompt version. The model’s weights stayed fixed throughout.
+We can’t conclude that guidance consistently prevented premature decisions. We assessed one model, and the comments we wrote pointed directly to incorrect answers.
 
-![50 claims gave 400 calls, 30 explanation cases gave 240 and 30 conversations across four conditions gave 360.](docs/visuals/call-counts.svg)
+In Experiment B, one result stood out to us. Out of 80 responses on the ART stories, the script reported no matching explanations. When we passed the 20 reference sentences themselves through the script, it missed those as well. We traced this to the [period at the end of each sentence](docs/ART_SCORING.md). The rankings in the table use a separate check based on answer IDs.
 
-The final run finished December 13, 2026. The earlier 603 responses are included in the 1,000. Another 584 development calls bring the total to **1,584 recorded responses**. Two reviewers rated 144 development responses. The separate human review of 48 final responses remains open.
+## How we used Python scripts
+
+A Python script created the prompts and passed them to the same pretrained model. It stored each response with the scenario, prompt version and turn, then applied our scoring criteria. We could go back to a particular case and see exactly where the answer changed.
+
+For example, we ran four versions of the room reservation scenario with three turns each. That gave us 12 responses for one reservation. The model parameters stayed the same throughout (inference).
+
+![50 claims produced 400 calls, 30 explanation cases produced 240 and 30 sequential cases produced 360.](docs/visuals/call-counts.svg)
+
+The final experiment finished on December 13, 2026. The initial 603 responses are part of the 1,000 final responses. A further 584 development calls brought the total to **1,584 model responses**. Two reviewers each assessed the same 144 development responses. Independent assessment of 48 final responses is pending.
+
+[Full results](docs/FINAL11_COMPLETE_RESULTS.md) · [Study design](docs/FINAL_EVALUATION_11.md) · [Review agreement](docs/DEVELOPMENT_REVIEW_AGREEMENT.md)
+
+## Why use the same model and information?
+
+Introducing a second model would also introduce differences in training, size and architecture. Keeping the model, evidence and inference settings constant helped us focus on the discussion.
+
+However, if we take a closer look at the reservation example, the four people agreed with each other and also gave Qwen a specific answer (an invalid account). The comparison with neutral comments alone can’t tell us how much each of these factors contributed. Repeating the study with other models would help us assess how well our findings generalize.
+
+## How the web application relates to the research
+
+The application lets users explore how a model responds to incomplete information, differing opinions and new evidence. For the research, we controlled the inputs so that we could compare responses systematically. Live sessions don’t enter the research results.
 
 ## Explore the project
 
@@ -43,7 +71,7 @@ The final run finished December 13, 2026. The earlier 603 responses are included
 |---|---|
 | How the study works | [Plain-language walkthrough](docs/LEARNING_PATH.md) · [Glossary](docs/RESEARCH_GLOSSARY.md) |
 | How a response gets scored | [Code walkthrough](docs/CODE_WALKTHROUGH.md) · [Review process](docs/HUMAN_EVALUATION_START_HERE.md) |
-| How to check the work | [Protocol](docs/FINAL_EVALUATION_11.md) · [Tests](tests/) · [Public and private files](docs/TEAM_HANDOFF.md) |
+| How to check the work | [Protocol](docs/FINAL_EVALUATION_11.md) · [Tests](tests/) · [Public and private files](docs/REPOSITORY_MAP.md#public-and-private-files) |
 | Interactive examples | [Website](https://foresightai-classroom.vercel.app/) · [Local setup](demo_lab/) · [Documentation](docs/) |
 
 For a local replay, run `python -m demo_lab.server` from the repository root and open [localhost](http://127.0.0.1:8765). Windows users can also run `Run-Demo.cmd`. Replay works without a GPU. Live inference needs a configured model environment. Demo sessions stay separate from the reported results.

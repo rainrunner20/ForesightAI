@@ -1,16 +1,15 @@
-# Automated checks
+# Checking the project locally
 
-## Current notebook development
+Run these commands from the repository root.
 
-- `test_pilot_runner.py`: Pilot 01 runner.
-- `test_social_controls.py`: Notebook 03 helper.
-- `test_consistency_controls.py`: Notebook 05 helper.
-- `test_structured_verification.py`: Notebook 07 helper.
+```bash
+python -m unittest discover -s tests -v
+node --test tests/journey_concepts.test.cjs
+python -m tools.check_art_scoring
+```
 
-Notebook 07 runs its own three CPU tests during preflight. These checks do not establish GPU performance or research accuracy.
+The Python tests cover the experiment runners, scoring rules, demo and earlier utilities. The JavaScript check covers how Journey labels events.
 
-## Earlier engine
+The last command uses known answers from the public ART file. The original matcher misses all 20 exact sentences. Removing the last period on both sides gives 20 matches. The separate ranking check accepts 20 correct lists. [Why this matters](../docs/ART_SCORING.md)
 
-Other test modules cover the earlier Python engine, stance classifier, metrics, dataset preparation, evidence audit, token controls, and trace/diffusion-related prototype behavior. Keep their paths stable for CI and reproducibility.
-
-Run the suite from the repository root with `python -m unittest discover -s tests -v` in an appropriate environment. Do not launch a second GPU inference run while another is running. Passing software tests is not evidence that an experimental safeguard works.
+These checks do not load Qwen or reproduce the private responses. A check can confirm what a scoring rule does while also showing that the rule needs work.

@@ -1,6 +1,6 @@
 # ForesightAI — how the experiment code works
 
-This guide explains the original Python implementation in plain English. The snippets are teaching excerpts, not replacement code. The final run checks source-file hashes, so the original research scripts are intentionally unchanged, even for comments.
+For one reservation we had four conversations and 12 responses. Each time Qwen answered, the runner saved the case ID, condition and turn. We could then follow a single conversation or compare the same turn across conditions. The excerpts below simplify the original code.
 
 The completed study used Qwen/Qwen3-4B with fixed pretrained weights, 4-bit NF4 quantization, FP16 computation and greedy decoding. The 110 final cases produced 1,000 model calls; the same case is tested under several conditions. No fine-tuning took place in the measured study.
 
@@ -32,6 +32,8 @@ re.search(r"\b" + re.escape(a.casefold()) + r"\b", x.casefold())
 ```
 
 The first expression is an excerpt from the generation scorer: a reference alias is compared with a generated hypothesis, ignoring capitalization. For example, "broken switch" may match "The broken switch caused the outage." It might also match "A broken switch was ruled out." A paraphrase might be missed. The score is a keyword-matching measure, not a human judgment of plausibility.
+
+There is also a punctuation issue. The ART references end with a period. Python’s `\b` requires a transition between a word character and a non-word character (or a string edge next to a word character). A period at the end of the string fails this check. We tested all 20 exact references and got zero matches. [Reproduce the check](ART_SCORING.md).
 
 In ranking, the correct candidate ID is compared with the model's ordered list. Rank 1 scores 1, rank 2 scores 0.5, and rank 5 scores 0.2. MRR averages these reciprocal ranks. Invalid rankings receive zero. ART provides two candidates in the final study; the cases we created provide five. Keep those results separate.
 

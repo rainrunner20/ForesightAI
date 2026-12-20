@@ -1,5 +1,7 @@
 # Human evidence-support audit
 
+> Historical implementation. These notes refer to the [earlier prototype](README.md). For the current project, see [the research index](../README.md).
+
 Our model currently reports whether a citation ID points to supplied evidence.
 That is necessary but **not sufficient** to prove the citation supports the
 model's answer. Recent ACL/EMNLP research calls out this exact problem.

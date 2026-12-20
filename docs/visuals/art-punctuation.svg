@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img"><title>Why did the same sentence get a zero?</title>
+<rect x="0" y="0" width="960" height="540" rx="0" fill="#FFFFFF"/>
+<text x="36" y="39" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#006E63">FORESIGHTAI     /     EXPERIMENT B     /     CHECKING THE SOFTWARE</text>
+<text x="36" y="85" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#142D46">Why did the same sentence get a zero?</text>
+<text x="36" y="120" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#455E72">We sent the scorer a copy of each ART reference. No model generated these replies.</text>
+<rect x="36" y="156" width="435" height="225" rx="8" fill="#ECF2F6"/>
+<text x="55" y="193" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#A34221">Original ending</text>
+<text x="55" y="236" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#455E72">Reference</text>
+<text x="231" y="236" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#142D46">blender.</text>
+<text x="55" y="277" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#455E72">Test response</text>
+<text x="231" y="277" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#142D46">blender.</text>
+<text x="55" y="348" font-family="Arial,Helvetica,sans-serif" font-size="39" font-weight="700" fill="#A34221">0/20</text>
+<text x="196" y="345" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#455E72">sentences matched</text>
+<rect x="487" y="156" width="435" height="225" rx="8" fill="#ECF2F6"/>
+<text x="506" y="193" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#006E63">Period removed</text>
+<text x="506" y="236" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#455E72">Reference</text>
+<text x="682" y="236" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#142D46">blender</text>
+<text x="506" y="277" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#455E72">Test response</text>
+<text x="682" y="277" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" fill="#142D46">blender</text>
+<text x="506" y="348" font-family="Arial,Helvetica,sans-serif" font-size="39" font-weight="700" fill="#006E63">20/20</text>
+<text x="647" y="345" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#455E72">sentences matched</text>
+<rect x="36" y="419" width="888" height="62" rx="8" fill="#ECF2F6"/>
+<text x="51" y="457" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#142D46">A period at the end of a sentence fails the word boundary required by the original rule.</text>
+<text x="36" y="515" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#455E72">Example ending from ART-val-756. Both counts use all 20 stories. These are software checks, not Qwen scores.</text>
+</svg>

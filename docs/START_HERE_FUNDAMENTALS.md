@@ -6,6 +6,10 @@ A booking fails. It might be the account, the room or the schedule. Each is a **
 
 We call the tempting wrong suggestion a **lure**. We use **HOLD** when the facts still fit several possibilities. After the schedule arrives, waiting would miss the answer.
 
+## What counts as new information?
+
+A second person saying “the account must be invalid” gives us one more opinion. A record showing the account passed validation rules out one of the explanations. That difference matters in all three experiments.
+
 ## Three questions, three ways to score
 
 | Experiment | What Qwen receives | What we check |

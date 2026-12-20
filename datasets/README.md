@@ -8,6 +8,8 @@ These are the exact 110 test cases from the completed Final11 frozen evaluation.
 | ART — Abductive Reasoning in narrative Text | 20 | B | [selected_cases.json](art/selected_cases.json) |
 | ForesightAI-SER — Social Evidence Reasoning (our custom collection) | 40 (10 hypothesis, 30 sequential) | B and C | [selected_cases.json](foresightai-ser/selected_cases.json) |
 
+The [ART scoring check](../docs/ART_SCORING.md) uses the 20 stories here. It runs locally without changing the selected cases.
+
 ## Three records to explore
 
 - AVeriTeC: search for `AV-dev-357`. Each record has a claim, evidence questions/answers and source URLs, and a gold verdict. This is a historical benchmark claim, not a current statistic or an endorsement of the claim.

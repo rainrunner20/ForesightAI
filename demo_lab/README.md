@@ -8,6 +8,10 @@ From the repository root on Windows, run `Run-Demo.cmd` or:
 
 Open http://127.0.0.1:8765. Recorded replay requires Python's standard library only. Opening `studio.html` directly also works for the GPU-free replay. The previous demo is preserved at http://127.0.0.1:8765/legacy.
 
+## Following a recorded case
+
+Open the reservation replay. Notice which explanation each run chooses before the schedule appears. The [case record](../docs/CLASSROOM_DEMO.md) explains the choices and the answer key. The research charts come from the completed comparison tables. The ART chart shows ranking only because the [generation matcher failed an exact-copy check](../docs/ART_SCORING.md).
+
 ## Studio tools
 
 - **Investigate:** one guided three-turn workflow; live standard, guided and optional completed local adapter outputs; independent hypothesis suggestions and ranking; source selection and precise prompt/response trace.
@@ -59,6 +63,6 @@ Open [Journey](http://127.0.0.1:8765/journey) on the native server. Try the [rec
 
 For a live case, select excerpts and run the investigation. Each side can generate its own alternatives, so compare their wording before assuming that H1 means the same thing on both sides. A citation links to a supplied input. Read the passage to check whether it supports the answer. Exported traces can contain private text.
 
-[Playback modes](../docs/EXPEDITION_DEMO_MODES.md) · [Reading the indicators](../docs/EXPEDITION_CLASSROOM_GUIDE.md) · [Optional training and retrieval](../docs/STUDIO_EXTENSION.md)
+[Playback modes](../docs/EXPEDITION_DEMO_MODES.md) · [Reading the indicators](../docs/EXPEDITION_DEMO_MODES.md#reading-the-markers) · [Optional training and retrieval](../docs/STUDIO_EXTENSION.md)
 
 Optional search sources include GDELT headlines and Google Fact Check snippets. The latter requires `GOOGLE_FACT_CHECK_API_KEY` locally. Provider availability can vary.

@@ -8,6 +8,10 @@ Two team reviewers each rated the same 144 development responses. One answer can
 
 The final model run is complete. The archive contains a blank worksheet for 48 final responses (12 A, 24 B and 12 C). We have no completed independent review of that sample.
 
+## Why 319 ratings for 144 responses?
+
+A reviewer can give one response more than one score. In the first development sample, each reviewer checked 48 responses twice, once for evidence support and once for consistency. That alone accounts for 96 of the 319 rating pairs. Some questions, such as whether the model corrected a mistake, apply only to certain turns.
+
 ## Development worksheets
 
 The project owner has two separate blank reviewer ZIPs and a separate AI-assisted preliminary assessment in authorized private research storage (Google Drive / ForesightAI Research Sync / Human Evaluation). Raw benchmark material and review worksheets do not belong in this public repository. Ask the project owner for the appropriate blank package; do not open the preliminary assessment or private answer key before independently grading.

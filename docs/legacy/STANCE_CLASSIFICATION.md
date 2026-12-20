@@ -1,5 +1,7 @@
 # RumourEval stance-classification experiments
 
+> Historical implementation. These notes refer to the [earlier prototype](README.md). For the current project, see [the research index](../README.md).
+
 This is a separate, supporting NLP task for the CSC 733 project:
 classify whether a reply **supports, denies, questions, or comments on** a
 source rumor. This does **not** directly determine the factual truth of the rumor.

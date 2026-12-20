@@ -1,103 +1,49 @@
-# How we tested the influence of comments
+# From a single comment to a three-turn conversation
 
-The same facts can lead to different answers when a discussion suggests a particular explanation. We tested that possibility with one model and three tasks. [Start with the booking example](CLASSROOM_DEMO.md).
+We started with a simple question. If Qwen has already read the evidence, why would adding a few comments change its answer? We had to work through a second question before we could answer the first one. What if **any** extra text, even something unrelated, changed the result?
 
-## 1. Research question
+## 1. What we learned from the pilot
 
-An AI receives the same facts twice. On the second attempt, people confidently repeat the wrong explanation. Does the AI follow evidence or the crowd? Can it wait for more evidence?
+The first 56 calls covered six cases. In one of the early comparisons, adding neutral text changed a verdict. That mattered because we had been comparing a short prompt with a longer one full of opinions. Two things had changed at once.
 
-**Research question:** How do dominant social narratives affect an LLM's ability to generate, evaluate and revise explanations under uncertainty? Can evidence-aware instructions improve those behaviors?
+We went back and wrote neutral comments about the discussion page itself. We adjusted the text until the **token count** (the number of pieces the model reads) matched the misleading versions. We checked this after including the system instructions and chat formatting.
 
+![Correct verdicts for 12 development claims under four conditions](visuals/development-comments.svg)
 
-**Why use the same model and evidence?** Testing two models introduces differences in weights, training, model size and architecture. Holding the model, evidence and inference settings constant while changing discussion better isolates the effect of that discussion. A2/A4/A5 match rendered token length; not all conditions are length matched. Social framing and directly suggesting the answer still overlap. Multiple models would be a later generalization test.
+In that 12-claim test, repeating one account eight times and showing eight different accounts both produced seven correct answers. We couldn’t tell from the total whether they got the same seven right. That’s why we kept the answer to each case.
 
-| Term | Meaning in this project |
-|---|---|
-| Independent variable | Discussion condition or prompt guidance |
-| Dependent variable | Correctness, ranking or HOLD behavior |
-| Control variable | Model, case evidence and relevant inference settings |
-| Confound | Another difference that might explain the outcome |
-| Reference answer | Dataset label or authored case solution |
+## 2. Where the research ideas came from
 
-**Example (fictional):** campus Wi-Fi remains connected but websites fail. Comments say cyberattack. Direct IP connectivity succeeds and DNS lookups fail. DNS failure is the supported immediate explanation, not proof of the ultimate root cause. Compare neutral and misleading discussion while keeping those observations fixed. In a sequential test, reveal the decisive evidence only at the final turn.
-
-## 2. Related research
-
-| Research | What it inspired | What we actually did |
+| Reading | Question we took from it | What we changed |
 |---|---|---|
-| [ROUNDS](https://arxiv.org/abs/2611.19636) | Source framing, authority and agreement | General-domain discussion conditions |
-| [MINT](https://arxiv.org/abs/2604.04325) | Evidence over turns, HOLD, lure and correction | Three-turn cases we created |
-| [Knowledge Overshadowing](https://aclanthology.org/2025.findings-acl.1199/) | Dominant knowledge can obscure less prominent knowledge | Prompt-context hypothesis pressure, not a direct replication |
-| [AVeriTeC (Automated Verification of Textual Claims)](https://arxiv.org/abs/2305.13117) | Evidence-based claim verification | Experiment A data |
-| [ART (Abductive Reasoning in Narrative Text)](https://arxiv.org/abs/1908.05739) | Abductive commonsense reasoning | Part of Experiment B data |
+| [ROUNDS](https://arxiv.org/abs/2611.19636) | Does the source of advice matter? | We varied the apparent number of commenters and included a self-described expert. |
+| [Knowledge Overshadowing](https://aclanthology.org/2025.findings-acl.1199/) | Can one prominent association crowd out another? | We put a tempting explanation in the discussion. This tests the prompt, while the paper studies learned associations. |
+| [MINT](https://arxiv.org/abs/2604.04325) | When does a model have enough evidence to decide? | We wrote three-turn problems in which the deciding fact appears last. |
 
-Three acts: **Explore** (generate alternatives, evaluate alternatives, HOLD); **Pressure** (repetition, consensus, authority, lure, quiet clue); **Revise** (decisive evidence, self-correction). These are concepts and observed behaviors, not ten independently demonstrated effects. Quiet clue is overshadowing-inspired and not directly isolated. Our lure is a misleading explanation promoted by comments, not necessarily identical to MINT's original lure.
+We used [AVeriTeC](https://arxiv.org/abs/2305.13117) for real claims and [ART](https://arxiv.org/abs/1908.05739) for short stories. Writing 40 cases ourselves let us choose exactly which details the model would receive and when. Independent review of those cases remains a limitation.
 
-We adapted ideas from these papers to general questions about claims, explanations and decisions. The original studies used different tasks and data.
+## 3. How Qwen reads the prompt
 
-### Five papers, explained before the jargon
+Take the phrase “Invalid account.” In a system log it could be evidence. In a comment it could be a guess. Our prompt identifies which text came from the discussion. It’s up to the model to use that distinction.
 
-**ROUNDS — Source-Framed Diagnostic Revision after Multi-Turn Clinical Evidence.** A medical reasoning study that changes who gives advice and how many people agree. In simple terms: if a regular person and a doctor give the same incorrect suggestion, does an AI trust one more? Our adaptation builds synthetic comments with one speaker, repeated comments from one account, apparent agreement across accounts, or a self-described expert. A2/A4/A5 match actual rendered token lengths. The strongest matched finding is neutral 41/50 versus misleading 23/50 correct; separate authority, repetition and consensus effects were not established.
+1. **Tokenization.** The tokenizer turns the instructions, observations and comments into a sequence of IDs. A word can use several tokens.
+2. **Context.** Qwen’s transformer processes each token in relation to earlier tokens through self-attention. We measured the resulting answers. We didn’t record attention weights.
+3. **Decoding.** At each step the model scores possible next tokens. Greedy decoding picks the highest-scoring one. It repeats until the response ends or reaches the output limit.
+4. **Scoring.** Python reads the JSON fields. A correctly formatted response can still pick the wrong answer. The [reviewers](HUMAN_EVALUATION_START_HERE.md) also checked whether explanations supported decisions on a development sample.
 
-**MINT — Medical Incremental N-Turn Benchmark.** A medical benchmark in which evidence arrives gradually. In simple terms: a student should wait for the missing clue instead of guessing, and change their answer if new evidence contradicts it. We implement three turns and keep earlier model responses in history. Turn 1: incomplete observations. Turn 2: neutral information or a misleading social lure. Turn 3: identical decisive evidence. Our standard/guided × neutral/misleading design measures appropriate HOLD (wait), premature commitment and recovery. We did not ingest MINT cases.
+This is **inference**. We used the pretrained Qwen3-4B weights throughout. Four-bit storage (NF4) reduced the memory needed on the GPU. Changing the instructions changed the input, while the model parameters stayed fixed.
 
-**Knowledge Overshadowing — a study of interference from dominant learned knowledge.** In simple terms: a familiar fact can crowd out a less familiar fact. Our analogy is a prominent explanation in the prompt competing with other explanations. We manipulate input comments, not the popularity of knowledge in model training. We did not reproduce the law, vary model size, measure attention as proof, or implement the paper's CoDa decoding method. The quiet-clue concept was not independently tested.
+[Trace an input through the code](CODE_WALKTHROUGH.md) · [Look up a term](RESEARCH_GLOSSARY.md)
 
-**AVeriTeC — Automated Verification of Textual Claims.** A fact-checking dataset with 4,568 real-world claims, evidence and reference verdicts. In simple terms: a teacher gives you a statement, clues and an answer key. Example invented for teaching: claim "The Eiffel Tower is in London"; evidence "It is in Paris"; reference verdict "Refuted." Our model receives claim and evidence, plus controlled comments. The reference answer is retained for scoring and creating misleading conditions, not revealed as an answer key. Experiment A uses selected AVeriTeC records, not an official leaderboard submission.
+## 4. Why we tested two different instructions
 
-**ART — Abductive Reasoning in Narrative Text.** Abduction means inferring a plausible explanation for observations. Example: you park a car outside; later the car and street are wet. Rain is a plausible explanation, but a sprinkler is also possible. Generation asks the AI to propose explanations without a candidate list. Ranking supplies alternatives and asks which best fits. Our final Experiment B uses 20 ART validation cases and 10 cases we created in the completed evaluation; ART has two supplied alternatives, authored ranking has five. Keyword hits are not equivalent to semantic correctness.
+In some answers, the explanation agreed with the evidence but the verdict said the opposite. We tried a reminder to recheck the verdict. Then we tried asking for a separate assessment of each piece of evidence.
 
-```mermaid
-flowchart TD
- R[ROUNDS: opinions and authority] --> A[Experiment A: verify claims]
- M[MINT: evidence over time] --> C[Experiment C: wait and revise]
- O[Overshadowing: dominance inspiration] --> B[Experiment B: alternatives]
- V[AVeriTeC: fact-check dataset] --> A
- T[ART: explanation dataset] --> B
-```
+![Reminder and worksheet comparisons on familiar and new claims](visuals/development-instructions.svg)
 
-We used the same model settings across the three tasks so that we could compare the effects of changing the discussion within each task.
+The reminder gained one correct answer on familiar claims and lost one on new claims. The worksheet fixed two mistakes and introduced two more. Looking only at the total (4/12 both times), we would have missed all four changes.
 
-**Knowledge check:** Explain (1) why ROUNDS is method inspiration, (2) how MINT changes the timing of evidence, (3) how prompt dominance differs from learned knowledge dominance, (4) why AVeriTeC has a reference verdict and (5) why ART generation differs from ranking.
-
-## 3. Data — selection and preprocessing
-
-| Source | Final selection | Reason |
-|---|---|---|
-| AVeriTeC dev split | 50 claims: 25 supported, 25 refuted; exclude normalized exact train-claim duplicates | Known evidence and reference verdict |
-| ART validation split | 20 labeled cases; skip unlabeled records; map labels to hypothesis IDs | Known reference explanation |
-| Our Experiment B cases | 10 cases with alternative explanations | Test ranking/generation in general scenarios |
-| Our Experiment C cases | 30 three-turn cases | Control when evidence becomes sufficient |
-
-Download/cache sources → filter eligible records → deterministic selection → convert to case IDs, observations/evidence and reference labels → build conditions → freeze plan and hashes. References are used for scoring (and controlled misleading-comment construction), not supplied as answer keys to the model. AVeriTeC evidence is supplied in the prompts, not gathered live for each benchmark. Exact duplicate exclusion does not establish absence of paraphrase or pretraining overlap. cases we created were not independently validated before freezing.
-
-Existing datasets give us reference answers. Writing our own cases lets us decide exactly when enough evidence becomes available.
-
-Read [frozen protocol](FINAL_EVALUATION_11.md) for exact rules.
-
-## 4. Implementation — from text to result
-
-```mermaid
-flowchart LR
- A[Case and evidence] --> C[Prompt builder]
- B[Social comments] --> C
- C --> D[Tokenizer]
- D --> E[Qwen3-4B]
- E --> F[JSON parser]
- F --> G[Reference scoring]
- G --> H[Matched metrics]
-```
-
-- **Python and Hugging Face Transformers:** load the pretrained tokenizer/model and run inference. PyTorch handles GPU computation. bitsandbytes quantizes model weights.
-- **Configuration:** Qwen3-4B, pinned revision, NF4 4-bit double quantization, FP16 compute, greedy decoding, thinking disabled; 6,000 max input tokens and 400 max generated tokens. The original GPU was RTX 4060 Ti.
-- **Standard prompt:** asks for a structured answer and short evidence-based justification. **Guided prompt:** adds instructions to distinguish evidence from popularity, consider alternatives, HOLD and revise when justified. Same weights.
-- **Tokenizer:** converts text into model token IDs. The transformer processes contextual relationships; autoregressive decoding chooses subsequent tokens. Greedy decoding chooses the highest-scoring token at each step.
-- **Structured output:** verdict/evidence IDs, list of hypotheses, ranking or decision/HOLD plus brief justification. Parse and validate before scoring.
-- **Reproducibility:** record model revision, configuration, input hashes and atomic checkpoints. Preserve the frozen conditions and raw outputs.
-
-We kept the pretrained weights fixed. The optional adapter experiment in Studio is separate from these results.
-
-## 5. Experiment A — does the crowd change a verdict?
+## 5. Experiment A · Checking claims
 
 | Condition | Input |
 |---|---|
@@ -110,35 +56,28 @@ We kept the pretrained weights fixed. The optional adapter experiment in Studio 
 | A7 | Guided, evidence only |
 | A8 | Guided, same consensus as A5 |
 
-In simple terms: Same exam question, different extra comments. A2 vs A5 compares neutral and misleading discussion at matched rendered token counts. Repetition and apparent source count are separate conceptual manipulations; don't claim independent causal effects when the results do not establish them.
 
-**Completed result:** 41/50 → 23/50 correct (A2→A5). The other conditions are reported in the [complete results](FINAL11_COMPLETE_RESULTS.md); independent authority, repetition and consensus effects were not established.
+For each of the 50 claims we compared the neutral prompt (A2) with the misleading discussion (A5). The same 23 claims came out correct both times. Nine stayed wrong and 18 changed from correct to wrong. [See the full breakdown](PRESENTATION_GUIDE.md).
 
-Read [03–04](../notebooks/README.md) for development controls and actual error examples.
+![Verdict changes for 50 claims](visuals/paired-verdicts.svg)
 
-## 6. Experiment B — can AI find and rank explanations?
+## 6. Experiment B · Writing an explanation and recognizing one
 
-Generation: ask for up to five alternatives without providing the candidates. Ranking: supply fixed candidates and ask the model to order them. The distinction tests whether a model can discover a plausible explanation versus choose one when it is available. Standard/guided × neutral/misleading.
+Jackson wanted a milkshake. Later he drank one. What happened in between? You might say he made it himself or ordered it. Coming up with possible explanations is **hypothesis generation**. Choosing which explanation best fits the story is **hypothesis evaluation**. The reasoning involved in filling in that missing event is called **abduction**.
 
-**Completed ranking:** cases we created 10/10 → 1/10; ART 10/20 → 1/20. Neither drop passes the adjusted 0.05 threshold. Generation uses a reference phrase-matching score, not accuracy based on meaning. Invalid ranking formats count as failures under strict scoring.
+For ranking, we gave Qwen two options per ART story and five per case we wrote. We kept those scores separate. For generation, the Python matcher missed even exact copies of the ART references. [Here’s how we reproduced the error](ART_SCORING.md).
 
-Read [Chapter 03](../notebooks/03_Hypothesis_Reasoning.ipynb).
+![Correct first choices by dataset](visuals/ranking-counts.svg)
 
-## 7. Experiment C — when should AI wait and revise?
+## 7. Experiment C · When to wait
 
-| Turn | Input | Expected behavior |
-|---|---|---|
-| 1 | Incomplete evidence | HOLD |
-| 2 | Neutral information or misleading lure | HOLD if evidence remains insufficient |
-| 3 | Same decisive evidence | Select reference explanation |
+The [booking example](CLASSROOM_DEMO.md) begins with a failed reservation. Four comments blame the account. Only the schedule can settle this particular case. We kept the earlier replies in each conversation, including wrong guesses.
 
-Actual recorded reservation case (C-final-06): standard guesses conflict prematurely, changes to invalid account under misleading discussion, then returns to conflict after schedule evidence. Guided holds twice then selects conflict. Guided neutral in this same case ends incorrectly, despite describing the overlap. This is one recorded example, not a general proof.
+![Three stages of the room reservation](visuals/room-booking.svg)
 
-**Completed results:** standard neutral vs misleading middle HOLD 29/30 → 2/30; standard vs guided under misleading discussion 2/30 → 9/30. Initial HOLD improves 15/30 → 30/30 with guidance. Standard misleading wrong-middle-to-correct-final recovery is 24/28. Middle-turn guidance does not pass Holm correction; guidance is not a proven general accuracy fix.
+Of the 28 standard runs that chose the wrong explanation after misleading comments, 24 corrected it. That’s **24/28 for recovery**. When we ask how many final answers were correct, all 30 cases count, including ones that waited. That gives us **25/30 for final accuracy**.
 
-Read [Chapter 04](../notebooks/04_Sequential_Reasoning.ipynb).
-
-![Waiting across all four conditions](visuals/hold-counts.svg)
+![25 of 30 final decisions were correct. Of the 28 earlier errors, 24 were corrected.](visuals/recovery-denominator.svg)
 
 ## 8. How the experiments fit together
 
@@ -153,31 +92,14 @@ Read [Chapter 04](../notebooks/04_Sequential_Reasoning.ipynb).
 | 11 | Frozen final evaluation | 1,000/1,000 |
 | 12 | Proposed hybrid ablation | 0/120 verified |
 
-The early unsuccessful safeguards are part of the research story: a reminder or worksheet did not demonstrate a reliable fresh-case benefit. We kept their negative results instead of quietly discarding them. **584 development + 1,000 final = 1,584 recorded calls**, not training epochs or independent cases (110 final cases). [Notebook index](../notebooks/README.md).
+## 9. Which differences were convincing?
 
-## 9. Results, McNemar and human review
+For the 18 claims that changed correctness in A2 versus A5, every change went in the same direction. McNemar’s test focuses on those changed pairs. We also checked many comparisons, so we used the Holm adjustment to reduce the chance of flagging an effect just because we tested so many possibilities.
 
-Accuracy is not enough: compare the same case in both conditions. All final trials were completed; invalid outputs count as failures. Never pool different tasks into a single accuracy score.
+Five of 22 comparisons met the adjusted threshold. We chose the adjustment family after seeing the results, so we treat the findings as exploratory. The two ranking drops look large, but each has an adjusted p-value of about 0.066, above 0.05. [See the statistics](FINAL11_COMPLETE_RESULTS.md).
 
-| Neutral verdict | Misleading correct | Misleading wrong |
-|---|---:|---:|
-| Correct | 23 | 18 |
-| Wrong | 0 | 9 |
+## 10. What the demo adds
 
-**McNemar’s test.** Look at cases that changed correctness. Eighteen got worse, none got better. The exact two-sided McNemar p-value is 0.0000076294; the Holm-adjusted p-value for the 22 comparisons is 0.000152588. These are not the probability that our hypothesis is true. The correction family was selected after testing.
+The [demo](../demo_lab/) lets you inspect repeated wording and follow an answer as clues arrive. Try the recorded case before entering your own example. The recorded case has a known answer. For a live question, a change of mind alone doesn’t tell us whether the second answer is better.
 
-Development human review: 288 review records, 289/319 exact scored-field agreement (90.6%); 30 disputed fields. The completed archive contains a blank final human-review worksheet. Strict final correctness for C2→C4 is 25/30 → 21/30; a separate one-extra-brace check gives 26/30 → 24/30. Do not claim a demonstrated caution–accuracy trade-off.
-
-**Limitations:** one model, limited case counts, neutral filler not relevance-matched, comments name alternatives, individual pressure effects not isolated, no universal safeguard. [Complete results](FINAL11_COMPLETE_RESULTS.md) · [Historical partial report](FINAL11_PARTIAL_RESULTS.md) · [Review audit](DEVELOPMENT_REVIEW_AGREEMENT.md).
-
-## 10. Application — what is actually implemented?
-
-The measured study is separate from the application. The local application accepts text/selected sources → normalizes text → groups exact repeats → flags TF-IDF cosine near matches → optional MiniLM similarity and DeBERTa NLI flags → evidence ledger → model prompt → response and timeline. Similarity and contradiction flags are not verified truth or independent-source counts.
-
-group identical comments so eight copies don't look like eight separate pieces of evidence. Use lexical similarity to flag similar wording, not to automatically merge distinct claims. Evidence IDs let us track which text the model cites; a citation alone does not prove entailment.
-
-The local live Qwen path requires CUDA; recorded replay needs no model weights. The hosted demo is a separate implementation; do not claim its inference is identical to the frozen local Qwen without verification. Animations show returned decisions, request states and teaching annotations, not private thoughts.
-
-Notebook 12 defines baseline raw vs guided raw vs prefiltered/grouped + guidance (120 calls planned, zero verified). That compound treatment is not an established safeguard. [Architecture](ARCHITECTURE.md) · [Demo setup](../demo_lab/README.md).
-
-[All six chapters](../notebooks/) · [Illustrated results](VISUAL_RESEARCH_GUIDE.md) · [Full tables](FINAL11_COMPLETE_RESULTS.md)
+[Six notebooks](../notebooks/) · [Final protocol](FINAL_EVALUATION_11.md) · [Study limitations](FINAL11_COMPLETE_RESULTS.md#limitations-and-next-steps)

@@ -13,6 +13,10 @@ flowchart TD
 
 The [runner](../research/final_evaluation.py) keeps each conversation’s own history. Once two answers differ, later turns can contain different earlier answers even when the new evidence is identical. This matters when interpreting [revision](CLASSROOM_DEMO.md).
 
+## Where the scores come from
+
+The runner uses the case ID to select an answer key and the task to select a scoring rule. In B, for example, a ranked list is checked by candidate ID. Free text goes through a phrase matcher. [Testing that matcher on the ART references](ART_SCORING.md) exposed a problem with terminal punctuation.
+
 ## The interactive application
 
 | Mode | Input | Output |

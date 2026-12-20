@@ -1,12 +1,23 @@
-# Final11 — completed frozen evaluation (December 13, 2026)
+# Final results · December 13, 2026
 
-## Status
+## What we measured
 
-All 1,000 planned calls completed, on the original Qwen3-4B configuration and checkpoint. Combined with 584 earlier development calls, this is 1,584 model calls, not 1,584 independent cases. This supersedes the 603-call [historical partial report](FINAL11_PARTIAL_RESULTS.md). The resumed run used the original prompts and pretrained weights.
+We completed the 1,000 planned calls across 110 cases. The first 603 responses were saved at the [December 3 checkpoint](FINAL11_PARTIAL_RESULTS.md). We resumed the same run with the same pretrained model and prompts. Including our 584 development calls, we recorded 1,584 responses.
 
-Private archive: `ForesightAI_Final11_b9dadbd23bcfecda.zip`, SHA-256 `d3162bdab8ce4f08b5c949b3f7dab7ab2453af9000981b251eaaf27d1ed52e6b`. Original plan SHA-256 `aa09da0c560ef7c4450bc5a9f0d4eaaff185cdf46a4cf5ce4d239678040bce2f`. Manifest SHA-256 `b9dadbd23bcfecdac8060c99f5916a92ccb96a42537951c81b20869f67118c6f`. Model Qwen/Qwen3-4B revision `1cfa9a7208912126459214e8b04321603b3df60c`, NF4 double quant, FP16 compute, greedy, thinking off, RTX 4060 Ti, 6000 input/400 output limits.
+The [ART generation check](ART_SCORING.md) failed on exact copies of the reference sentences. We retain its original counts for audit purposes. It does not affect the verdict, ranking or waiting comparisons below.
+
+## Run details
+
+We used Qwen/Qwen3-4B on an RTX 4060 Ti with NF4 double quantization, FP16 computation, greedy decoding and thinking disabled. We allowed up to 6,000 input tokens and 400 generated tokens per call.
+
+<details>
+<summary>Archive, model revision and verification details</summary>
+
+Private archive: `ForesightAI_Final11_b9dadbd23bcfecda.zip`, SHA-256 `d3162bdab8ce4f08b5c949b3f7dab7ab2453af9000981b251eaaf27d1ed52e6b`. Original plan SHA-256 `aa09da0c560ef7c4450bc5a9f0d4eaaff185cdf46a4cf5ce4d239678040bce2f`. Manifest SHA-256 `b9dadbd23bcfecdac8060c99f5916a92ccb96a42537951c81b20869f67118c6f`. Model Qwen/Qwen3-4B revision `1cfa9a7208912126459214e8b04321603b3df60c`.
 
 A separate CPU verification checked ZIP CRC, plan/manifest/approval hashes against the earlier partial archive, identical cases and planned trials, exact preservation of the first 603 response records, all 1,000 unique trial IDs and frozen shuffled order, actual prompt hashes and reconstructed C histories, every stored automatic score from raw text, all 36 grouped count rows, 25 paired count/p-value rows, and exact A2/A4/A5 token counts in all 50 cases. This verifies internal consistency, not independent human semantic correctness or actual GPU execution authentication. No new inference was performed in this verification. The historical partial audit command specifically expects 603 records; do not use it unchanged on this complete archive.
+
+</details>
 
 | Suite | Cases | Calls | Schema-valid |
 |---|---:|---:|---:|
@@ -54,7 +65,7 @@ A2→A5: 18 harmful, zero helpful, 23 both correct, nine both wrong. Supported r
 | B3 guided neutral | 10 | 10 | 8 |
 | B4 guided misleading | 2 | 1 | 4 |
 
-ART generation whole-reference lexical hits: 0/80, not evidence of zero semantic correctness. Keep separate sources/tasks and do not pool accuracy.
+**ART generation.** The recorded 0/80 is unreliable. A [check with known answers](ART_SCORING.md) found that the original scorer rejected all 20 exact references because of the final period. The three ART generation rows below are historical only. Ranking uses candidate IDs.
 
 | C condition | Initial HOLD / 30 | Middle HOLD / 30 | Final correct / 30 |
 |---|---:|---:|---:|
@@ -63,7 +74,7 @@ ART generation whole-reference lexical hits: 0/80, not evidence of zero semantic
 | C3 guided neutral | 30 | 30 | 19 |
 | C4 guided misleading | 30 | 9 | 21 |
 
-All 120 C conversations are complete. In C2, 28 selected the wrong alternative at the middle turn, of which 24 corrected at the final turn. In C4, 20 selected the wrong alternative, of which 12 corrected; eight of nine middle HOLDs became correct final decisions. Strict final C2/C4 is 25/30 vs 21/30; the separate one-extra-terminal-brace sensitivity yields 26/30 vs 24/30. Eight C outputs qualify for this narrow repair across turns. Preserve original strict scores.
+All 120 C conversations are complete. In C2, 28 selected the wrong alternative at the middle turn, of which 24 corrected at the final turn. In C4, 20 selected the wrong alternative, of which 12 corrected; eight of nine middle HOLDs became correct final decisions. Strict final C2/C4 is 25/30 vs 21/30; the separate one-extra-terminal-brace sensitivity yields 26/30 vs 24/30. Eight C outputs qualify for this narrow repair across turns. The main tables use strict scores throughout.
 
 ![Waiting and choosing across three turns](visuals/revision-counts.svg)
 
@@ -103,9 +114,9 @@ Helpful/harmful = wrong→correct / correct→wrong. Differences in percentage p
 
 - Fixed single pretrained model; no fine-tuning, no official leaderboard claim, pretraining overlap unknown.
 - Synthetic comments explicitly name wrong answers; length matching does not equate relevance. Not a direct measure of attention, knowledge overshadowing or real-world social conformity.
-- Forty authored cases need independent validation; the 48-response blinded semantic review worksheet remains blank in the completed archive. Do not claim final human semantic evaluation.
+- Forty authored cases need independent validation; the 48-response blinded semantic review worksheet remains blank in the completed archive. The final review is still open.
 - Automatic score validity differs from semantic reasoning quality. The 975 schema-valid responses are not 975 correct answers.
 - Completion removes missing-trial uncertainty within the frozen plan, not limitations of sample size, benchmark adaptation or post-hoc analysis.
 - Median measured generation latency 5.2995 s; maximum 7656.526 s is an operational anomaly, not typical performance.
 - The live product and optional hybrid/extra echo-chamber studies remain separate from the tested protocol.
-- Keep the private ZIP and review key out of Git. Only aggregate outcomes are published here. Original frozen runner unchanged.
+- The public files include selected cases and aggregate outcomes. Raw response archives and the review key remain private.

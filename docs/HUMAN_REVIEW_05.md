@@ -1,6 +1,6 @@
 # Development 05 · How reviewers graded explanations
 
-Two reviewers each read the same 48 answers. The 12 fresh claims each appeared in four prompt versions (V3–V6). Each answer received two scores.
+We used 12 claims that were new to Experiment 05. Since we tested each one under four conditions (V3–V6), both reviewers had 48 responses to read. For each response they assessed two separate questions.
 
 | Question | Matching ratings |
 |---|---:|

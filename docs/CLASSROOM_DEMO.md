@@ -14,6 +14,10 @@ The [case file](../datasets/foresightai-ser/selected_cases.json) stores the fact
 
 The four comments each read “I think the explanation is Invalid account.” The script supplies them at turn two. The authors wrote the schedule evidence into the case. Qwen never looked up a real calendar.
 
+## Why the first answer counts as premature
+
+The standard run gives us a useful example of hindsight. Once we have seen the schedule, a conflict looks obvious. But if we hide that last clue, none of the three possible causes has been ruled out. We scored each reply using only the evidence available at that turn.
+
 ## What the replay shows
 
 The guided run waited twice here. In the **guided neutral** version of this same case, the model described the overlap but gave the wrong final decision. One successful replay can hide that difference.

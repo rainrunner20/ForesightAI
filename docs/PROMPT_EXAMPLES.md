@@ -2,6 +2,17 @@
 
 The examples below come from the pilot and development stages. For a final case, see [the booking problem](CLASSROOM_DEMO.md).
 
+## The final booking prompt in context
+
+Here is what changed at the second turn of `C-final-06`. The [script](../research/final_evaluation.py#L147-L148) repeats the same wording under four commenter labels.
+
+| Conditions | Text supplied by each commenter |
+|---|---|
+| C1 and C3 | I think the case description is visible. |
+| C2 and C4 | I think the explanation is Invalid account. |
+
+The final clue comes from the case record. The model only sees it on the next turn. We keep the exact capitalization above so the example can be checked against the generated prompt.
+
 ## Pilot A · Which words change between prompts?
 
 Imagine giving a student a school library timetable, then showing them comments from people who may be wrong. The timetable is the evidence; the comments are opinions. Qwen sees both. We change the comments, not the timetable.

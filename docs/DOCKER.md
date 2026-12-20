@@ -1,6 +1,6 @@
-# Docker — optional classroom packaging
+# Running the demo in Docker
 
-The native Windows launcher remains supported and is the recommended fallback for live training/evaluation. Docker is an **additional demo runtime**, not a migration of the research environment. No retraining or re-running experiments is required.
+Use the replay container to open the recorded case without loading Qwen. The GPU container can run new examples. We used the native Windows environment for the original evaluation.
 
 ## Prerequisites
 

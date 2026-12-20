@@ -1,6 +1,6 @@
-# Studio extension — RAG, QLoRA and classroom UX
+# Studio extensions · Retrieval and adapter training
 
-This extension is **separate from the frozen 584 development and 1,000 final calls**. It does not change their code, score, dataset, prompts or archive. The guidance had mixed effects; retrieval and the new adapter require their own evaluation. Do not present any unexecuted capability as a measured result.
+In the original experiment we changed the input while keeping the model parameters fixed. Studio also includes two optional workflows. Retrieval (RAG) adds relevant passages to the prompt. Adapter training (QLoRA) learns a small set of additional parameters. Neither workflow contributed to the 1,584 reported responses. Each needs a separate evaluation.
 
 ## 1. Start the studio
 

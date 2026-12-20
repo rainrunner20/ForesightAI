@@ -1,5 +1,7 @@
 # Token-length controls
 
+> Historical implementation. These notes refer to the [earlier prototype](README.md). For the current project, see [the research index](../README.md).
+
 ## Why this exists
 
 If the prompt containing 32 rumors is longer than the one containing 4 rumors,
