@@ -4,6 +4,14 @@ We started with a verdict that changed after neutral comments. Chapters 01 and 0
 
 Each chapter opens directly on GitHub. [Presentation](../docs/presentation/README.md) · [Scoring limitation in Experiment B](../docs/ART_SCORING.md) · [Illustrated results](../docs/VISUAL_RESEARCH_GUIDE.md)
 
+## Which results are final?
+
+[Chapter 05](05_Final_Results.ipynb) summarizes the completed run. The [original checkpoint notebook](experiments/11_Final_Held_Out_Evaluation.ipynb) covers the first 603 replies. Those same replies plus the remaining 397 make up the 1,000 final responses. The 584 development responses are separate.
+
+## Chapter index
+
+The six chapters open as saved notebooks on GitHub. Reading the figures and tables requires no GPU or private archive.
+
 | Chapter | Research story | Original experiment IDs |
 |---|---|---|
 | [Chapter 00](00_Start_Here_Study_Guide.ipynb) — Start here | Problem, papers, data and architecture | 00 |
@@ -13,13 +21,11 @@ Each chapter opens directly on GitHub. [Presentation](../docs/presentation/READM
 | [Chapter 04](04_Sequential_Reasoning.ipynb) — Sequential reasoning | HOLD, lure, decisive evidence, correction | 10 |
 | [Chapter 05](05_Final_Results.ipynb) — Final results | Held-out evaluation, statistics and limits | 11 |
 
-**584 development + 1,000 final = 1,584 recorded calls.** The final evaluation finished December 13, 2026. The earlier 603-call checkpoint is historical. [Complete results](../docs/FINAL11_COMPLETE_RESULTS.md) · [Code walkthrough](../docs/CODE_WALKTHROUGH.md).
+**584 development + 1,000 final = 1,584 recorded calls.** The final evaluation finished December 13, 2026. [Complete results](../docs/FINAL11_COMPLETE_RESULTS.md) · [Code walkthrough](../docs/CODE_WALKTHROUGH.md).
 
 Chapter numbers and run numbers serve different purposes. For example, Chapter 05 covers the completed evaluation, while original Experiment 05 tested a consistency reminder.
 
 ## Historical executable experiments
-
-Original notebook 11 describes the 603-call checkpoint. Chapter 05 above covers the completed evaluation.
 
 The original run numbers match the research reports. We corrected links and edited explanatory Markdown in these copies. Code, outputs, attachments and metadata remain as recorded. The [previous commit](https://github.com/rainrunner20/ForesightAI/tree/4470cce777e9e88d40d27cc7197bc482f8a25540/notebooks) preserves the pre-edit files.
 
