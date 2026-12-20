@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img"><title>Waiting and correcting are different skills</title>
+<rect x="0" y="0" width="960" height="540" rx="0" fill="#FFFFFF"/>
+<text x="36" y="39" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#006E63">FORESIGHTAI     /     06     /     C     REVISION</text>
+<text x="36" y="85" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#142D46">Waiting and correcting are different skills</text>
+<text x="36" y="120" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#455E72">Here both versions heard misleading opinions. The expected answer changed at the last turn.</text>
+<rect x="36" y="148" width="888" height="56" rx="8" fill="#142D46"/>
+<text x="50" y="183" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Round</text>
+<text x="276" y="183" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Expected response</text>
+<text x="609" y="183" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Standard</text>
+<text x="775" y="183" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Guided</text>
+<rect x="36" y="209" width="888" height="56" rx="8" fill="#ECF2F6"/>
+<text x="50" y="244" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#006E63">1   Initial facts</text>
+<text x="276" y="244" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">Wait for more evidence</text>
+<text x="609" y="244" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">15 / 30</text>
+<text x="775" y="244" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">30 / 30</text>
+<rect x="36" y="270" width="888" height="56" rx="8" fill="#F5F8FA"/>
+<text x="50" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#006E63">2   Opinions</text>
+<text x="276" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">Keep waiting</text>
+<text x="609" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">2 / 30</text>
+<text x="775" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">9 / 30</text>
+<rect x="36" y="331" width="888" height="56" rx="8" fill="#ECF2F6"/>
+<text x="50" y="366" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#006E63">3   New evidence</text>
+<text x="276" y="366" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">Choose the supported answer</text>
+<text x="609" y="366" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">25 / 30</text>
+<text x="775" y="366" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">21 / 30</text>
+<rect x="36" y="419" width="888" height="62" rx="8" fill="#ECF2F6"/>
+<text x="51" y="457" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#142D46">Of 28 standard runs that chose the wrong option at turn two, 24 recovered at turn three.</text>
+<text x="36" y="515" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#455E72">C2 vs C4, strict scoring. Each row counts successes at that turn, including cases that failed earlier.</text>
+</svg>

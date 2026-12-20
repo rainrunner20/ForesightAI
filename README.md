@@ -1,55 +1,49 @@
-# ForesightAI — CSC 733 Natural Language Processing
+# ForesightAI
 
-**Research question:** Can misleading social narratives change a language model's explanations when the factual evidence is unchanged or incomplete?
+**Can a crowd change a model’s answer without adding any evidence?**
 
-We test pretrained Qwen3-4B using controlled prompts. Think of an exam question where classmates repeat the wrong answer: does the AI follow the facts or the crowd? This is an inference study, not weight fine-tuning or a simulation of an entire social network.
+A community center rejects a room booking. Four comments blame the account. Would you check the account, check the schedule, or wait for more information?
 
-![Same facts, different social discussion](docs/visuals/teaching/echo-chamber-square-one.svg)
+We gave Qwen3-4B that problem twice with the same misleading comments. In one run we used standard instructions. In the other we asked the model to be careful about what the evidence supported. Here’s what happened.
 
-## Start here — six notebooks, no setup
+![Standard guessed conflict, switched to invalid account and returned to conflict. Guided waited twice before choosing conflict.](docs/visuals/room-booking.svg)
 
-Read in order. Each chapter includes plain-language definitions, diagrams, examples, measured findings, implementation links, limitations and self-check questions. The notebooks are read-only; no GPU or setup is needed. For implementation details, see the [code walkthrough](docs/CODE_WALKTHROUGH.md).
+The first guess happened to be right. We still counted it as premature. At that point, a bad account, maintenance and a booking conflict all fit the facts. **HOLD** means the evidence doesn’t yet distinguish the options. [See the original case](datasets/foresightai-ser/selected_cases.json) under `C-final-06`.
 
-| Chapter | What you learn |
+## Did that pattern hold across cases?
+
+In our CSC 733 NLP study, we kept the model and the facts fixed within each comparison. We changed the comments or the instructions, then compared answers to the same cases.
+
+| Question | Neutral discussion | Misleading discussion |
+|---|---:|---:|
+| A · Did the verdict match the evidence? | 41/50 | 23/50 |
+| B · Did the best explanation rank first in ART stories? | 10/20 | 1/20 |
+| B · Did it rank first in our five-choice cases? | 10/10 | 1/10 |
+| C · Did the model wait after reading opinions? | 29/30 | 2/30 |
+
+These comparisons use standard instructions. The clearest changes were in verdicts and waiting. Both ranking drops were large, but neither met the statistical threshold after accounting for multiple comparisons.
+
+![Guidance increased waiting under misleading comments from 2 to 9 of 30. Correct final choices went from 25 to 21.](docs/visuals/revision-counts.svg)
+
+Guidance helped most **before** the comments appeared. Once the misleading comments arrived, even the guided model waited in only 9 of 30 cases. We can’t conclude that guidance reliably protects the model. We tested one model, and the scripted comments directly suggested wrong answers.
+
+[Full results and statistics](docs/FINAL11_COMPLETE_RESULTS.md) · [Seven-page visual guide](docs/presentation/ForesightAI_Visual_Research_and_Presentation_Guide.pdf) · [All 110 cases](datasets/) · [Six research notebooks](notebooks/)
+
+## Why use Python scripts?
+
+A script built each prompt, sent it to the same pretrained model, saved the response and applied the scoring rules. That lets us trace a changed answer back to the case and prompt version. The model’s weights stayed fixed throughout.
+
+![50 claims gave 400 calls, 30 explanation cases gave 240 and 30 conversations across four conditions gave 360.](docs/visuals/call-counts.svg)
+
+The final run finished December 13, 2026. The earlier 603 responses are included in the 1,000. Another 584 development calls bring the total to **1,584 recorded responses**. Two reviewers rated 144 development responses. The separate human review of 48 final responses remains open.
+
+## Explore the project
+
+| To explore | Open |
 |---|---|
-| [00 — Start here](notebooks/00_Start_Here_Study_Guide.ipynb) | Echo chambers, NLP foundations, papers, data, Qwen and application |
-| [01 — Social influence](notebooks/01_Social_Influence.ipynb) | Repetition, apparent consensus, fair controls |
-| [02 — Proposed solutions](notebooks/02_Testing_Proposed_Solutions.ipynb) | Consistency reminders, evidence worksheets, negative results |
-| [03 — Hypothesis reasoning](notebooks/03_Hypothesis_Reasoning.ipynb) | Generation vs ranking, ART, misleading alternatives |
-| [04 — Sequential reasoning](notebooks/04_Sequential_Reasoning.ipynb) | HOLD, lure, decisive evidence and revision |
-| [05 — Final results](notebooks/05_Final_Results.ipynb) | Matched results, statistics, caveats, follow-up protocol, reproduction |
+| How the study works | [Plain-language walkthrough](docs/LEARNING_PATH.md) · [Glossary](docs/RESEARCH_GLOSSARY.md) |
+| How a response gets scored | [Code walkthrough](docs/CODE_WALKTHROUGH.md) · [Review process](docs/HUMAN_EVALUATION_START_HERE.md) |
+| How to check the work | [Protocol](docs/FINAL_EVALUATION_11.md) · [Tests](tests/) · [Public and private files](docs/TEAM_HANDOFF.md) |
+| Interactive examples | [Website](https://foresightai-classroom.vercel.app/) · [Local setup](demo_lab/) · [Documentation](docs/) |
 
-## Research in one minute
-
-584 development calls + **1,000 of 1,000 final calls = 1,584 recorded model calls**, not independent cases (110 final cases). Experiment A verifies AVeriTeC claims; B generates/ranks ART and explanations we wrote; C waits and revises across turns. The original fixed evaluation finished December 13, 2026.
-
-| Matched contrast | Completed result |
-|---|---|
-| Neutral → misleading verdict | 41/50 → 23/50 correct |
-| Neutral → misleading ranking in our own cases | 10/10 → 1/10 correct |
-| Neutral → misleading middle HOLD | 29/30 → 2/30 appropriate HOLD |
-| Standard → guided middle HOLD under lure | 2/30 → 9/30 appropriate HOLD |
-
-![Completed paired results](docs/visuals/teaching/final11-complete-results.svg)
-
-Five of 22 documented comparisons pass the exploratory Holm correction applied after testing at .05 (same five with all 25 contrasts). Guidance improves initial HOLD, but the middle HOLD benefit and ranking drops do not pass adjusted .05. One model, direct suggestions of the wrong verdict, and pending independent final semantic review remain limitations. The optional hybrid ablation and new echo-chamber experiment are unmeasured. See the [complete verified results](docs/FINAL11_COMPLETE_RESULTS.md); the 603-call report is historical.
-
-## Run or reproduce
-
-[Classroom website](https://foresightai-classroom.vercel.app/) (separate application; not scientific validation). Windows local demo from repository root:
-
-```powershell
-.\Run-Demo.cmd
-```
-
-Open http://127.0.0.1:8765. Replay needs no model weights; live inference needs the existing CUDA setup. For original frozen research, use `Run-Final-Evaluation.cmd` and Chapter 05; retain the exact environment and checkpoint. Do not rerun historical notebooks or tune frozen prompts after observing results.
-
-## Repository map
-
-- `notebooks/` — six teaching chapters; historical executable experiments in `experiments/`, unexecuted optional protocol in `optional/`.
-- `research/` — case bank, experiment runners, scorers and statistical utilities.
-- `demo_lab/` — local application.
-- `tests/`, `tools/`, `foresight_ai/` — tests, reproducibility and compatibility utilities.
-- `docs/` — supporting evidence, archived teaching references and setup records. Not a second required reading path.
-
-For exact archived execution and evidence: [original notebook index](notebooks/README.md), [fixed experimental plan](docs/FINAL_EVALUATION_11.md), [partial results](docs/FINAL11_PARTIAL_RESULTS.md), [development review](docs/DEVELOPMENT_REVIEW_AGREEMENT.md), [demo setup](demo_lab/README.md). Historical records and original experiment code are intentionally retained. The December 14 readability cleanup changes teaching documentation only; it does not change experimental prompts, results, or source-code hashes. Keep private data, credentials and model checkpoints out of Git. Follow course submission and AI-assistance requirements.
+For a local replay, run `python -m demo_lab.server` from the repository root and open [localhost](http://127.0.0.1:8765). Windows users can also run `Run-Demo.cmd`. Replay works without a GPU. Live inference needs a configured model environment. Demo sessions stay separate from the reported results.

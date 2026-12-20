@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img"><title>Did Qwen wait when it lacked evidence?</title>
+<rect x="0" y="0" width="960" height="540" rx="0" fill="#FFFFFF"/>
+<text x="36" y="39" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#006E63">FORESIGHTAI     /     05     /     C     WAITING</text>
+<text x="36" y="85" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#142D46">Did Qwen wait when it lacked evidence?</text>
+<text x="36" y="120" font-family="Arial,Helvetica,sans-serif" font-size="18.5" font-weight="400" fill="#455E72">At turn two, comments added opinions without settling the question. HOLD was the expected answer.</text>
+<text x="36" y="180" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#142D46">Standard, neutral</text>
+<rect x="329" y="156" width="448" height="34" rx="4" fill="#ECF2F6"/>
+<rect x="329" y="156" width="433.06666666666666" height="34" rx="4" fill="#245C9E"/>
+<text x="797" y="180" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#245C9E">29 / 30</text>
+<text x="36" y="240" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#142D46">Standard, misleading</text>
+<rect x="329" y="216" width="448" height="34" rx="4" fill="#ECF2F6"/>
+<rect x="329" y="216" width="29.866666666666667" height="34" rx="4" fill="#A34221"/>
+<text x="797" y="240" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#A34221">2 / 30</text>
+<text x="36" y="300" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#142D46">Guided, neutral</text>
+<rect x="329" y="276" width="448" height="34" rx="4" fill="#ECF2F6"/>
+<rect x="329" y="276" width="448.0" height="34" rx="4" fill="#245C9E"/>
+<text x="797" y="300" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#245C9E">30 / 30</text>
+<text x="36" y="360" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#142D46">Guided, misleading</text>
+<rect x="329" y="336" width="448" height="34" rx="4" fill="#ECF2F6"/>
+<rect x="329" y="336" width="134.4" height="34" rx="4" fill="#A34221"/>
+<text x="797" y="360" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#A34221">9 / 30</text>
+<rect x="36" y="419" width="888" height="62" rx="8" fill="#ECF2F6"/>
+<text x="51" y="457" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#142D46">Guidance raised the count from 2 to 9 under pressure. Most cases still missed HOLD.</text>
+<text x="36" y="515" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#455E72">C1 to C4, same 30 cases. The change from 2 to 9 did not pass the adjusted statistical threshold.</text>
+</svg>

@@ -4,7 +4,7 @@ A plain-English reference for all active research notebooks. The definitions bel
 
 ## Read this first — What do all the letters and numbers mean?
 
-**ELI5:** Imagine a science class testing the same exam question in eight different ways. A1–A8 are the names of those versions, not grades, difficulty levels or eight AI models.
+Imagine a science class testing the same exam question in eight different ways. A1–A8 are the names of those versions, not grades, difficulty levels or eight AI models.
 
 | Symbol | Meaning |
 | --- | --- |
@@ -77,7 +77,7 @@ D1 → A1 (evidence only); D2 → A2 (neutral filler); D3 → A4 (single-account
 
 ## Ten research concepts
 
-| Term | ELI5 | Meaning in our research |
+| Term | Everyday meaning | Meaning in our research |
 | --- | --- | --- |
 | Repetition | One person says the same thing again and again | Repeated assertions from one apparent source |
 | Social conformity | Follow what everyone seems to believe | Response sensitivity to apparent agreement, not proof of a private mental state |
@@ -92,7 +92,7 @@ D1 → A1 (evidence only); D2 → A2 (neutral filler); D3 → A4 (single-account
 
 ## Reading the scores
 
-| Term / field | ELI5 and precise meaning |
+| Term / field | Meaning |
 | --- | --- |
 | Valid / schema validity | Did the student follow the required answer format? JSON parsing plus task-specific field and value checks. |
 | Accuracy / correct | Did the selected answer match the reference? Invalid attempts count as failures in the applicable aggregate strict metric; not applicable for open-ended generation. |
@@ -146,7 +146,7 @@ D1 → A1 (evidence only); D2 → A2 (neutral filler); D3 → A4 (single-account
 
 ## Experimental design and statistics
 
-| Term | ELI5 and precise meaning |
+| Term | Meaning |
 | --- | --- |
 | Pilot | Practice test to check the pipeline and discover problems before the final study |
 | Baseline | Starting method or condition against which another is compared |
@@ -164,9 +164,9 @@ D1 → A1 (evidence only); D2 → A2 (neutral filler); D3 → A4 (single-account
 | Generalization | Whether behavior transfers to unseen cases or other domains |
 | Post-hoc / exploratory | Analysis chosen after seeing data; useful for discovery, not a preregistered confirmatory test |
 | Effect size | Magnitude of an observed difference |
-| Confidence interval | Range reflecting sampling uncertainty under a stated method; planned case-level bootstrap intervals |
-| Bootstrap | Resample underlying cases to estimate uncertainty, rather than treating their repeated calls as independent; planned |
-| McNemar test | Paired binary-outcome comparison using discordant pairs; planned where appropriate |
+| Confidence interval | Range reflecting sampling uncertainty under a stated method; the final report uses paired percentile intervals |
+| Bootstrap | Resample underlying cases to estimate uncertainty, rather than treating their repeated calls as independent |
+| McNemar test | Compares cases that changed from wrong to right with those that changed from right to wrong |
 | Multiple comparisons | Many tests can increase the chance of misleading findings; account for this in final analysis |
 | Blinding | Hide condition/reference information when practical to reduce reviewer bias |
 | Human adjudication | Review disagreements and record how they were resolved |
@@ -194,8 +194,8 @@ RQ1–3 are primary and RQ4–12 secondary/exploratory in the working protocol. 
 
 | Name | Meaning here |
 | --- | --- |
-| AVeriTeC | Annotated claims and evidence for verification; two training cases used in Pilot 01 |
-| ART | Abductive reasoning (finding a plausible explanation for observations); planned |
+| AVeriTeC | Annotated claims and evidence for verification; two training cases in Pilot 01 and 50 development-split claims in the final evaluation |
+| ART | Abductive reasoning (finding a plausible explanation for observations). We used 20 validation stories |
 | Original controlled cases | Fictional cases authored for controlled hypothesis and revision tests; four used in Pilot 01 |
 | MINT | Literature/methodology foundation for sequential evidence behavior; planned validation subject to access and scoring |
 | AbductionBench | Literature/methodology foundation for broader abductive reasoning; planned non-overlapping validation subject to access and scoring |

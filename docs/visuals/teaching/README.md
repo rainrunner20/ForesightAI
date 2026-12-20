@@ -1,6 +1,6 @@
 # White-background teaching diagrams
 
-These original diagrams are embedded in the numbered notebooks. All diagrams identify whether they show measured development data, an experimental design or an invented example. They do not show hidden model reasoning. Use them for study or reuse them in presentation preparation.
+These original diagrams are embedded in the numbered notebooks. All diagrams identify whether they show measured development data, an experimental design or an invented example. They do not show hidden model reasoning. [Completed results in seven figures](../../VISUAL_RESEARCH_GUIDE.md). The numbers below refer to the original experiments.
 
 - [Notebook 01: from record to score](from-record-to-score.svg)
 - [Notebook 01: three suite map](three-suite-map.svg)

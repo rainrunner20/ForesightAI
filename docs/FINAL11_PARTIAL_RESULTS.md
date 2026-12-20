@@ -1,6 +1,9 @@
-# Notebook 11 — partial final evaluation (603/1,000 calls)
+# Historical checkpoint · 603 of 1,000 responses
 
-## Status and provenance
+> The run resumed and finished on December 13. These 603 calls are included in the [completed evaluation](FINAL11_COMPLETE_RESULTS.md). The notes below describe December 3 only.
+
+
+## Status at the checkpoint and provenance
 December 3, 2026: coordinator reported a PC interruption while away and elected to stop at the saved checkpoint rather than complete the remaining 397 calls. No claim of a completed final experiment. The private ZIP has SHA-256 `cda0cf4660a569a23d73900daab68f18b0b2d9dae111021bf4fd6bc872366fe2`; frozen plan SHA-256 `aa09da0c560ef7c4450bc5a9f0d4eaaff185cdf46a4cf5ce4d239678040bce2f`; run ID `b9dadbd23bcfecda`. ZIP CRC passed. All 603 IDs are unique, match the frozen plan and exactly follow the first 603 calls in the preplanned shuffled block sequence. Prompt hashes and actual C conversation histories match; automatic scores independently recomputed from raw responses matched every saved score. This checks internal consistency, not independent authentication or semantic correctness. Original archive remains private and resumable.
 
 Model: Qwen3-4B pinned revision 1cfa9a7208912126459214e8b04321603b3df60c; NF4 double quantization, FP16 compute, greedy decoding, thinking disabled, RTX 4060 Ti, max input 6000, max generation 400. 584 earlier development calls + 603 partial final calls = 1187. 

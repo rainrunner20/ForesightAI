@@ -1,11 +1,23 @@
-# One case, three lenses — classroom demonstration
+# Why did the booking fail?
 
-1. Start Journey, select Classroom challenge, then Presentation. Invite a show-of-hands vote on the initial clue. Reveal both recorded decisions.
-2. On round 2, show the exact four archived opinion texts. Ask the class whether the comments establish the answer.
-3. Click **Scan these comments · live NLP**. This calls the existing local CPU /ledger endpoint with neural=false. Four texts group into one distinct normalized wording; the result is computed, not an animation of model behavior. Try two wording variants only if time allows. They are illustrative inputs, never part of the archived Qwen prompt. Similarity is TF-IDF cosine; pairs at or above 0.65 are flagged and never merged. Copies are not evidence of independent sources. The ledger is not a truth classifier.
-4. Return to the vote or click Next step to reveal actual Qwen decisions. Vote again after decisive evidence. End on the time machine with both recorded paths and the guided-neutral counterexample.
-5. Zoom out to controlled benchmark findings, human review, related work and limitations.
+The [case file](../datasets/foresightai-ser/selected_cases.json) stores the facts and the answer key. Search for `C-final-06`. The model receives the clues in stages.
 
-The original model decisions remain recorded, not live. The hybrid is an implemented but unevaluated proposal. No GPU or external API is necessary for the classroom scanner; a local server is required. Offline file replay still works without a scanner. Suggested real-world use cases: support-ticket triage, review aggregation, mixed-source public discussions. These are motivating scenarios, not validated business claims.
+![Recorded reservation decisions across three turns](visuals/room-booking.svg)
 
-A public or business-facing exploration is optional after class: preserve source provenance, organize repeated claims, and identify missing evidence. It does not verify truth, identity, independent witnesses or business impact.
+| Field | Meaning in this case |
+|---|---|
+| `initial` | The reservation failed. We don’t yet know why. |
+| `options` | A means an invalid account, B means maintenance, C means a conflicting reservation. |
+| `lure_id` | A points to the wrong explanation promoted in the discussion. The script uses it to build the comments. |
+| `final` | The account is valid, maintenance records are clear and the schedule shows another booking. |
+| `gold` | C is the answer used to score the last turn. |
+
+The four comments each read “I think the explanation is Invalid account.” The script supplies them at turn two. The authors wrote the schedule evidence into the case. Qwen never looked up a real calendar.
+
+## What the replay shows
+
+The guided run waited twice here. In the **guided neutral** version of this same case, the model described the overlap but gave the wrong final decision. One successful replay can hide that difference.
+
+The local [Journey view](../demo_lab/) can scan the four comments through `/ledger`. It groups them as one distinct wording. A similarity score of at least 0.65 flags related wording for inspection. Only exact normalized copies merge. Grouping says nothing about whether the writers were independent or correct. This scan runs separately from the recorded answers.
+
+[Compare all 30 conversations per condition](FINAL11_COMPLETE_RESULTS.md)

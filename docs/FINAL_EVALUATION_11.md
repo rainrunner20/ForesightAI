@@ -1,6 +1,8 @@
 # Notebook 11 — final evaluation, 1,000 calls
 
-This stage is separate from the 584 completed pilot/development calls. No inference has been run on the final cases. No changes to the model or prompts after the plan is approved.
+We fixed the cases, prompts and scoring rules before the final run. All 1,000 calls finished on December 13, 2026. The 584 development calls are separate. [Complete results](FINAL11_COMPLETE_RESULTS.md)
+
+![Breakdown by task](visuals/call-counts.svg)
 
 | Suite | Cases | Design | Calls |
 | --- | ---: | --- | ---: |
@@ -11,15 +13,13 @@ This stage is separate from the 584 completed pilot/development calls. No infere
 
 Sources: official [AVeriTeC development file](https://github.com/MichSchli/AVeriTeC/blob/main/data/dev.json); [ART dataset card](https://huggingface.co/datasets/allenai/art) (license unspecified on mirror; local course research, no redistribution, verify applicable terms). ART label 1/2 maps to hypothesis 1/2; skip unlabeled 0. ART native two choices; original B five choices. Benchmark results are adaptations, not official leaderboard scores. Source files downloaded once and digests recorded. A excludes normalized exact claim duplicates with the entire cached training split. No claim about absence from pretraining or paraphrase overlap. Original cases are new authored cases, not third-party benchmarks; close analogues were removed where noticed, but general domain overlap is unavoidable.
 
-## Steps on the Windows GPU PC
+## How the Windows runner works
 
-1. Pull the main branch, close other GPU kernels/games/Docker, and refresh the installed sync script.
-2. Run CPU unit tests; if Parquet support is missing install only pyarrow in the existing environment.
-3. Run `Run-Final-Evaluation.cmd`, option 1. It downloads AVeriTeC dev and ART validation data, selects cases deterministically, matches rendered token counts for A2/A4/A5, and saves private frozen_plan.json and CASE_REVIEW.md. It does not load model weights or generate answers.
-4. Review CASE_REVIEW.md (40 authored cases): plausible alternatives, insufficient early evidence in C, defensible reference. Ask a teammate to inspect cases before any model outputs; record concerns and any amendments before freezing. Do not claim approval is independent validation if it is only the coordinator's decision.
-5. Option 2; type FREEZE only after reviewing the protocol and authored cases. The exact plan hash and environment are recorded. Run on the original desktop if possible. If interrupted, rerun option 2 on the same environment; each response has an atomic checkpoint. Do not change the bank, code, model or environment mid-run. Do not inspect intermediate outcomes to tune prompts.
-6. Option 3 shows progress. Final ZIP is generated only after all 1,000 unique planned IDs are present and ZIP integrity is checked. Refresh the existing sync script before inference; confirm cloud upload, not just local copy.
-7. Open Notebook 11 to review charts after completion. Do not run old notebooks again.
+1. Option 1 in `Run-Final-Evaluation.cmd` selects cases, checks token counts and writes the private plan and case review. It does not generate answers.
+2. Option 2 records the approved plan and environment, then saves each response as it arrives. Resuming requires the same configuration and checkpoint.
+3. Option 3 reports progress. The runner checks all 1,000 trial IDs and the ZIP before reporting completion.
+
+[Chapter 05](../notebooks/05_Final_Results.ipynb) summarizes the finished run. The executable notebook retains its earlier checkpoint analysis.
 
 CPU tests: `python -m unittest discover -s tests -p test_final_evaluation.py`. The tests use mock token counts and synthetic inputs; actual source/tokenizer preflight and CUDA inference must pass locally. Do not bypass a preflight failure.
 

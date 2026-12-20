@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img"><title>What did the scripts check?</title>
+<rect x="0" y="0" width="960" height="540" rx="0" fill="#FFFFFF"/>
+<text x="36" y="39" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#006E63">FORESIGHTAI     /     07     /     SCORING</text>
+<text x="36" y="85" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#142D46">What did the scripts check?</text>
+<text x="36" y="120" font-family="Arial,Helvetica,sans-serif" font-size="19.0" font-weight="400" fill="#455E72">The same scoring rules applied across prompt versions. Reading the explanation is a separate task.</text>
+<rect x="36" y="148" width="888" height="56" rx="8" fill="#142D46"/>
+<text x="50" y="183" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Check</text>
+<text x="204" y="183" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Question</text>
+<text x="605" y="183" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">What we learned</text>
+<rect x="36" y="209" width="888" height="56" rx="8" fill="#ECF2F6"/>
+<text x="50" y="244" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#006E63">Format</text>
+<text x="204" y="244" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">Did the answer fit the required fields?</text>
+<text x="605" y="244" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">975 of 1,000 did.</text>
+<rect x="36" y="270" width="888" height="56" rx="8" fill="#F5F8FA"/>
+<text x="50" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#006E63">Choice</text>
+<text x="204" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">Did the decision match the key?</text>
+<text x="605" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">The task determines the key.</text>
+<rect x="36" y="331" width="888" height="56" rx="8" fill="#ECF2F6"/>
+<text x="50" y="366" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#006E63">Meaning</text>
+<text x="204" y="366" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">Did the reasoning fit the evidence?</text>
+<text x="605" y="366" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">Final review remains open.</text>
+<rect x="36" y="419" width="888" height="62" rx="8" fill="#ECF2F6"/>
+<text x="51" y="457" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#142D46">A well-formatted answer can still be wrong. A correct choice can come with a poor reason.</text>
+<text x="36" y="515" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#455E72">Development only: two reviewers agreed on 289 of 319 field ratings. That measures agreement, not accuracy.</text>
+</svg>

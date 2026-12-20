@@ -1,6 +1,6 @@
 # Studio extension — RAG, QLoRA and classroom UX
 
-This extension is **separate from the frozen 584 development + 603 partial final-stage calls**. It does not change their code, score, dataset, prompts or archive. The guidance had mixed effects; retrieval and the new adapter require their own evaluation. Do not present any unexecuted capability as a measured result.
+This extension is **separate from the frozen 584 development and 1,000 final calls**. It does not change their code, score, dataset, prompts or archive. The guidance had mixed effects; retrieval and the new adapter require their own evaluation. Do not present any unexecuted capability as a measured result.
 
 ## 1. Start the studio
 
@@ -60,8 +60,6 @@ Run status with:
 
 Restart Studio and inspect Model & training. If a completed adapter exists, select the optional third comparison column. Use no retrieval during separate adapter evaluation; retrieval on/off needs its own controlled study if making efficacy claims. If training fails or is not completed, the app still works without it.
 
-## 5. Before class
+## 5. Interpreting a session
 
-Run the offline replay and review the existing 8-minute deck. Use the new app as an optional engineering extension. Show an actual RAG lookup if ready. Show training/evaluation metrics only if they exist. Do not add unverified improvement claims to the paper. The original partial final and development human review remain the primary research results.
-
-Implementation references: Hugging Face PEFT quantization guide https://huggingface.co/docs/peft/main/en/developer_guides/quantization ; MediaWiki Action API search https://www.mediawiki.org/wiki/API:Search ; Brave web search API https://api-dashboard.search.brave.com/documentation/services/web-search .
+A replay uses recorded answers. A live session can use newly retrieved passages. Check the source text before treating a citation as support. Neither mode updates the [final evaluation](FINAL11_COMPLETE_RESULTS.md).

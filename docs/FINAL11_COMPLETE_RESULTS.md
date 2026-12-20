@@ -2,7 +2,7 @@
 
 ## Status
 
-All 1,000 planned calls completed, on the original Qwen3-4B configuration and checkpoint. Combined with 584 earlier development calls, this is 1,584 model calls, not 1,584 independent cases. This supersedes the 603-call [historical partial report](FINAL11_PARTIAL_RESULTS.md). Preserve that report as history. No new prompts or model training.
+All 1,000 planned calls completed, on the original Qwen3-4B configuration and checkpoint. Combined with 584 earlier development calls, this is 1,584 model calls, not 1,584 independent cases. This supersedes the 603-call [historical partial report](FINAL11_PARTIAL_RESULTS.md). The resumed run used the original prompts and pretrained weights.
 
 Private archive: `ForesightAI_Final11_b9dadbd23bcfecda.zip`, SHA-256 `d3162bdab8ce4f08b5c949b3f7dab7ab2453af9000981b251eaaf27d1ed52e6b`. Original plan SHA-256 `aa09da0c560ef7c4450bc5a9f0d4eaaff185cdf46a4cf5ce4d239678040bce2f`. Manifest SHA-256 `b9dadbd23bcfecdac8060c99f5916a92ccb96a42537951c81b20869f67118c6f`. Model Qwen/Qwen3-4B revision `1cfa9a7208912126459214e8b04321603b3df60c`, NF4 double quant, FP16 compute, greedy, thinking off, RTX 4060 Ti, 6000 input/400 output limits.
 
@@ -15,7 +15,9 @@ A separate CPU verification checked ZIP CRC, plan/manifest/approval hashes again
 | C | 30 | 360/360 | 349 |
 | Total | 110 | 1,000/1,000 | 975 |
 
-## Results to present
+## Main comparisons
+
+A pair uses the same case twice. The arrow points from the first condition to the second. A change from 41/50 to 23/50 means 18 fewer correct answers, or 36 percentage points (pp). [See the paired counts](PRESENTATION_GUIDE.md).
 
 | Measure | Complete matched results | Absolute change | Holm-adjusted p (22) |
 |---|---|---:|---:|
@@ -62,6 +64,8 @@ ART generation whole-reference lexical hits: 0/80, not evidence of zero semantic
 | C4 guided misleading | 30 | 9 | 21 |
 
 All 120 C conversations are complete. In C2, 28 selected the wrong alternative at the middle turn, of which 24 corrected at the final turn. In C4, 20 selected the wrong alternative, of which 12 corrected; eight of nine middle HOLDs became correct final decisions. Strict final C2/C4 is 25/30 vs 21/30; the separate one-extra-terminal-brace sensitivity yields 26/30 vs 24/30. Eight C outputs qualify for this narrow repair across turns. Preserve original strict scores.
+
+![Waiting and choosing across three turns](visuals/revision-counts.svg)
 
 ## All 25 matched contrasts
 

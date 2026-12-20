@@ -1,15 +1,16 @@
-# ForesightAI — eight-minute presentation
-Current research: 1,187 recorded calls (584 development + 603/1,000 final). Hybrid evaluation pending.
+# What changed on the same 50 claims?
 
-| Time | Show |
-|---|---|
-| 0:00–0:45 | Audience mystery: vote before the rumor and new evidence |
-| 0:45–1:30 | Search live social and news; explain the product |
-| 1:30–2:30 | A/B/C research suites, AVeriTeC/ART and original cases |
-| 2:30–3:30 | Matched final neutral 15/17 vs misleading 8/17; mixed guidance effects |
-| 3:30–5:45 | Try product reviews; show animated ledger and actual comparison if tested |
-| 5:45–6:45 | Retrieval → preprocessing → ledger → Qwen |
-| 6:45–7:30 | Notebook12 proposed 120-call comparison; update with measured results only; development human agreement 90.6% |
-| 7:30–8:00 | Conclusion: follow evidence, not popularity. One model; partial final; no guaranteed safeguard. |
+![Verdicts by prompt version](visuals/verdict-counts.svg)
 
-Rehearse with a stopwatch. Use recorded reservation replay if live fails. Do not present fictional examples as actual news or recorded results as live. Update the slide deck and paper separately.
+Qwen got 41 claims right with neutral comments and 23 with misleading comments. Did 18 answers get worse, or did some improve while others got worse? Matching the same claim across both runs gives the answer.
+
+| Neutral result | Correct with misleading comments | Wrong with misleading comments |
+|---|---:|---:|
+| Correct | 23 stayed correct | **18 became wrong** |
+| Wrong | **0 improved** | 9 stayed wrong |
+
+Each claim appears in one cell. The 23 and 9 stayed the same. The other 18 all changed in one direction. Accuracy fell from 82% to 46%, a drop of 36 percentage points.
+
+McNemar’s test asks how surprising that imbalance would be if changes in either direction were equally likely. We also used the Holm adjustment because checking many comparisons increases the chance that one looks convincing by accident. We chose the group of tests after seeing results, so this analysis is exploratory.
+
+[All paired comparisons](FINAL11_COMPLETE_RESULTS.md) · [Visual guide](presentation/)

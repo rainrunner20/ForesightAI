@@ -8,11 +8,13 @@ These are the exact 110 test cases from the completed Final11 frozen evaluation.
 | ART — Abductive Reasoning in narrative Text | 20 | B | [selected_cases.json](art/selected_cases.json) |
 | ForesightAI-SER — Social Evidence Reasoning (our custom collection) | 40 (10 hypothesis, 30 sequential) | B and C | [selected_cases.json](foresightai-ser/selected_cases.json) |
 
-## What to show in a presentation
+## Three records to explore
 
 - AVeriTeC: search for `AV-dev-357`. Each record has a claim, evidence questions/answers and source URLs, and a gold verdict. This is a historical benchmark claim, not a current statistic or an endorsement of the claim.
 - ART: search for `ART-val-756`. Each record has two observations, a reference explanation, an alternative explanation (lure), and the two labeled candidates. We ask Qwen to generate explanations or rank the supplied candidates.
-- ForesightAI-SER: search for `B-final-01` (barcode failure; five possible explanations) and `C-final-06` (room booking; three choices and new evidence). The original authored case bank is also in [research/final_case_bank.json](../research/final_case_bank.json). These fictional scenarios are a project-specific collection, not an externally validated benchmark; ForesightAI-SER is a presentation name for the existing bank.
+- ForesightAI-SER: search for `B-final-01` (barcode failure; five possible explanations) and `C-final-06` (room booking; three choices and new evidence). The original authored case bank is also in [research/final_case_bank.json](../research/final_case_bank.json). These fictional scenarios are a project-specific collection, not an externally validated benchmark; ForesightAI-SER is the collection name for the existing bank.
+
+[Follow the room-booking case one turn at a time](../docs/CLASSROOM_DEMO.md).
 
 ## Sources, attribution and permitted use
 

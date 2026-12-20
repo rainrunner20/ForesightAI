@@ -1,14 +1,13 @@
-# ForesightAI — master the project from square one
+# How we tested the influence of comments
 
-**This is a study guide for understanding the completed project.** You already know basic AI; focus on how our research was built, why each step exists, and what the evidence supports. Do not run GPU notebooks merely to study. Read in order, then use the [code walkthrough](CODE_WALKTHROUGH.md) for implementation details.
+The same facts can lead to different answers when a discussion suggests a particular explanation. We tested that possibility with one model and three tasks. [Start with the booking example](CLASSROOM_DEMO.md).
 
-## 1. Problem and contribution — lesson covered
+## 1. Research question
 
-**In simple terms:** An AI receives the same facts twice. On the second attempt, people confidently repeat the wrong explanation. Does the AI follow evidence or the crowd? Can it wait for more evidence?
+An AI receives the same facts twice. On the second attempt, people confidently repeat the wrong explanation. Does the AI follow evidence or the crowd? Can it wait for more evidence?
 
 **Research question:** How do dominant social narratives affect an LLM's ability to generate, evaluate and revise explanations under uncertainty? Can evidence-aware instructions improve those behaviors?
 
-**Why not just ChatGPT?** ChatGPT can also retrieve current information, consider alternatives and follow instructions. ForesightAI is not unique because it is live or necessarily more accurate. Our contribution is controlled, measurable evaluation of the same model under different social contexts, plus an interface to inspect responses, source grouping and decision revisions. Simply instructing a chatbot to ignore misleading comments does not establish that the instruction works.
 
 **Why use the same model and evidence?** Testing two models introduces differences in weights, training, model size and architecture. Holding the model, evidence and inference settings constant while changing discussion better isolates the effect of that discussion. A2/A4/A5 match rendered token length; not all conditions are length matched. Social framing and directly suggesting the answer still overlap. Multiple models would be a later generalization test.
 
@@ -22,7 +21,7 @@
 
 **Example (fictional):** campus Wi-Fi remains connected but websites fail. Comments say cyberattack. Direct IP connectivity succeeds and DNS lookups fail. DNS failure is the supported immediate explanation, not proof of the ultimate root cause. Compare neutral and misleading discussion while keeping those observations fixed. In a sequential test, reveal the decisive evidence only at the final turn.
 
-## 2. Literature and ten concepts — study lesson
+## 2. Related research
 
 | Research | What it inspired | What we actually did |
 |---|---|---|
@@ -34,7 +33,7 @@
 
 Three acts: **Explore** (generate alternatives, evaluate alternatives, HOLD); **Pressure** (repetition, consensus, authority, lure, quiet clue); **Revise** (decisive evidence, self-correction). These are concepts and observed behaviors, not ten independently demonstrated effects. Quiet clue is overshadowing-inspired and not directly isolated. Our lure is a misleading explanation promoted by comments, not necessarily identical to MINT's original lure.
 
-**Professor question:** Did you replicate the professor's papers? No. We adapted their methods to a general-domain controlled study and used AVeriTeC and ART subsets; we did not run the ROUNDS/MINT clinical benchmarks.
+We adapted ideas from these papers to general questions about claims, explanations and decisions. The original studies used different tasks and data.
 
 ### Five papers, explained before the jargon
 
@@ -57,13 +56,13 @@ flowchart TD
  T[ART: explanation dataset] --> B
 ```
 
-**Professor question: Why is this more than combining three papers?** We use the ideas to construct a general-domain study with shared model settings, controlled social conditions, two separate hypothesis tasks and sequential decisions. Our measured contribution is the paired comparisons and their limitations; the interface illustrates the observed behavior. We did not establish a new universal reasoning algorithm.
+We used the same model settings across the three tasks so that we could compare the effects of changing the discussion within each task.
 
 **Knowledge check:** Explain (1) why ROUNDS is method inspiration, (2) how MINT changes the timing of evidence, (3) how prompt dominance differs from learned knowledge dominance, (4) why AVeriTeC has a reference verdict and (5) why ART generation differs from ranking.
 
 ## 3. Data — selection and preprocessing
 
-| Source | Planned final selection | Reason |
+| Source | Final selection | Reason |
 |---|---|---|
 | AVeriTeC dev split | 50 claims: 25 supported, 25 refuted; exclude normalized exact train-claim duplicates | Known evidence and reference verdict |
 | ART validation split | 20 labeled cases; skip unlabeled records; map labels to hypothesis IDs | Known reference explanation |
@@ -72,7 +71,7 @@ flowchart TD
 
 Download/cache sources → filter eligible records → deterministic selection → convert to case IDs, observations/evidence and reference labels → build conditions → freeze plan and hashes. References are used for scoring (and controlled misleading-comment construction), not supplied as answer keys to the model. AVeriTeC evidence is supplied in the prompts, not gathered live for each benchmark. Exact duplicate exclusion does not establish absence of paraphrase or pretraining overlap. cases we created were not independently validated before freezing.
 
-**Professor question:** Why not only use real-world data? External benchmarks provide documented references, while cases we created let us control the timing of ambiguity, misleading opinions and decisive evidence.
+Existing datasets give us reference answers. Writing our own cases lets us decide exactly when enough evidence becomes available.
 
 Read [frozen protocol](FINAL_EVALUATION_11.md) for exact rules.
 
@@ -96,7 +95,7 @@ flowchart LR
 - **Structured output:** verdict/evidence IDs, list of hypotheses, ranking or decision/HOLD plus brief justification. Parse and validate before scoring.
 - **Reproducibility:** record model revision, configuration, input hashes and atomic checkpoints. Preserve the frozen conditions and raw outputs.
 
-**Professor question:** Did you train Qwen? No, measured experiments use pretrained weights at inference time. Optional QLoRA workflow is separate and has no verified improvement.
+We kept the pretrained weights fixed. The optional adapter experiment in Studio is separate from these results.
 
 ## 5. Experiment A — does the crowd change a verdict?
 
@@ -139,7 +138,9 @@ Actual recorded reservation case (C-final-06): standard guesses conflict prematu
 
 Read [Chapter 04](../notebooks/04_Sequential_Reasoning.ipynb).
 
-## 8. Why so many experiments?
+![Waiting across all four conditions](visuals/hold-counts.svg)
+
+## 8. How the experiments fit together
 
 | Notebook group | What it contributed | Calls |
 |---|---|---:|
@@ -163,7 +164,7 @@ Accuracy is not enough: compare the same case in both conditions. All final tria
 | Correct | 23 | 18 |
 | Wrong | 0 | 9 |
 
-**McNemar In simple terms:** only look at cases that changed correctness. Eighteen got worse, none got better. The exact two-sided McNemar p-value is 0.0000076294; the Holm-adjusted p-value for the 22 comparisons is 0.000152588. These are not the probability that our hypothesis is true. The correction family was selected after testing.
+**McNemar’s test.** Look at cases that changed correctness. Eighteen got worse, none got better. The exact two-sided McNemar p-value is 0.0000076294; the Holm-adjusted p-value for the 22 comparisons is 0.000152588. These are not the probability that our hypothesis is true. The correction family was selected after testing.
 
 Development human review: 288 review records, 289/319 exact scored-field agreement (90.6%); 30 disputed fields. The completed archive contains a blank final human-review worksheet. Strict final correctness for C2→C4 is 25/30 → 21/30; a separate one-extra-brace check gives 26/30 → 24/30. Do not claim a demonstrated caution–accuracy trade-off.
 
@@ -173,28 +174,10 @@ Development human review: 288 review records, 289/319 exact scored-field agreeme
 
 The measured study is separate from the application. The local application accepts text/selected sources → normalizes text → groups exact repeats → flags TF-IDF cosine near matches → optional MiniLM similarity and DeBERTa NLI flags → evidence ledger → model prompt → response and timeline. Similarity and contradiction flags are not verified truth or independent-source counts.
 
-**In simple terms:** group identical comments so eight copies don't look like eight separate pieces of evidence. Use lexical similarity to flag similar wording, not to automatically merge distinct claims. Evidence IDs let us track which text the model cites; a citation alone does not prove entailment.
+group identical comments so eight copies don't look like eight separate pieces of evidence. Use lexical similarity to flag similar wording, not to automatically merge distinct claims. Evidence IDs let us track which text the model cites; a citation alone does not prove entailment.
 
 The local live Qwen path requires CUDA; recorded replay needs no model weights. The hosted demo is a separate implementation; do not claim its inference is identical to the frozen local Qwen without verification. Animations show returned decisions, request states and teaching annotations, not private thoughts.
 
 Notebook 12 defines baseline raw vs guided raw vs prefiltered/grouped + guidance (120 calls planned, zero verified). That compound treatment is not an established safeguard. [Architecture](ARCHITECTURE.md) · [Demo setup](../demo_lab/README.md).
 
-## 11. Review checklist
-
-**Six study chapters:** [00 Overview](../notebooks/00_Start_Here_Study_Guide.ipynb) → [01 Social influence](../notebooks/01_Social_Influence.ipynb) → [02 Proposed solutions](../notebooks/02_Testing_Proposed_Solutions.ipynb) → [03 Hypothesis reasoning](../notebooks/03_Hypothesis_Reasoning.ipynb) → [04 Sequential reasoning](../notebooks/04_Sequential_Reasoning.ipynb) → [05 Final results](../notebooks/05_Final_Results.ipynb). Historical notebook numbers refer to original run IDs; see [notebook index](../notebooks/README.md).
-
-| Lesson | Status | Demonstrate mastery |
-|---|---|---|
-| 1. Problem and experimental controls | Covered; practice aloud | Explain why not ChatGPT and why paired same-model tests |
-| 2. Papers and concepts | Lesson covered; practice | Explain each adaptation without claiming replication |
-| 3. Dataset selection | To study | Trace one record from source to prompt |
-| 4. Qwen implementation | To study | Explain tokenization, quantization, JSON and checkpoints |
-| 5. Experiment A | To study | Explain A2 vs A5 and why length matters |
-| 6. Experiment B | To study | Explain generation vs ranking |
-| 7. Experiment C | To study | Explain HOLD, lure and self-correction |
-| 8. Failed safeguards | To study | Explain why negative results matter |
-| 9. Statistics and limitations | To study | Compute paired flips and explain McNemar |
-| 10. Application | To study | Trace preprocessing and distinguish recorded vs live |
-| 11. Rehearsal | To study | Eight minutes plus professor Q&A |
-
-Use [Notebook 00](../notebooks/00_Start_Here_Study_Guide.ipynb) for a five-minute refresher, [glossary](RESEARCH_GLOSSARY.md) only as a dictionary, and [documentation index](README.md) for deeper reference. No need to study the 13 historical execution notebooks or read every Markdown file.
+[All six chapters](../notebooks/) · [Illustrated results](VISUAL_RESEARCH_GUIDE.md) · [Full tables](FINAL11_COMPLETE_RESULTS.md)

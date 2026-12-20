@@ -1,6 +1,6 @@
-# ForesightAI research plan — current working protocol
+# Development history and original research questions
 
-**Current status: all 584 development calls complete; 603 of 1,000 planned frozen final calls completed. See [partial final results](FINAL11_PARTIAL_RESULTS.md) and [development review audit](DEVELOPMENT_REVIEW_AGREEMENT.md). Historical sections below record the protocol's progression.**
+The notes below follow the project in chronological order. Early targets and follow-up ideas reflect the plan at each stage. We finished 584 development calls and [1,000 final calls](FINAL11_COMPLETE_RESULTS.md). The [final protocol](FINAL_EVALUATION_11.md) lists the cases and comparisons we actually ran.
 
 ## 1. Research question
 
@@ -15,7 +15,7 @@ We study inference with Qwen3-4B, not model training. Model calls are not epochs
 | Repetition | Hearing the same assertion again | A |
 | Social conformity | Following apparent agreement | A |
 | Authority framing | Trusting a claimed expert | A |
-| Lure | Falling for a tempting clue | C |
+| Lure | A tempting wrong explanation | C |
 | Overshadowing-inspired effect | Overlooking less dominant explanations | B |
 | Hold | Waiting until evidence warrants commitment | C |
 | Hypothesis generation | Discovering plausible explanations | B |
@@ -95,7 +95,7 @@ Metrics: appropriate hold, premature commitment, lure effect, final accuracy, co
 
 RQ1–3 are primary; RQ4–12 are secondary/exploratory, with external validation claims conditional on access and comparable protocols.
 
-## 6. Workload and stages
+## 6. Original workload proposal
 
 | Stage | Output |
 | --- | --- |
@@ -110,7 +110,7 @@ RQ1–3 are primary; RQ4–12 are secondary/exploratory, with external validatio
 
 Full target is ~1,160 calls including optional validation, excluding pilot, development and stability repeats. Calls within a case are dependent. Prioritize sound cases and repeatability over an arbitrary count.
 
-## 7. Controls and analysis
+## 7. Proposed controls and analysis
 
 Keep the model checkpoint, precision, decoding, evidence and task schema fixed; record hashes, prompts, raw output, token counts, timing and errors. Use independent conversations except for Suite C's intentional history. Separate development and held-out data. Review rendered token lengths, balance order, repeat a subset for stability, and avoid tuning after seeing final outcomes.
 
@@ -124,7 +124,7 @@ No new foundation-model training, live social scraping, actual school Wi-Fi scan
 
 See [architecture](ARCHITECTURE.md), [pilot run guide](../notebooks/README.md), and [earlier research archive](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-pilot-cleanup-2026-12-01).
 
-## Development 05 — predeclared follow-up (results pending)
+## Development 05 — predeclared follow-up
 
 Notebook 04's completed derived export matches the Development03 archive. Test a single verdict–evidence consistency instruction using six conditions (standard, token-matched irrelevant system addition, consistency guidance × neutral/misleading discussion). Reuse all 12 Development03 cases for debugging and select 12 fresh balanced AVeriTeC training claims before inference, excluding earlier IDs and normalized claim text. 144 additional development calls, not part of the ~1,160 held-out/validation target. Primary descriptive contrast fresh V4 vs V6; clean counterpart V3 vs V5; report paired regressions, abstention, cost, and semantic human review. The 48 fresh V3–V6 responses form the predetermined development human-review set. No effectiveness claim until measurement and review. See Notebook 05 for exact protocol. All original suites and benchmark foundations remain planned.
 
@@ -132,7 +132,7 @@ Notebook 04's completed derived export matches the Development03 archive. Test a
 
 Run 69fc3e51759fae71 completed all 144 calls. Fresh primary V4→V6: 8/12→7/12, 0 helpful, 1 harmful; reused: 6/12→7/12, 2 helpful, 1 harmful. No demonstrated fresh-case benefit; do not adopt guidance as validated. All recorded within-case length controls passed, 143/144 format-valid, 2 NEI, human semantic review pending. A 43,005.282-second recorded timing anomaly requires transparent sensitivity reporting; no measured GPU-efficiency claim. Notebook06 analyzes these outcomes, then structured evidence verification is a candidate next development test, subject to review and frozen controls. No change to the three suites, five foundations, 12 RQs, 10 concepts, or approximately 1,160 planned final/validation calls. Development remains separate.
 
-## Development07 — predeclared bounded follow-up (results pending)
+## Development07 — predeclared bounded follow-up
 
 The group reported general agreement with preliminary AI-assisted error categories; independent individual grades are not supplied. Test a one-call structured evidence-assessment package (per-ID relation and overall assessment before the original verdict) against standard and exactly input-length-matched unrelated additions, each neutral or misleading. 12 previous fresh Development05 cases now reused plus 12 new balanced train cases; 144 calls. Primary fresh S4 vs S6, secondary clean S3 vs S5 and original standard comparisons. Report original strict verdict accuracy, structured compliance and assessment-verdict agreement separately, along with flips, abstention, output length, cap hits, timing and human review. Alignment is not factual support. No automatic override or extra call; defer staged methods to a separate fair compute-controlled test if warranted. Preserve all planned suites, RQs, concepts and dataset foundations. No final held-out results yet.
 
@@ -160,7 +160,3 @@ Verified archive b211213c2f496d8c: 96 unique planned responses, 56,335 bytes, SH
 | C4 guided misleading | 8/8 | 1/8 | 8/8 | 7/7 |
 
 All premature turn-2 commitments in the misleading conditions selected the authored wrong lure. C1 had one invalid final output, C2 one final HOLD, C3/C4 all eight correct. Recovery after decisive evidence was common even without guidance; guidance's modest early improvement does not establish a reliable prevention method. Synthetic cases, small sample, one model, dependent turns, unmatched lengths, and independent human validation pending. Do not infer that the model can independently find or authenticate evidence in the real world. No further development prompt tuning planned before freezing final evaluation.
-
-## Current handoff
-
-The final plan is preserved; do not tune after observing results. Analyze 603 observed responses using matched subsets. The classroom demo lives separately in `demo_lab/`; no raw archive or final score changes are needed. See [team handoff](TEAM_HANDOFF.md).

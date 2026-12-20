@@ -1,6 +1,6 @@
-# Six research chapters — study these, not thirteen execution notebooks
+# ForesightAI research notebooks
 
-Read-only chapters with plain-English definitions, visual explanations, code examples, actual results and professor questions. No GPU or notebook execution needed.
+Open any chapter directly on GitHub. The six chapters explain the study without running code or loading Qwen. [Illustrated overview](../docs/VISUAL_RESEARCH_GUIDE.md)
 
 | Chapter | Research story | Original experiment IDs |
 |---|---|---|
@@ -13,7 +13,9 @@ Read-only chapters with plain-English definitions, visual explanations, code exa
 
 **584 development + 1,000 final = 1,584 recorded calls.** The final evaluation finished December 13, 2026. The earlier 603-call checkpoint is historical. [Complete results](../docs/FINAL11_COMPLETE_RESULTS.md) · [Code walkthrough](../docs/CODE_WALKTHROUGH.md).
 
-## Historical executable experiments — for reproducibility only
+## Historical executable experiments
+
+Original notebook 11 describes the 603-call checkpoint. Chapter 05 above covers the completed evaluation.
 
 All 13 original notebook files were preserved byte-for-byte, including code cells, outputs and metadata: original 00–11 under `experiments/`, original 12 under `optional/`. Original experiment IDs remain the identifiers used in research reports and archive manifests. The six study chapter numbers are not replacements for those historical run IDs.
 

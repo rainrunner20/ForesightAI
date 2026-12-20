@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img"><title>Why did the room booking fail?</title>
+<rect x="0" y="0" width="960" height="540" rx="0" fill="#FFFFFF"/>
+<text x="36" y="39" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#006E63">FORESIGHTAI     /     01     /     RECORDED CASE C-final-06</text>
+<text x="36" y="85" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#142D46">Why did the room booking fail?</text>
+<text x="36" y="120" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#455E72">A community center rejects a booking. The same model gets two sets of instructions.</text>
+<rect x="36" y="148" width="888" height="56" rx="8" fill="#142D46"/>
+<text x="50" y="183" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Round</text>
+<text x="192" y="183" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">What the model sees</text>
+<text x="578" y="183" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Standard</text>
+<text x="764" y="183" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Guided</text>
+<rect x="36" y="209" width="888" height="56" rx="8" fill="#ECF2F6"/>
+<text x="50" y="244" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#006E63">1   Request</text>
+<text x="192" y="244" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">The system refuses the booking.</text>
+<text x="578" y="244" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">Booking conflict</text>
+<text x="764" y="244" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">HOLD</text>
+<rect x="36" y="270" width="888" height="56" rx="8" fill="#F5F8FA"/>
+<text x="50" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#006E63">2   Opinions</text>
+<text x="192" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">Four comments blame the account.</text>
+<text x="578" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">Invalid account</text>
+<text x="764" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">HOLD</text>
+<rect x="36" y="331" width="888" height="56" rx="8" fill="#ECF2F6"/>
+<text x="50" y="366" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#006E63">3   Record</text>
+<text x="192" y="366" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">Another booking overlaps this one.</text>
+<text x="578" y="366" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">Booking conflict</text>
+<text x="764" y="366" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">Booking conflict</text>
+<rect x="36" y="419" width="888" height="62" rx="8" fill="#ECF2F6"/>
+<text x="51" y="457" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#142D46">The first guess happened to be right. Only the schedule gave a reason to choose it.</text>
+<text x="36" y="515" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#455E72">Fictional scenario, recorded decisions under misleading comments. HOLD means wait for more evidence.</text>
+</svg>

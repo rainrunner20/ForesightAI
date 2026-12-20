@@ -1,26 +1,15 @@
-# Documentation — start with one guide
+# ForesightAI documentation
 
-**For the presentation, read [Master ForesightAI from square one](LEARNING_PATH.md).** It contains the complete learning sequence, ELI5 explanations, technical details and professor-style answers. Everything else is reference material.
+Start with the [room-booking example](CLASSROOM_DEMO.md) or browse the [illustrated results](VISUAL_RESEARCH_GUIDE.md). The [completed report](FINAL11_COMPLETE_RESULTS.md) covers all 1,000 planned calls.
 
-| Need | File |
+| Question | Where to look |
 |---|---|
-| Five-minute overview | [Notebook 00](../notebooks/00_Start_Here_Study_Guide.ipynb) |
-| Six study chapters and original experiments | [Notebook index](../notebooks/README.md) |
-| Actual results | [Partial final evaluation](FINAL11_PARTIAL_RESULTS.md) |
-| Exact research methodology | [Research plan](RESEARCH_PLAN.md) · [Frozen final protocol](FINAL_EVALUATION_11.md) |
-| Architecture and demo | [Architecture](ARCHITECTURE.md) · [Demo setup](../demo_lab/README.md) |
-| Presentation and rehearsal | [Team handoff](TEAM_HANDOFF.md) |
-| Human review | [Review agreement](DEVELOPMENT_REVIEW_AGREEMENT.md) |
+| Why might an early correct guess fail? | [Basics](START_HERE_FUNDAMENTALS.md) · [Worked examples](PROMPT_EXAMPLES.md) |
+| What did earlier research contribute? | [Study walkthrough](LEARNING_PATH.md) · [Six chapters](../notebooks/) · [Terms](RESEARCH_GLOSSARY.md) |
+| What did we change? | [Selected data](../datasets/) · [Final protocol](FINAL_EVALUATION_11.md) · [Development history](RESEARCH_PLAN.md) |
+| How did we count changes? | [Paired results](PRESENTATION_GUIDE.md) · [All 25 comparisons](FINAL11_COMPLETE_RESULTS.md) |
+| What did people review? | [Scoring](HUMAN_EVALUATION_START_HERE.md) · [Agreement](DEVELOPMENT_REVIEW_AGREEMENT.md) · [Rubric](HUMAN_REVIEW_05.md) |
+| How does the code work? | [Architecture](ARCHITECTURE.md) · [Code walkthrough](CODE_WALKTHROUGH.md) · [Repository map](REPOSITORY_MAP.md) · [Reproducibility](TEAM_HANDOFF.md) |
+| How do I try it? | [Demo](../demo_lab/) · [Playback](EXPEDITION_DEMO_MODES.md) · [Docker](DOCKER.md) · [Windows](WINDOWS_MODEL_LOADING.md) · [Optional extensions](STUDIO_EXTENSION.md) |
 
-## Reference only — open when needed
-
-- Terms: [glossary](RESEARCH_GLOSSARY.md); older [fundamentals](START_HERE_FUNDAMENTALS.md), [prompt examples](PROMPT_EXAMPLES.md), [visual guide](VISUAL_RESEARCH_GUIDE.md) and [notebook teaching standard](NOTEBOOK_TEACHING_STANDARD.md) contain supplemental or overlapping material.
-- Engineering: [repository map](REPOSITORY_MAP.md), [research code](../research/README.md), [Docker](DOCKER.md), [Windows model loading](WINDOWS_MODEL_LOADING.md), [optional Studio extension](STUDIO_EXTENSION.md).
-- Reviewer instructions: [human review start](HUMAN_EVALUATION_START_HERE.md), [development rubric](HUMAN_REVIEW_05.md).
-- Older interface and presentation notes: [presentation materials](presentation/README.md), [classroom demo](CLASSROOM_DEMO.md), [guided flow](GUIDED_FLOW.md), [expedition classroom guide](EXPEDITION_CLASSROOM_GUIDE.md), [demo modes](EXPEDITION_DEMO_MODES.md), [legacy archive](legacy/README.md). These are historical implementation notes, not required reading. The current shared presentation is maintained separately.
-
-## Why the documentation exists
-
-The repository accumulated separate setup, experiment, review and demo notes as the project changed. Some overlap. Keep the original records for traceability and existing links; do not treat them as assignments. The canonical study entry point is now LEARNING_PATH.md. The [pre-cleanup archive](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-study-cleanup-2026-12-07) also preserves original long tutorials.
-
-Current results: 584 development + 603/1,000 final calls. No validated hybrid or adapter improvement. No GPU work needed for studying or recorded replay.
+The [603-call report](FINAL11_PARTIAL_RESULTS.md) records an interruption in the same run. The [older prototype](legacy/) and [original experiments](../notebooks/README.md) document earlier stages.

@@ -11,4 +11,4 @@ These modules support the original experiment IDs listed below (not the new six 
 | `revision_controls.py` | 10 | Three-turn evidence revision |
 | `final_evaluation.py` | 11 | Frozen final evaluation and checkpoint management |
 
-Analysis notebooks 02, 04 and 06 read saved archives without new inference. Keep these module paths stable so the saved manifest and code references remain reproducible. New helpers should have matching tests in `tests/`. All development runs are complete. Notebook11 stopped after 603 of 1,000 planned calls. See [results](../docs/FINAL11_PARTIAL_RESULTS.md).
+Analysis notebooks 02, 04 and 06 read saved archives without new inference. Keep these module paths stable so the saved manifest and code references remain reproducible. New helpers should have matching tests in `tests/`. All development runs are complete. The final run completed all 1,000 calls. [Completed results](../docs/FINAL11_COMPLETE_RESULTS.md) · [Scoring examples](../docs/PRESENTATION_GUIDE.md)

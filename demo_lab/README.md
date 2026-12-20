@@ -11,7 +11,7 @@ Open http://127.0.0.1:8765. Recorded replay requires Python's standard library o
 ## Three workspaces
 
 - **Investigate:** one guided three-turn workflow; live standard, guided and optional completed local adapter outputs; independent hypothesis suggestions and ranking; source selection and precise prompt/response trace.
-- **Research & metrics:** verified partial-final matched comparisons and the development human review. Counts and denominators are explicit. Mixed guidance effects.
+- **Research & metrics:** [completed comparisons](../docs/FINAL11_COMPLETE_RESULTS.md) and the development human review. Counts and denominators are explicit. Mixed guidance effects.
 - **Model & training:** actual local adapter status, loss history and separate evaluation results only after files exist. No fabricated training measurements.
 
 Session metrics are measured on completed live revision calls (not a confidence score); replay displays decisions, not synthetic latency. The pipeline follows actual request/response states. The concept labels identify experimental topics, not hidden model thought or per-factor scores.
@@ -20,7 +20,7 @@ Optional local RAG uses the project method notes by default and PDFs/text/Markdo
 
 Optional adapter is loaded only when a completed, matching model manifest and weight hash exist. Use the separate QLoRA workflow in [Studio extension](../docs/STUDIO_EXTENSION.md). Stop this server before training or research inference. Use only fictional/non-sensitive data. Server binds to 127.0.0.1; never publish it directly. No final benchmark files modified.
 
-## Presentation polish
+## Playback controls
 
 Use Presentation mode to enlarge decision cards and hide secondary panels, Animations on/off to control motion, and Play full replay to show all three turns. The animated ghost and diagram represent request progress, not model internals. Returned model cards appear as each request finishes; metrics and history update only when a complete turn succeeds. Save session JSON exports current local demo results manually. This file can contain private inputs; do not publish it. The elapsed timer is UI wall time (replay playback time when offline), distinct from measured model latency. GitHub Pages is replay-only; use the local server for inference and retrieval.
 
