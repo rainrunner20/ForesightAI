@@ -19,3 +19,14 @@ class ArtAuditTests(unittest.TestCase):
             "correct_rankings": 20,
         })
         self.assertEqual(cases, json.loads(original))
+
+    def test_rejects_reference_changes_before_scoring(self):
+        for reference, aliases in [
+            ("Missing period", ["Missing period"]),
+            ("Original.", ["Different."]),
+            ("Original.", ["Original.", "Extra."]),
+        ]:
+            with self.subTest(reference=reference, aliases=aliases):
+                case = {"id": "test-story", "reference": reference, "aliases": aliases}
+                with self.assertRaisesRegex(ValueError, "test-story"):
+                    check([case])
