@@ -1,16 +1,17 @@
 # ForesightAI | When AI follows the crowd
 
-[Open the 13-page presentation](ForesightAI_Visual_Research_and_Presentation_Guide.pdf)
+[Open the 16-page presentation](ForesightAI_Visual_Research_and_Presentation_Guide.pdf)
 
-The first example follows a rejected reservation through three turns. From there we explain why we ran 1,000 calls on 110 cases and what happened when the same evidence appeared alongside different comments.
+A room reservation fails. Four people blame the account, but nobody has checked the schedule yet. Should Qwen pick a cause or wait for more evidence? We call waiting **HOLD**.
 
 | Pages | Topic |
 |---|---|
-| 1–3 | The change from 29 to 2 appropriate HOLDs and the recorded reservation case |
-| 4–5 | Data, Python scripts, tokenization and inference |
-| 6–8 | Verdicts, hypothesis generation and ranking |
-| 9 | Why the ART text matcher missed an exact copy |
-| 10–12 | Guidance, independent review and recovery after a wrong choice |
-| 13 | Linked papers, datasets, code and results |
+| 1–3 | The booking problem and why even a correct guess can come too early |
+| 4–6 | Three experiments, 110 cases and 1,000 responses in the main study |
+| 7–8 | How Python ran the experiment and which studies shaped the questions |
+| 9–11 | Claim verification, the milkshake example and the ART scoring error |
+| 12–13 | Qwen’s answers at each turn and the results across all three experiments |
+| 14–15 | When guidance helped and what happened after misleading comments |
+| 16 | Papers, datasets, results, reviewer agreement and the demo |
 
 [Individual figures](../VISUAL_RESEARCH_GUIDE.md) · [Scoring check](../ART_SCORING.md) · [Final tables](../FINAL11_COMPLETE_RESULTS.md)
