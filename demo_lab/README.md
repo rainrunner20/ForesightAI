@@ -8,6 +8,16 @@ From the repository root on Windows, run `Run-Demo.cmd` or:
 
 Open http://127.0.0.1:8765. Recorded replay requires Python's standard library only. Opening `studio.html` directly also works for the GPU-free replay. The previous demo is preserved at http://127.0.0.1:8765/legacy.
 
+## Checking the local replay
+
+With Python 3.10 or newer, the replay also runs from a terminal at the project root without a virtual environment.
+
+```sh
+python -m demo_lab.server
+```
+
+[Server status](http://127.0.0.1:8765/health) reports `ready` when the local server responds. A value of `false` for `model_loaded` is normal during replay. The [recorded booking example](../docs/CLASSROOM_DEMO.md) explains the saved decisions. Ctrl+C stops the server.
+
 ## Following a recorded case
 
 Open the reservation replay. Notice which explanation each run chooses before the schedule appears. The [case record](../docs/CLASSROOM_DEMO.md) explains the choices and the answer key. The research charts come from the completed comparison tables. The ART chart shows ranking only because the [generation matcher failed an exact-copy check](../docs/ART_SCORING.md).
