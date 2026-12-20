@@ -34,4 +34,4 @@ The last answer makes sense on its own terms, but it misreads the schedule.
 
 ## Review history
 
-The group initially discussed a preliminary AI-assisted assessment. The later reviewer worksheets supplied the individual scores above. The [separate 48-response final sample](HUMAN_EVALUATION_START_HERE.md) still awaits independent review.
+We used AI to help identify possible errors during our first discussion. Later, two teammates each read the same 48 development responses and recorded their own scores. We calculated [reviewer agreement](DEVELOPMENT_REVIEW_AGREEMENT.md) from those worksheets. The [separate 48-response final sample](HUMAN_EVALUATION_START_HERE.md) still awaits independent review.

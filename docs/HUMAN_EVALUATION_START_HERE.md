@@ -8,13 +8,19 @@ Two team reviewers each rated the same 144 development responses. One answer can
 
 The final model run is complete. The archive contains a blank worksheet for 48 final responses (12 A, 24 B and 12 C). We have no completed independent review of that sample.
 
+![Two readers agreed on plausibility and coverage for all 24 answers and on unsupported claims for 15 of 24.](visuals/review-results.svg)
+
+**How can both readers agree that an answer makes sense but disagree on the details?** The blue bar counts answers where they gave the same score. Orange counts answers where they gave different scores. These are the same 24 answers from Notebook 09 in every row. The first two rows have no orange because the readers agreed every time, even if they both gave a low score.
+
+Take the milkshake example. Jackson wanted a milkshake and later drank one. Saying he made one at home makes sense. Saying he made it *for his cousin* adds a detail we never gave Qwen. That’s the distinction the last row tests. The readers gave different scores on 9 of 24 answers. That doesn’t mean Qwen invented details exactly nine times.
+
 ## Why 319 ratings for 144 responses?
 
 A reviewer can give one response more than one score. In the first development sample, each reviewer checked 48 responses twice, once for evidence support and once for consistency. That alone accounts for 96 of the 319 rating pairs. Some questions, such as whether the model corrected a mistake, apply only to certain turns.
 
 ## Development worksheets
 
-The project owner has two separate blank reviewer ZIPs and a separate AI-assisted preliminary assessment in authorized private research storage (Google Drive / ForesightAI Research Sync / Human Evaluation). Raw benchmark material and review worksheets do not belong in this public repository. Ask the project owner for the appropriate blank package; do not open the preliminary assessment or private answer key before independently grading.
+Ask the project owner for your own blank reviewer ZIP. Both copies are in the private Human Evaluation folder. Score each answer on your own before opening the answer key or the separate preliminary assessment that used AI. Keep the raw responses and completed worksheets private.
 
 Each package includes the same preselected responses:
 

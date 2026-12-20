@@ -67,7 +67,11 @@ C-final-06 illustrative recorded example: a fictional room reservation is refuse
 
 ## December 6 read-only reanalysis and sensitivity
 
-A preliminary AI-assisted review was followed by a separate CPU rerun of all 603 responses with the frozen scorers. This reanalysis is distinct from the two team reviewers' independently completed manual development evaluations (288 review records; 289/319 exact field agreements). The exact private ZIP checksum, plan/approval hashes, shuffled prefix, prompt hashes, C histories and all saved scores matched. Reproduce from repository root:
+We first used AI to help review the preliminary results. Then we ran the same scoring code on a CPU to see whether it gave us the same scores for all 603 saved responses.
+
+The [human review](DEVELOPMENT_REVIEW_AGREEMENT.md) covered a separate set of 144 development responses. Two teammates each read all 144, giving us 288 review records. Some questions had more than one rating, so we could compare 319 pairs of scores. The reviewers agreed on 289.
+
+The exact private ZIP checksum, plan/approval hashes, shuffled prefix, prompt hashes, C histories and all saved scores matched. Reproduce from repository root:
 
 ```powershell
 python -m research.final11_partial_analysis "C:\path\to\Final11_Partial_20261203_230502.zip"

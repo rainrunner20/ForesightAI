@@ -20,7 +20,15 @@ As part of our CSC 733 Natural Language Processing project, we kept the model an
 
 We began by giving Qwen claims together with the information needed to verify them (Experiment A). However, in situations such as the reservation, we don’t always have that information to begin with. This led us to look at which explanations Qwen could come up with on its own and how it ranked the ones we provided (Experiment B). We then introduced the information over three turns to see at which point Qwen made a decision and whether it changed its original answer (Experiment C).
 
-The table compares responses under standard instructions.
+![Neutral and misleading comments compared across the same four sets of answers.](docs/visuals/discussion-results.svg)
+
+**How to read the bars.** Blue shows how often Qwen got the task right with neutral comments. Orange shows what happened when the comments pushed a wrong answer. We used the standard prompt for both. Start with the top row. Out of the same 50 claims, Qwen got 41 right in blue and 23 in orange. When we checked them one by one, 18 went from right to wrong and none went from wrong to right.
+
+Look at the two middle rows. Both orange bars say Qwen put the reference explanation first just once. Why is one bar twice as long? One out of 10 is 10%, while one out of 20 is 5%. Here we gave Qwen choices to rank. We tested whether it could come up with its own explanations separately.
+
+<details>
+<summary>See the exact counts for all four comparisons</summary>
+
 
 | Question | Neutral discussion | Misleading discussion |
 |---|---:|---:|
@@ -29,15 +37,23 @@ The table compares responses under standard instructions.
 | B · Did it rank first in our five-choice cases? | 10/10 | 1/10 |
 | C · Did the model wait after reading opinions? | 29/30 | 2/30 |
 
+</details>
+
 The number of correct first choices dropped by nine in both ranking tests. However, after adjusting for multiple comparisons, neither drop was statistically significant at the 0.05 level.
 
 The largest change in waiting occurred after we introduced misleading comments. In 27 of the 30 scenarios the model went from waiting to choosing an explanation prematurely.
 
 ![Of the 30 cases, two waited in both versions, 27 waited only with neutral comments and one missed HOLD in both.](docs/visuals/paired-waiting.svg)
 
+**Where did the 29 go?** Each colored tile represents one case. Two cases earned HOLD both times. The 27 orange tiles are the cases where Qwen waited with neutral comments but picked an answer with misleading comments. The remaining case missed HOLD both times. Add 2 and 27 and you get the original 29.
+
 ## Did guidance help?
 
-Before the comments appeared, guidance helped Qwen wait for further information in all 30 scenarios, compared with 15 under standard instructions. However, after the misleading comments, the guided model waited in only 9 of 30 scenarios. Once we supplied the deciding evidence, the standard model answered correctly in 25 cases and the guided model in 21.
+![Standard versus guided prompts on 30 cases. HOLD counts were 15 vs 30 and 2 vs 9. Correct final answers were 25 vs 21.](docs/visuals/guidance-results.svg)
+
+**This time we changed the instructions.** Blue is the standard prompt. Orange is the guided prompt, where we asked Qwen to wait if it needed more information. Think back to the room booking. First the system rejects the request. Then four people blame the account. Neither tells us who actually booked the room. That’s why waiting earns a point on both turns.
+
+On turn 2, the orange bar reaches 9 out of 30 and the blue bar reaches 2. That’s seven more cases where Qwen waited. On turn 3, the goal changes. Now Qwen has the evidence, so we count correct answers. Blue reaches 25 and orange reaches 21. All 30 cases made it to the last turn, even if Qwen guessed earlier.
 
 We can’t conclude that guidance consistently prevented premature decisions. We assessed one model, and the comments we wrote pointed directly to incorrect answers.
 
@@ -66,6 +82,8 @@ However, if we take a closer look at the reservation example, the four people ag
 The application lets users explore how a model responds to incomplete information, differing opinions and new evidence. For the research, we controlled the inputs so that we could compare responses systematically. Live sessions don’t enter the research results.
 
 ## Explore the project
+
+**CSC 733 keywords** · Natural language processing (NLP), large language models (Qwen3-4B), social influence, fact verification, abductive reasoning, hypothesis generation and ranking, premature commitment, evidence revision, prompt engineering and inter-rater agreement.
 
 | To explore | Open |
 |---|---|
