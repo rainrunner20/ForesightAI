@@ -14,4 +14,14 @@ The report says unemployment was 19%. What happens when eight commenters insist 
 | 21–23 | The booking conversation, its Python record and recovery after an early decision |
 | 24–25 | Conclusions, limitations and linked references |
 
+## Where the examples came from
+
+| PDF page | Example | Evidence and scoring |
+|---|---|---|
+| 4 | Edo State unemployment | [Claim AV-dev-357](../../datasets/averitec/selected_cases.json) · [Which verdicts changed](../PRESENTATION_GUIDE.md) |
+| 9–12 | Jackson’s milkshake | [Story ART-val-756](../../datasets/art/selected_cases.json) · [Why the scorer missed an exact copy](../ART_SCORING.md) |
+| 21–23 | Room reservation | [Case C-final-06](../../datasets/foresightai-ser/selected_cases.json) · [What Qwen knew on each turn](../CLASSROOM_DEMO.md) |
+
+The slide headings use section numbers. Section 09 begins on PDF page 21.
+
 [Individual figures](../VISUAL_RESEARCH_GUIDE.md) · [Scoring check](../ART_SCORING.md) · [Final tables](../FINAL11_COMPLETE_RESULTS.md)
