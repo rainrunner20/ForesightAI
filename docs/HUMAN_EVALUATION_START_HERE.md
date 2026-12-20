@@ -20,7 +20,7 @@ A reviewer can give one response more than one score. In the first development s
 
 ## Development worksheets
 
-Ask the project owner for your own blank reviewer ZIP. Both copies are in the private Human Evaluation folder. Score each answer on your own before opening the answer key or the separate preliminary assessment that used AI. Keep the raw responses and completed worksheets private.
+Each reviewer received a separate worksheet. We used AI for a preliminary assessment and calculated reviewer agreement from the two teammates’ independently recorded scores. The worksheets, answer keys and raw responses remain private.
 
 Each package includes the same preselected responses:
 
@@ -32,7 +32,7 @@ Each package includes the same preselected responses:
 | 10 | Appropriate uncertainty and revision | 24 |
 | Total | | 144 |
 
-Start with 09 and 10 (48 responses each reviewer); the remaining worksheets can follow. Read each worksheet's own rubric. Score independently, retain missing/not-applicable values, and write short notes about ambiguous cases.
+Each worksheet had its own scoring criteria. We compared a pair of ratings only when both reviewers scored that field. A blank entry didn’t count as a zero.
 
 ## Why check the reasoning separately?
 

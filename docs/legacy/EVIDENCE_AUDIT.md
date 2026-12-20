@@ -56,8 +56,7 @@ different measurements: **verdict correctness** versus **citation support**.
 
 For an initial study, two teammates can review separate copies of the same
 export without seeing each other's labels, then adjudicate disagreements
-and report reviewer agreement. Interrater agreement calculation is **not yet
-implemented**; do not claim it has been measured.
+and report reviewer agreement. This audit tool does not calculate inter-rater agreement.
 
 ## Step 3: Summarize reviewer labels
 

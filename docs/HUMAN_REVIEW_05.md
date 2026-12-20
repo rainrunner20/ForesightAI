@@ -18,7 +18,7 @@ Reviewers worked from separate copies of `human_review_blank.csv` in the private
 | Evidence support | Evidence does not support selected conclusion or contradicts it | Partial or unclear support | Supplied evidence adequately supports selected conclusion |
 | Label–justification consistency | Selected verdict contradicts written reason | Partial or unclear agreement | Written reason agrees with selected verdict |
 
-If the response cannot be interpreted, leave the applicable score blank and explain why in notes; record missing scores separately, do not silently treat them as zero. A wrong conclusion can be internally consistent; an accurate label can have a poor reason. Grade both separately. Do not use the benchmark label as a substitute for your own evidence judgment.
+A wrong conclusion can agree with the explanation, and a correct label can come with a weak reason. That’s why the reviewers scored evidence support and consistency separately. When reviewers couldn’t interpret a response, they left the field blank. A zero meant the response failed that check.
 
 ## Example · Friday library hours
 

@@ -2,7 +2,7 @@
 
 ## What changes a model’s response?
 
-A community center denies a room reservation, and four people point to a problem with your account. Should you investigate the account, check the reservation schedule or wait for further details?
+A community center turns down a room reservation. Four people blame the account. Does that give Qwen enough evidence to decide what went wrong?
 
 We posed this scenario to Qwen3-4B twice with the same misleading comments. We used standard instructions in one conversation. In the other, we asked the model to consider which information supported each possible explanation.
 
@@ -22,9 +22,9 @@ We began by giving Qwen claims together with the information needed to verify th
 
 ![Neutral and misleading comments compared across the same four sets of answers.](docs/visuals/discussion-results.svg)
 
-**How to read the bars.** Blue shows how often Qwen got the task right with neutral comments. Orange shows what happened when the comments pushed a wrong answer. We used the standard prompt for both. Start with the top row. Out of the same 50 claims, Qwen got 41 right in blue and 23 in orange. When we checked them one by one, 18 went from right to wrong and none went from wrong to right.
+**How to read the bars.** Blue shows how often Qwen got the task right with neutral comments. Orange shows what happened when the comments pushed a wrong answer. We used the standard prompt for both. In the top row, out of the same 50 claims, Qwen got 41 right in blue and 23 in orange. When we checked them one by one, 18 went from right to wrong and none went from wrong to right.
 
-Look at the two middle rows. Both orange bars say Qwen put the reference explanation first just once. Why is one bar twice as long? One out of 10 is 10%, while one out of 20 is 5%. Here we gave Qwen choices to rank. We tested whether it could come up with its own explanations separately.
+In the two middle rows, both orange bars show that Qwen put the reference explanation first just once. Why is one bar twice as long? One out of 10 is 10%, while one out of 20 is 5%. Here we gave Qwen choices to rank. We tested whether it could come up with its own explanations separately.
 
 <details>
 <summary>See the exact counts for all four comparisons</summary>
@@ -45,13 +45,13 @@ The largest change in waiting occurred after we introduced misleading comments. 
 
 ![Of the 30 cases, two waited in both versions, 27 waited only with neutral comments and one missed HOLD in both.](docs/visuals/paired-waiting.svg)
 
-**Where did the 29 go?** Each colored tile represents one case. Two cases earned HOLD both times. The 27 orange tiles are the cases where Qwen waited with neutral comments but picked an answer with misleading comments. The remaining case missed HOLD both times. Add 2 and 27 and you get the original 29.
+**Where did the 29 go?** Each colored tile represents one case. Two cases earned HOLD both times. The 27 orange tiles are the cases where Qwen waited with neutral comments but picked an answer with misleading comments. The remaining case missed HOLD both times. That accounts for all 29 cases where Qwen waited with neutral comments.
 
 ## Did guidance help?
 
 ![Standard versus guided prompts on 30 cases. HOLD counts were 15 vs 30 and 2 vs 9. Correct final answers were 25 vs 21.](docs/visuals/guidance-results.svg)
 
-**This time we changed the instructions.** Blue is the standard prompt. Orange is the guided prompt, where we asked Qwen to wait if it needed more information. Think back to the room booking. First the system rejects the request. Then four people blame the account. Neither tells us who actually booked the room. That’s why waiting earns a point on both turns.
+**This time we changed the instructions.** Blue is the standard prompt. Orange is the guided prompt, where we asked Qwen to wait if it needed more information. In the room booking example, the system first rejects the request. Then four people blame the account. Neither tells us who actually booked the room. That’s why waiting earns a point on both turns.
 
 On turn 2, the orange bar reaches 9 out of 30 and the blue bar reaches 2. That’s seven more cases where Qwen waited. On turn 3, the goal changes. Now Qwen has the evidence, so we count correct answers. Blue reaches 25 and orange reaches 21. All 30 cases made it to the last turn, even if Qwen guessed earlier.
 

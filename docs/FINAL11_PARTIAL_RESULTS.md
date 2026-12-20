@@ -44,7 +44,7 @@ All 71 observed C conversations are complete three-turn blocks. Each pair below 
 | C final decision | C2→C4 |10|9→7|0|2|0.5000|
 | C final decision | C1→C3 |9|7→5|0|2|0.5000|
 
-All p-values exploratory, unadjusted, multiple comparisons and incomplete execution. Do not claim statistically confirmed universal effects. A2/A5 rendered input lengths match; other contrasts may confound length. ART two-choice and original five-choice ranking kept separate. ART generation is not reported as a headline metric: the whole-reference lexical proxy had 0/54 hits across observed generation calls and cannot establish semantic correctness. Human semantic evaluation of the final sample pending.
+The run was incomplete at this checkpoint. We made several comparisons without adjusting the p-values, so these early results are exploratory. A2/A5 rendered input lengths match; other contrasts may confound length. ART two-choice and original five-choice ranking kept separate. ART generation is not reported as a headline metric: the whole-reference lexical proxy had 0/54 hits across observed generation calls and cannot establish semantic correctness. Human semantic evaluation of the final sample pending.
 
 ## C transitions (all observed complete conversations; not matched across conditions)
 | Condition | Conversations | Appropriate HOLD at initial | HOLD after middle | Final correct | Wrong middle→correct final | HOLD middle→correct final |

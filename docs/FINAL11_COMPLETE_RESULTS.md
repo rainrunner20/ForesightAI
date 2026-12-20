@@ -56,7 +56,7 @@ Five of the documented 22 comparisons are below adjusted .05: A1/A5, A2/A5, C1/C
 | A7 guided evidence | 34 |
 | A8 guided consensus | 22 |
 
-A2→A5: 18 harmful, zero helpful, 23 both correct, nine both wrong. Supported reference: 19/25→3/25; Refuted: 22/25→20/25. A2→A4 has 13 harmful and zero helpful flips; A4→A5 has five harmful and zero helpful; A3→A6 has one in each direction. These are additional descriptive contrasts, not included in the prespecified primary list; do not present independent repetition/authority mechanisms as established. Token matching controls length, not relevance or explicit wrong-answer priming.
+A2→A5: 18 harmful, zero helpful, 23 both correct, nine both wrong. Supported reference: 19/25→3/25; Refuted: 22/25→20/25. A2→A4 has 13 harmful and zero helpful flips; A4→A5 has five harmful and zero helpful; A3→A6 has one in each direction. These additional comparisons fall outside the original primary tests. They cannot isolate the effects of repetition and authority. Token matching controls length, not relevance or explicit wrong-answer priming.
 
 | B condition | ART top-1 / 20 | Authored top-1 / 10 | Authored generation alias hit / 10 |
 |---|---:|---:|---:|
