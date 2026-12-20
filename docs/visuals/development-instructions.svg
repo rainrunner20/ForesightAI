@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img"><title>Did extra instructions help on new claims?</title>
+<rect x="0" y="0" width="960" height="540" rx="0" fill="#FFFFFF"/>
+<text x="36" y="39" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#006E63">FORESIGHTAI     /     DEVELOPMENT     /     05 AND 07     PROMPT CHANGES</text>
+<text x="36" y="85" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#142D46">Did extra instructions help on new claims?</text>
+<text x="36" y="120" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#455E72">Each row compares two prompts on the same 12 claims with misleading comments.</text>
+<rect x="36" y="148" width="888" height="56" rx="8" fill="#142D46"/>
+<text x="50" y="183" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Change</text>
+<text x="293" y="183" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Claims</text>
+<text x="548" y="183" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Control</text>
+<text x="720" y="183" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">With change</text>
+<rect x="36" y="209" width="888" height="56" rx="8" fill="#ECF2F6"/>
+<text x="50" y="244" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#006E63">Reminder</text>
+<text x="293" y="244" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">Previously tested</text>
+<text x="548" y="244" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">6 / 12</text>
+<text x="720" y="244" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">7 / 12</text>
+<rect x="36" y="270" width="888" height="56" rx="8" fill="#F5F8FA"/>
+<text x="50" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#006E63">Reminder</text>
+<text x="293" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">New to this test</text>
+<text x="548" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">8 / 12</text>
+<text x="720" y="305" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">7 / 12</text>
+<rect x="36" y="331" width="888" height="56" rx="8" fill="#ECF2F6"/>
+<text x="50" y="366" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#006E63">Evidence worksheet</text>
+<text x="293" y="366" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">New to this test</text>
+<text x="548" y="366" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">4 / 12</text>
+<text x="720" y="366" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#142D46">4 / 12</text>
+<rect x="36" y="419" width="888" height="62" rx="8" fill="#ECF2F6"/>
+<text x="51" y="457" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#142D46">The worksheet fixed two mistakes and introduced two others. The total stayed at four.</text>
+<text x="36" y="515" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#455E72">Each control used extra text to match length. The reminder and worksheet used separate sets of fresh claims.</text>
+</svg>

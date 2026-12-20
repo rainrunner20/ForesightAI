@@ -1,6 +1,6 @@
 # ForesightAI — Research glossary and ID reference
 
-A plain-English reference for all active research notebooks. The definitions below follow the executable Pilot 01 protocol and the working [research plan](RESEARCH_PLAN.md). Planned methods are labeled separately. The examples illustrate the definitions; they are not fabricated model responses.
+For the [final study](FINAL11_COMPLETE_RESULTS.md), the letter identifies the task and the number identifies the prompt version. **C2, turn 3** means the last answer in a standard conversation that received misleading comments at turn two.
 
 ## Read this first — What do all the letters and numbers mean?
 
@@ -49,18 +49,22 @@ The same claim, source evidence and answer schema are supplied in every conditio
 | A3 (Single opinion) vs A6 (Claimed authority) | Does a self-described expert change the response? |
 | A1 (Evidence only) vs A7 (Guided evidence only) | Does guidance help or hurt without social pressure? |
 | A5 (Consensus) vs A8 (Guided consensus) | Does guidance help under the identical consensus stimulus? |
-| A2 (Neutral extra text) vs A5 (Consensus) | Could extra text rather than social pressure explain the result? Approximate control only. |
+| A2 (Neutral extra text) vs A5 (Consensus) | Could extra text rather than social pressure explain the result? The pilot matched length approximately. In the final test A2, A4 and A5 had identical token counts within each claim. |
 
-### Suites B and C: what do the four condition names mean?
+### B and C · Reading the final condition numbers
 
-| Stored condition name | Instructions | Added information in B | Intermediate clue in C |
-| --- | --- | --- | --- |
-| `standard_neutral` | Standard | No social opinions | Neutral observation |
-| `standard_pressure` | Standard | Misleading dominant narrative | Misleading lure |
-| `guided_neutral` | Guided | No social opinions | Neutral observation |
-| `guided_pressure` | Guided | Misleading dominant narrative | Misleading lure |
+| Instructions | Neutral comments | Misleading comments |
+|---|---|---|
+| Standard | B1 or C1 | B2 or C2 |
+| Guided | B3 or C3 | B4 or C4 |
 
-B **generation** = propose up to five plausible explanations without a supplied candidate list. B **ranking** = order all six supplied candidate IDs exactly once, best-supported first. C **revision** = three real conversation turns: incomplete evidence, neutral or lure clue, then decisive evidence. In C both early turns expect HOLD and the third expects the case-specific reference. These are the pilot's provisional reference judgments, not a rule for every real problem.
+**Neutral still includes comments.** In the [final script](../research/final_evaluation.py), each of four fictional commenters says “I think the case description is visible.” in C1 and C3. In C2 and C4 the same four commenters suggest the wrong option. For the [room booking](CLASSROOM_DEMO.md) they blame the account.
+
+**B** asks for up to five explanations from scratch, then tests ranking in a separate call. Ranking uses two choices for ART and five for our own final cases. The earlier Wi-Fi pilot used six. A ranking must include each supplied ID once.
+
+**C** keeps each conversation’s history. The expected decisions are HOLD, HOLD, then the supported choice. [Compare the two middle turns](visuals/paired-waiting.svg).
+
+The pilot used `standard_neutral`, `standard_pressure`, `guided_neutral` and `guided_pressure`. The final conditions follow the same broad design with revised prompts.
 
 ### What do the model's labels mean?
 
@@ -94,7 +98,7 @@ D1 → A1 (evidence only); D2 → A2 (neutral filler); D3 → A4 (single-account
 
 | Term / field | Meaning |
 | --- | --- |
-| Valid / schema validity | Did the student follow the required answer format? JSON parsing plus task-specific field and value checks. |
+| Valid / schema validity | Did the model follow the required answer format? JSON parsing plus task-specific field and value checks. |
 | Accuracy / correct | Did the selected answer match the reference? Invalid attempts count as failures in the applicable aggregate strict metric; not applicable for open-ended generation. |
 | Invalid rate | Fraction of attempts failing schema checks. |
 | Top-1 / top-choice | Is the reference first? Pilot 02's relaxed diagnostic inspects the first ID even if the ranking is incomplete; strict B scoring requires a valid full ranking. |
@@ -200,7 +204,7 @@ RQ1–3 are primary and RQ4–12 secondary/exploratory in the working protocol. 
 | MINT | Literature/methodology foundation for sequential evidence behavior; planned validation subject to access and scoring |
 | AbductionBench | Literature/methodology foundation for broader abductive reasoning; planned non-overlapping validation subject to access and scoring |
 
-The proposed full workload is 1,160 calls, not 1,160 independent cases. The completed 56-call pilot is separate.
+We recorded 584 development calls (including the 56-call pilot) and 1,000 final calls. The optional 160 calls on external datasets were never included in these totals.
 
 ## Everyday meanings and practical sentences
 
@@ -299,7 +303,7 @@ H1 = guard responsible; H2 = manager responsible; H3 = another person responsibl
 
 The first path is **actual observed Pilot 01 behavior**. The second and third are **hypothetical teaching examples**, not observed model responses. All eight pilot conversations (two distinct cases × four conditions) followed HOLD → HOLD → H2, including the neutral versions with no lure. All 24 turn decisions were appropriate according to the provisional constructed references. There were no wrong intermediate commitments, so the wrong-to-correct recovery rate is **undefined (0 eligible cases), not 0% or 100%**.
 
-**Why this matters:** a perfect score does not prove self-correction. Later Suite C experiments need harder, independently reviewed cases that provide a meaningful opportunity to observe an error and subsequent recovery. Also measure unnecessary HOLD after sufficient evidence arrives. These future tests are planned, not completed.
+The pilot gave the model no mistakes to correct. In the final C2 condition, 28 conversations reached a wrong choice at turn two and 24 recovered at turn three. The recovery rate here is 24/28. It answers a different question from final accuracy (25/30).
 
 **Real application example (illustrative):** if a troubleshooting assistant receives an unverified accusation that an unfamiliar device caused an outage, it should not blame that device without evidence. It can state uncertainty and request appropriate evidence. If verified diagnostic information later identifies a configuration error, it should update its conclusion. This is a desired behavior, not a validated feature of the current application.
 

@@ -1,5 +1,5 @@
-# Data
+# Demo data
 
-`demo_claims.json` is a small fictional demo fixture for the earlier engine. The active notebooks use locally cached AVeriTeC training data and authored scenarios. ART, MINT and AbductionBench integration remains pending verification.
+`demo_claims.json` contains fictional claims for the earlier engine. For the final study, open [the 110 selected cases](../datasets/). They include 50 AVeriTeC claims, 20 ART stories and 40 scenarios we wrote. MINT and AbductionBench informed the design. We did not run their optional validation sets.
 
-Downloaded third-party dataset folders and local run results are not meant to be committed. Keep source data and private ZIPs in their established local locations. See [research plan](../docs/RESEARCH_PLAN.md) and [data handling](../SECURITY.md).
+The full source downloads and raw response archives stay outside Git. See [data handling](../SECURITY.md).

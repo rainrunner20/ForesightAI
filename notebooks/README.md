@@ -17,9 +17,9 @@ Open any chapter directly on GitHub. The six chapters explain the study without 
 
 Original notebook 11 describes the 603-call checkpoint. Chapter 05 above covers the completed evaluation.
 
-All 13 original notebook files were preserved byte-for-byte, including code cells, outputs and metadata: original 00–11 under `experiments/`, original 12 under `optional/`. Original experiment IDs remain the identifiers used in research reports and archive manifests. The six study chapter numbers are not replacements for those historical run IDs.
+The original run numbers match the research reports. We corrected links and edited explanatory Markdown in these copies. Code, outputs, attachments and metadata remain as recorded. The [previous commit](https://github.com/rainrunner20/ForesightAI/tree/4470cce777e9e88d40d27cc7197bc482f8a25540/notebooks) preserves the pre-edit files.
 
-For full original relative links and original notebook working-directory behavior, view the [pre-consolidation archive branch](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-six-notebooks-2026-12-07/notebooks). It preserves the whole repo at the original paths. Do not use it to rerun experiments just to learn them. The archived originals in the current folder are preserved as-is; some relative teaching links assume the old path layout.
+For the old working-directory layout, see the [pre-consolidation branch](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-six-notebooks-2026-12-07/notebooks).
 
 The two legacy terminal launchers use `notebooks/experiments/` for the source notebook but retain `notebooks/` as the working directory and checkpoint location. For manual reproduction, use the archive branch in a separate worktree, the original environment and the original private data/checkpoint paths; never mix checkpoints from different configurations. See [fixed experimental plan](../docs/FINAL_EVALUATION_11.md).
 

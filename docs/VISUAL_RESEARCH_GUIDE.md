@@ -44,4 +44,12 @@ The format check looks for the required fields. The separate [review process](HU
 
 ![What counts as a success?](visuals/score-checks.svg)
 
+## Which cases changed?
+
+[Track the 50 verdicts](visuals/paired-verdicts.svg) · [Track the 30 waiting decisions](visuals/paired-waiting.svg)
+
+## Earlier development tests
+
+These figures use smaller groups from before the final run. [Comments](visuals/development-comments.svg) · [Extra instructions](visuals/development-instructions.svg) · [Ranking](visuals/development-ranking.svg)
+
 [Earlier pilot diagrams](visuals/pilot-overview.svg) · [Development figures](visuals/teaching/)

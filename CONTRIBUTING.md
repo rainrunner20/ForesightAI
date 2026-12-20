@@ -29,7 +29,7 @@ Write natural comments only when code behavior or tradeoffs are not obvious. Avo
 ## Pull request checklist
 
 - [ ] Scope and motivation explained
-- [ ] Research notebooks follow the [visual teaching standard](docs/NOTEBOOK_TEACHING_STANDARD.md), including a one-minute ELI5 introduction and inline explanations
+- [ ] Notebook figures identify the task, sample size and [experiment number](docs/NOTEBOOK_TEACHING_STANDARD.md)
 - [ ] Automated checks pass locally
 - [ ] No datasets, secrets, or output artifacts accidentally committed
 - [ ] UI numbers labeled synthetic unless backed by a named experiment

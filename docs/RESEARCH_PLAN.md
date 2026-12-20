@@ -108,7 +108,7 @@ RQ1–3 are primary; RQ4–12 are secondary/exploratory, with external validatio
 | Analysis and human review | Paired statistics, error cases, limitations, 48 sampled outputs proposed |
 | Product | One-button application using validated techniques |
 
-Full target is ~1,160 calls including optional validation, excluding pilot, development and stability repeats. Calls within a case are dependent. Prioritize sound cases and repeatability over an arbitrary count.
+The original 1,160-call estimate included 160 optional external tests. We completed the 1,000-call final plan and left the optional tests out. The 584 development calls are counted separately.
 
 ## 7. Proposed controls and analysis
 
@@ -123,6 +123,8 @@ Human review: two teammates independently review sampled outputs; hide condition
 No new foundation-model training, live social scraping, actual school Wi-Fi scanning or device attribution. Fictional detective and network cases are examples of the same general reasoning problem. Build the final app only from supported safeguards; live highlights and metrics must reflect actual observable outputs, not invented confidence or private model thoughts.
 
 See [architecture](ARCHITECTURE.md), [pilot run guide](../notebooks/README.md), and [earlier research archive](https://github.com/rainrunner20/ForesightAI/tree/archive/pre-pilot-cleanup-2026-12-01).
+
+The development log below records decisions at the time. [Reviewer scores](DEVELOPMENT_REVIEW_AGREEMENT.md) came later.
 
 ## Development 05 — predeclared follow-up
 

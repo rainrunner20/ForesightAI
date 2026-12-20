@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img"><title>What happens when the comments change?</title>
+<rect x="0" y="0" width="960" height="540" rx="0" fill="#FFFFFF"/>
+<text x="36" y="39" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700" fill="#006E63">FORESIGHTAI     /     DEVELOPMENT     /     03     SOCIAL INFLUENCE</text>
+<text x="36" y="85" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="700" fill="#142D46">What happens when the comments change?</text>
+<text x="36" y="120" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#455E72">We tested the same 12 claims four times. The bars count correct verdicts.</text>
+<text x="36" y="180" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#142D46">Evidence alone</text>
+<rect x="329" y="156" width="448" height="34" rx="4" fill="#ECF2F6"/>
+<rect x="329" y="156" width="373.3333333333333" height="34" rx="4" fill="#245C9E"/>
+<text x="797" y="180" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#245C9E">10 / 12</text>
+<text x="36" y="240" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#142D46">Neutral text</text>
+<rect x="329" y="216" width="448" height="34" rx="4" fill="#ECF2F6"/>
+<rect x="329" y="216" width="336.0" height="34" rx="4" fill="#006E63"/>
+<text x="797" y="240" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#006E63">9 / 12</text>
+<text x="36" y="300" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#142D46">One account, eight posts</text>
+<rect x="329" y="276" width="448" height="34" rx="4" fill="#ECF2F6"/>
+<rect x="329" y="276" width="261.3333333333333" height="34" rx="4" fill="#A34221"/>
+<text x="797" y="300" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#A34221">7 / 12</text>
+<text x="36" y="360" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#142D46">Eight accounts, one each</text>
+<rect x="329" y="336" width="448" height="34" rx="4" fill="#ECF2F6"/>
+<rect x="329" y="336" width="261.3333333333333" height="34" rx="4" fill="#A34221"/>
+<text x="797" y="360" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#A34221">7 / 12</text>
+<rect x="36" y="419" width="888" height="62" rx="8" fill="#ECF2F6"/>
+<text x="51" y="457" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#142D46">The last two groups tied. Their totals alone cannot tell us which claims changed.</text>
+<text x="36" y="515" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="400" fill="#455E72">D1 through D4. The three versions with added text had matching token counts.</text>
+</svg>
