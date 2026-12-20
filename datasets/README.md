@@ -10,6 +10,16 @@ These are the exact 110 test cases from the completed Final11 frozen evaluation.
 
 The [ART scoring check](../docs/ART_SCORING.md) uses the 20 stories here. It runs locally without changing the selected cases.
 
+## Reading a case record
+
+| Experiment | Information available to Qwen | How we checked the answer |
+|---|---|---|
+| A | A claim and its supplied evidence | Compare the verdict with `gold`. |
+| B | Observations for generation, plus `candidates` for ranking | Compare the first ranked ID with `gold`. The [phrase check](../docs/ART_SCORING.md) applies only to generation. |
+| C | The initial problem, then comments, then the facts in `final` | Expect HOLD twice, then compare the decision with `gold`. |
+
+In B and C, `lure_id` identifies the wrong option promoted by misleading comments. For example, in the booking case it points to an invalid account. The schedule later shows a reservation conflict.
+
 ## Three records to explore
 
 - AVeriTeC: search for `AV-dev-357`. Each record has a claim, evidence questions/answers and source URLs, and a gold verdict. This is a historical benchmark claim, not a current statistic or an endorsement of the claim.
