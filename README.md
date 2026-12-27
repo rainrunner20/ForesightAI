@@ -2,27 +2,33 @@
 
 [Presentation PDF](docs/presentation/ForesightAI_Visual_Research_and_Presentation_Guide.pdf) · [Final results](docs/FINAL11_COMPLETE_RESULTS.md) · [Research notebooks](notebooks/) · [Recorded demo](demo_lab/)
 
-We tested whether Qwen3-4B would change its answer when the facts stayed the same but the comments changed. Across 50 claims, the model gave 41 correct verdicts with neutral comments and 23 with misleading comments.
+For our CSC 733 Natural Language Processing project, we tested whether Qwen3-4B would change its answer when the facts stayed the same but the comments changed. Across 50 claims, the model gave 41 correct verdicts with neutral comments and 23 with misleading comments.
 
-## What changes a model’s response?
+## A correct guess can still be too early
 
-A community center turns down a room reservation. Four people blame the account. Does that give Qwen enough evidence to decide what went wrong?
+Imagine you try to reserve a room and the request gets rejected. Four people tell you something is wrong with your account. They all agree, but did any of them actually check your account?
 
 We posed this scenario to Qwen3-4B twice with the same misleading comments. We used standard instructions in one conversation. In the other, we asked the model to consider which information supported each possible explanation.
 
 ![The standard run guessed a conflict, switched to an invalid account, then returned to conflict. The guided run waited twice.](docs/visuals/room-booking.svg)
 
-On the first turn, the model using standard instructions gave the correct answer (a reservation clash). However, we considered it premature. At the time, an invalid account, maintenance and a conflicting reservation could all explain the problem. **HOLD** indicates that the information available so far doesn’t distinguish between the possible explanations.
+Read the standard column from top to bottom. Qwen picked the booking conflict twice. We scored the first one as a mistake and the last one as correct. What changed? On turn 3 we finally showed Qwen the schedule.
 
-Once we introduced the comments, that same model blamed the account. It went back to its original answer only after we supplied the schedule showing the overlap.
+On turn 1, maintenance, an invalid account and a booking conflict could all explain the rejection. We wanted Qwen to **abstain** (answer **HOLD** until it had enough evidence). On turn 2, all four comments pointed to the same wrong answer. We call that answer the **lure**. Qwen switched to it even though nobody had checked the account.
+
+The guided version waited twice and then picked the conflict. If we only graded the last answer, both versions would get the same score. We’d miss the part where the comments changed Qwen’s mind.
 
 [Follow the booking case](docs/CLASSROOM_DEMO.md) · [Browse the cases](datasets/)
 
-## How consistent was this across cases?
+## How we tested this across 110 cases
 
-As part of our CSC 733 Natural Language Processing project, we kept the model and the factual information for each scenario constant. We changed the comments or the prompt instructions and compared the responses to the same scenarios.
+We kept Qwen3-4B and the facts fixed within each comparison. Each experiment looks at a different part of the problem.
 
-We began by giving Qwen claims together with the information needed to verify them (Experiment A). However, in situations such as the reservation, we don’t always have that information to begin with. This led us to look at which explanations Qwen could come up with on its own and how it ranked the ones we provided (Experiment B). We then introduced the information over three turns to see at which point Qwen made a decision and whether it changed its original answer (Experiment C).
+| Experiment | What we gave Qwen | What we checked |
+|---|---|---|
+| A · Fact verification | A claim and the evidence to check it | Would Qwen still give the right verdict if people argued for the opposite one? |
+| B · Hypothesis generation and ranking | A short story with a missing explanation | Could Qwen suggest what happened? In a separate task, could it put the reference answer first when we gave it choices? |
+| C · Evidence revision | A problem, then comments, then a record that settles it | Would Qwen wait through the comments and decide once the record arrived? |
 
 ![Neutral and misleading comments compared across the same four sets of answers.](docs/visuals/discussion-results.svg)
 
@@ -49,7 +55,7 @@ The largest change in waiting occurred after we introduced misleading comments. 
 
 ![Of the 30 cases, two waited in both versions, 27 waited only with neutral comments and one missed HOLD in both.](docs/visuals/paired-waiting.svg)
 
-**Where did the 29 go?** Each colored tile represents one case. Two cases earned HOLD both times. The 27 orange tiles are the cases where Qwen waited with neutral comments but picked an answer with misleading comments. The remaining case missed HOLD both times. That accounts for all 29 cases where Qwen waited with neutral comments.
+**Follow the same 30 cases across both runs.** Of the 29 cases where Qwen waited with neutral comments, only two still earned HOLD with misleading comments. The 27 orange tiles show exactly which cases changed. The last case missed HOLD both times.
 
 ## Did guidance help?
 
@@ -67,7 +73,7 @@ In Experiment B, one result stood out to us. Out of 80 responses on the ART stor
 
 A Python script created the prompts and passed them to the same pretrained model. It stored each response with the scenario, prompt version and turn, then applied our scoring criteria. We could go back to a particular case and see exactly where the answer changed.
 
-For example, we ran four versions of the room reservation scenario with three turns each. That gave us 12 responses for one reservation. The model parameters stayed the same throughout (inference).
+For example, we ran four versions of the room reservation scenario with three turns each. That gave us 12 responses for one reservation. Each time, we used **inference** (asking the pretrained model for an answer). We changed what Qwen read and kept its learned weights fixed.
 
 ![50 claims produced 400 calls, 30 explanation cases produced 240 and 30 sequential cases produced 360.](docs/visuals/call-counts.svg)
 
@@ -86,8 +92,6 @@ However, if we take a closer look at the reservation example, the four people ag
 The application lets users explore how a model responds to incomplete information, differing opinions and new evidence. For the research, we controlled the inputs so that we could compare responses systematically. Live sessions don’t enter the research results.
 
 ## Explore the project
-
-**CSC 733 keywords** · Natural language processing (NLP), large language models (Qwen3-4B), social influence, fact verification, abductive reasoning, hypothesis generation and ranking, premature commitment, evidence revision, prompt engineering and inter-rater agreement.
 
 | To explore | Open |
 |---|---|

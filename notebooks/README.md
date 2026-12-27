@@ -1,6 +1,8 @@
 # Reading the ForesightAI notebooks
 
-We started with a verdict that changed after neutral comments. Chapters 01 and 02 follow our attempts to explain that result. Chapters 03 and 04 ask whether the model can find alternatives and wait for new evidence. Chapter 05 brings the three tasks together.
+These six notebooks are illustrated walkthroughs. To follow one case, open [Chapter 04](04_Sequential_Reasoning.ipynb) and read down the two columns in the booking example. Both versions end with the right answer. Only one waited for the schedule.
+
+To see how we got those answers, follow the [Python walkthrough](../docs/CODE_WALKTHROUGH.md). It shows how we built the prompts, saved each reply and scored it. The [experiment scripts](../research/) contain the implementation.
 
 Each chapter opens directly on GitHub. [Presentation](../docs/presentation/README.md) · [Scoring limitation in Experiment B](../docs/ART_SCORING.md) · [Illustrated results](../docs/VISUAL_RESEARCH_GUIDE.md)
 
